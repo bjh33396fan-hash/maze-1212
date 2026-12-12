@@ -1,5 +1,9 @@
 # BLOOMWARD — the maze that blooms where you walk
 
+[![make.fun · best-maze-game-20261212-1200](https://make.fun/badge/best-maze-game-20261212-1200.svg)](https://make.fun/bounty/best-maze-game-20261212-1200?utm_source=github&utm_medium=readme&utm_campaign=best-maze-game-20261212-1200)
+[![rank](https://make.fun/badge/best-maze-game-20261212-1200/bjh33396fan-hash/maze-1212/rank.svg)](https://make.fun/bounty/best-maze-game-20261212-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-maze-game-20261212-1200)
+[![reward](https://make.fun/badge/best-maze-game-20261212-1200/bjh33396fan-hash/maze-1212/reward.svg)](https://make.fun/bounty/best-maze-game-20261212-1200?utm_source=github&utm_medium=readme&utm_campaign=best-maze-game-20261212-1200)
+
 48 levels · 6 gardens · 12 traps · 4 treasures · 3 active tools · 6 rivals · 4 modes · 6 finales · 1 Hedge King · 4 seasons · 4 weathers · 1 robin scout · 1 best ghost
 
 Wren the gardener races the clock — and the garden keepers — through
