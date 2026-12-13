@@ -6,27 +6,28 @@
 
 48 levels · 6 gardens · 12 traps · 4 treasures · 3 active tools · 6 rivals · 4 modes · 6 finales · 1 Hedge King · 4 seasons · 4 weathers · 1 robin scout · 1 best ghost · 12 festival medals · 6 market wares · 6 keeper letters · 1 maze studio · 8 brushes · 6 butterfly kinds · 4 cocoons a maze
 
-Built to read at a glance, at dusk: night-dark paths under silhouette
-hedges — deep-dark wall bodies under half a cell thick, each exposed
-edge traced in a bright moonline, extruded with a shaded side face and
-cast shadow so they stand up off the floor, over corridors that
-read 1.52 cells wide — that carry the geometry,
-one quiet two-tone path surface with no noise, the golden ribbon of
-Wren's route glowing over the hedges' feet, thin mist over the uncharted
-maze so its geometry always reads while charted ground burns
-brighter, name pills rationed to the King, the chain and the shift
-warning, wide mazes (the finale 29×17) filling over two
-thirds of the frame under a gate camera that zooms to ~47px cells
-centred between Wren and the golden gate, so the actors and walls
-read huge while the whole maze charts on the rail map, beside a
-narrow dark glass rail cut to a chart
-and three huge counts (MAP %, steps to the gate, the King's steps
-behind you in one huge red number), large
-actors staged clear of each other so the chase is the one big moment,
-bloom pink and gold the only bright things besides the path,
-the count line above led by a big gold hero row in the game itself,
-and the Grand Atlas board, the Maze Studio and the finish card all
-in the same dark dusk glass — one night garden in every frame.
+Built to read at a glance, in daylight: blue sky, sun and clouds
+over a tiled garden floor — every corridor cell a grouted cream
+tile with a lit top edge — under fresh green hedges near two
+thirds of a cell thick, each exposed edge traced in a bright
+sunline, extruded with a shaded side face and cast shadow so they
+stand up off the tiles. Where Wren walked the tile itself turns
+saturated magenta under two big blossoms, and the golden ribbon
+of her route burns wide over the hedges' feet, thin sky-blue mist
+over the uncharted maze so its geometry always reads while
+charted ground burns brighter, name pills rationed to the King,
+the chain and the shift warning, wide mazes (the finale 29×17)
+filling over two thirds of the frame under a gate camera that
+zooms to ~47px cells centred between Wren and the golden gate, so
+the actors and walls read huge while the whole maze charts on the
+rail map, beside a narrow parchment rail cut to a chart and three
+huge counts (MAP %, steps to the gate, the King's steps behind
+you in one huge red number), large actors staged clear of each
+other so the chase is the one big moment, colour everywhere —
+the one sunlit garden in a field of lanterns — the count line
+above led by a big gold hero row in the game itself, and the
+Grand Atlas board, the Maze Studio and the finish card all in the
+same parchment daylight — one bright garden in every frame.
 
 Wren the gardener races the clock — and the garden keepers — through
 living hedge mazes, and the garden blooms where she walks: every new
@@ -47,7 +48,7 @@ double bloom points under drifting petals, summer quickens Wren and
 the guard bees alike, autumn leaves chart the map from further off,
 winter freezes the ponds walkable, slows the bees and puts the
 shifting hedge to sleep under falling snow — one big season·weather
-line in the dark panel. And the weather rolls over the year:
+line in the parchment panel. And the weather rolls over the year:
 a new front every 18 seconds — sunshower, rain, rainbow, breeze —
 each a real rule. A sunshower pays
 double points for every treasure gathered while it lasts, rain

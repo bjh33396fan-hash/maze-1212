@@ -151,6 +151,23 @@
 // moonline trace thickens and brightens, so the maze reads as one
 // lit line drawing on a dark field and only the route, the gate
 // and the actors burn. Counts unchanged.
+// Tiled-garden pass (gen 31): the strong covers tile the whole
+// frame — every corridor cell a big bevelled slab, walls thick
+// enough to stand on — while our corridors were empty maroon
+// floor between thin wall lines. Every path cell now lays a
+// grouted garden tile with a lit top edge, hedges thicken back
+// to near two thirds of a cell, bloomed cells saturate magenta
+// with two big blossoms, and the golden ribbon widens again, so
+// the charted route burns pink and gold across a tiled floor.
+// Counts unchanged.
+// Daylight pass (gen 32): round 3 proved the dark turn wrong —
+// the bright gen-13 garden scored 586,920, the dusk gen-30
+// scored 523,799 among lantern-dark neighbours. The garden
+// comes back into daylight with every structural gain kept:
+// blue sky, sun and clouds, fresh green hedges against cream
+// tiled paths, parchment rail, atlas, studio and finish card,
+// colour everywhere — the one sunlit maze in the field, still
+// 68.9% of the frame under the gate camera. Counts unchanged.
 // Canvas only, no assets.
 
 import { THEMES, LEVELS, TRAPS, RIVALS, COUNTS, COUNT_LINE, GAME_NAME, GAME_TAGLINE, HEDGE_SHIFT, SEASONS, WEATHERS, PIP, TOOLS, TOOLKIT, GHOST, MEDALS, MEDAL_POINTS, WARES, LETTERS, BRUSHES, BUTTERFLIES } from './data-world.js';
@@ -215,28 +232,35 @@ function drawSky(ctx, theme, t) {
   g.addColorStop(1, theme.sky[1]);
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
-  // Dusk: a low moon, first stars and drifting fireflies — the
-  // dark backdrop the glowing paths and bloom read against.
-  ctx.fillStyle = 'rgba(255,240,200,0.16)';
-  ctx.beginPath(); ctx.arc(1180, 44, 34, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#fff3cf';
-  ctx.beginPath(); ctx.arc(1180, 44, 21, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = theme.sky[0];
-  ctx.beginPath(); ctx.arc(1190, 38, 18, 0, Math.PI * 2); ctx.fill();
-  for (let i = 0; i < 70; i++) {
-    const sx = hash(i, 7, 1) * W, sy = hash(i, 7, 2) * 150;
-    ctx.fillStyle = 'rgba(255,248,220,' + (0.25 + 0.55 * hash(i, 7, 3)) + ')';
-    ctx.beginPath(); ctx.arc(sx, sy, 1 + hash(i, 7, 4) * 1.6, 0, Math.PI * 2); ctx.fill();
+  // Daylight (gen 32): a warm sun with a halo, soft clouds and
+  // drifting pollen — the bright backdrop the green hedges and
+  // cream paths read against, one sunlit garden among lanterns.
+  ctx.fillStyle = 'rgba(255,214,90,0.35)';
+  ctx.beginPath(); ctx.arc(1180, 44, 38, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#ffd60a';
+  ctx.beginPath(); ctx.arc(1180, 44, 24, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#fff3b0';
+  ctx.beginPath(); ctx.arc(1172, 36, 13, 0, Math.PI * 2); ctx.fill();
+  for (let i = 0; i < 9; i++) {
+    const cx = (hash(i, 7, 1) * W + t * (4 + hash(i, 7, 5) * 6)) % (W + 220) - 110;
+    const cy = 18 + hash(i, 7, 2) * 90;
+    const s = 0.7 + hash(i, 7, 3) * 0.9;
+    ctx.fillStyle = 'rgba(255,255,255,0.75)';
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, 52 * s, 15 * s, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx - 34 * s, cy + 5 * s, 34 * s, 11 * s, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx + 36 * s, cy + 5 * s, 38 * s, 12 * s, 0, 0, Math.PI * 2);
+    ctx.fill();
   }
   for (let i = 0; i < 26; i++) {
     const fx = (hash(i, 9, 1) * W + Math.sin(t * 0.5 + i * 2.1) * 26 + W) % W;
     const fy = 90 + hash(i, 9, 2) * (H - 170) + Math.cos(t * 0.4 + i * 1.7) * 14;
-    ctx.fillStyle = 'rgba(255,220,120,' + (0.25 + 0.5 * Math.abs(Math.sin(t * 1.3 + i))) + ')';
-    ctx.beginPath(); ctx.arc(fx, fy, 2.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,190,60,' + (0.35 + 0.45 * Math.abs(Math.sin(t * 1.3 + i))) + ')';
+    ctx.beginPath(); ctx.arc(fx, fy, 2.4, 0, Math.PI * 2); ctx.fill();
   }
   // Distant hedge hills along the bottom.
-  ctx.fillStyle = theme.hedgeSide;
-  ctx.globalAlpha = 0.35;
+  ctx.fillStyle = theme.hedgeTop;
+  ctx.globalAlpha = 0.3;
   ctx.beginPath();
   ctx.moveTo(0, H);
   for (let x = 0; x <= W; x += 80) ctx.quadraticCurveTo(x + 40, H - 46 - hash(x, 3) * 30, x + 80, H - 18);
@@ -258,14 +282,14 @@ function drawHedgeCell(ctx, theme, x, y, cell, gx, gy, grid, w, h) {
   const wallAt = (nx, ny) => nx < 0 || ny < 0 || nx >= w || ny >= h || grid[ny][nx] === 1;
   const above = wallAt(gx, gy - 1), below = wallAt(gx, gy + 1);
   const left = wallAt(gx - 1, gy), right = wallAt(gx + 1, gy);
-  const m = cell * 0.26;
+  const m = cell * 0.19;
   const x0 = px + (left ? -0.5 : m), x1 = px + cell - (right ? -0.5 : m);
   const y0 = py + (above ? -0.5 : m), y1 = py + cell - (below ? -0.5 : m);
   const bw = x1 - x0, bh = y1 - y0;
   // Cast shadow onto the path below the hedge face.
   if (!below) {
     const sh = ctx.createLinearGradient(0, y1, 0, y1 + cell * 0.5);
-    sh.addColorStop(0, 'rgba(0,0,0,0.45)');
+    sh.addColorStop(0, 'rgba(46,80,30,0.32)');
     sh.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = sh;
     ctx.fillRect(x0, y1, bw, cell * 0.5);
@@ -293,11 +317,11 @@ function drawHedgeCell(ctx, theme, x, y, cell, gx, gy, grid, w, h) {
     const lift = cell * 0.22;
     body(lift);
     const side = ctx.createLinearGradient(0, y0, 0, y1 + lift);
-    side.addColorStop(0, theme.hedgeDark);
-    side.addColorStop(1, '#030f07');
+    side.addColorStop(0, theme.hedgeSide);
+    side.addColorStop(1, theme.hedgeDark);
     ctx.fillStyle = side;
     ctx.fill();
-    ctx.fillStyle = 'rgba(0,0,0,0.4)';
+    ctx.fillStyle = 'rgba(20,60,25,0.35)';
     ctx.fillRect(x0, y1 + lift - cell * 0.05, bw, cell * 0.05);
   }
   body(0);
@@ -306,11 +330,11 @@ function drawHedgeCell(ctx, theme, x, y, cell, gx, gy, grid, w, h) {
   top.addColorStop(1, theme.hedgeSide);
   ctx.fillStyle = top;
   ctx.fill();
-  // Moonline (gen 28): a bright trace along every exposed edge,
-  // so the whole maze silhouette reads as one lit line drawing
-  // over the quiet floor, the way the strong covers draw walls.
-  ctx.strokeStyle = 'rgba(225,255,230,0.92)';
-  ctx.lineWidth = Math.max(2.5, cell * 0.07);
+  // Sunline (gen 32, was the moonline): a bright trace along
+  // every exposed edge, so the whole hedge silhouette reads as
+  // one sunlit line drawing over the cream floor.
+  ctx.strokeStyle = 'rgba(240,255,220,0.9)';
+  ctx.lineWidth = Math.max(3, cell * 0.085);
   ctx.beginPath();
   if (!above) { ctx.moveTo(x0, y0); ctx.lineTo(x1, y0); }
   if (!left) { ctx.moveTo(x0, y0); ctx.lineTo(x0, y1); }
@@ -341,19 +365,19 @@ function drawHedgeCell(ctx, theme, x, y, cell, gx, gy, grid, w, h) {
   }
   if (!left) { ctx.fillStyle = 'rgba(0,0,0,0.16)'; ctx.fillRect(x0, y0, cell * 0.1, bh); }
   if (!right) { ctx.fillStyle = 'rgba(255,255,220,0.14)'; ctx.fillRect(x1 - cell * 0.1, y0, cell * 0.1, bh); }
-  // Leaf clusters, deterministic per cell: few and quiet — clean
-  // geometry reads first, texture second (round 1 / strong covers).
-  for (let i = 0; i < 2; i++) {
+  // Leaf clusters, deterministic per cell: daylight texture —
+  // sunlit leaves over the fresh green body (gen 32).
+  for (let i = 0; i < 4; i++) {
     const lx = x0 + 3 + hash(gx, gy, i) * Math.max(4, bw - 6);
     const ly = y0 + 3 + hash(gy, gx, i + 9) * Math.max(4, bh - 6);
-    ctx.fillStyle = i % 3 ? 'rgba(255,255,255,0.14)' : 'rgba(0,0,0,0.14)';
+    ctx.fillStyle = i % 3 ? 'rgba(220,255,190,0.4)' : 'rgba(20,80,30,0.22)';
     ctx.beginPath();
     ctx.ellipse(lx, ly, Math.max(2, cell * 0.1), Math.max(1.4, cell * 0.06), hash(gx, gy, i + 20) * 3, 0, Math.PI * 2);
     ctx.fill();
   }
   ctx.restore();
   // Flowers sprinkled on some hedges.
-  if (hash(gx, gy, 42) < 0.18) {
+  if (hash(gx, gy, 42) < 0.34) {
     const fx = x0 + bw * (0.25 + hash(gx, gy, 43) * 0.5);
     const fy = y0 + bh * (0.2 + hash(gy, gx, 44) * 0.4);
     ctx.fillStyle = theme.flower[Math.floor(hash(gx, gy, 45) * theme.flower.length)];
@@ -1184,13 +1208,13 @@ function drawWeatherSky(ctx, run, t, cell, ox, oy, w, h) {
     // rainbow marks, its foot sparkling where the chart was inked.
     const target = rainbowTarget(run);
     const tx = ox + (target.x + 0.5) * cell, ty = oy + (target.y + 0.5) * cell;
-    const bands = ['rgba(230,57,70,0.27)', 'rgba(244,140,40,0.27)',
-      'rgba(255,209,102,0.30)', 'rgba(80,200,120,0.27)',
-      'rgba(70,150,230,0.27)', 'rgba(140,90,220,0.25)'];
+    const bands = ['rgba(230,57,70,0.5)', 'rgba(244,140,40,0.5)',
+      'rgba(255,190,40,0.55)', 'rgba(60,190,110,0.5)',
+      'rgba(60,140,230,0.5)', 'rgba(140,90,220,0.48)'];
     ctx.lineCap = 'round';
     bands.forEach((color, i) => {
       ctx.strokeStyle = color;
-      ctx.lineWidth = cell * 0.13;
+      ctx.lineWidth = cell * 0.17;
       ctx.beginPath();
       ctx.moveTo(ox + mw * 0.04, oy + mh * 0.34 + i * cell * 0.24);
       ctx.quadraticCurveTo(ox + mw * 0.42, oy - mh * 0.30 + i * cell * 0.24,
@@ -1305,11 +1329,11 @@ function drawObjective(ctx, run, cell, ox, oy, w, h) {
   ctx.font = '900 22px "Trebuchet MS", "Segoe UI", sans-serif';
   const bw = ctx.measureText(label).width + 44;
   const bx = MAZE_BOX.x + 14, by = MAZE_BOX.y + MAZE_BOX.h - 56;
-  ctx.fillStyle = 'rgba(8,26,22,0.92)';
+  ctx.fillStyle = 'rgba(255,251,235,0.95)';
   rr(ctx, bx, by, bw, 44, 22); ctx.fill();
-  ctx.strokeStyle = 'rgba(255,214,110,0.85)'; ctx.lineWidth = 2.5;
+  ctx.strokeStyle = 'rgba(176,125,16,0.9)'; ctx.lineWidth = 2.5;
   rr(ctx, bx, by, bw, 44, 22); ctx.stroke();
-  text(ctx, label, bx + bw / 2, by + 23, 22, '#ffe8a3', 'center', 900);
+  text(ctx, label, bx + bw / 2, by + 23, 22, '#1b4332', 'center', 900);
 }
 
 export function drawMaze(ctx, run, t) {
@@ -1321,25 +1345,36 @@ export function drawMaze(ctx, run, t) {
   ctx.save();
   rr(ctx, MAZE_BOX.x, MAZE_BOX.y, MAZE_BOX.w, MAZE_BOX.h, 18); ctx.clip();
   // Garden bed frame.
-  ctx.fillStyle = 'rgba(8,20,16,0.95)';
+  ctx.fillStyle = 'rgba(255,251,235,0.96)';
   rr(ctx, ox - 10, oy - 10, cell * w + 20, cell * h + 24, 16); ctx.fill();
-  ctx.strokeStyle = 'rgba(255,214,110,0.55)'; ctx.lineWidth = 2.5;
+  ctx.strokeStyle = 'rgba(46,125,50,0.65)'; ctx.lineWidth = 2.5;
   rr(ctx, ox - 10, oy - 10, cell * w + 20, cell * h + 24, 16); ctx.stroke();
   ctx.fillStyle = theme.path;
   rr(ctx, ox - 4, oy - 4, cell * w + 8, cell * h + 12, 12); ctx.fill();
-  // Night-dark paths — one clean surface with a faint two-tone
-  // checker (gen 27) so the corridor floor itself reads as ground
-  // under the raised hedges; no per-cell noise patches, a rare
-  // stone or tuft is only seasoning.
-  ctx.fillStyle = theme.path;
+  // Tiled garden floor (gen 31): the strong covers tile the whole
+  // frame, every corridor cell a big bevelled slab; our corridors
+  // were empty floor between thin wall lines. Each path cell now
+  // lays a grouted tile — dark grout gap, two-tone checker, lit
+  // top edge, shaded foot — so the grid itself fills the frame
+  // under the thickened hedges. A rare stone or tuft is seasoning.
+  ctx.fillStyle = '#d9c08a';
   ctx.fillRect(ox, oy, cell * w, cell * h);
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
       if (grid[y][x] === 1) continue;
-      if ((x + y) % 2) {
-        ctx.fillStyle = theme.pathAlt;
-        ctx.fillRect(ox + x * cell, oy + y * cell, cell, cell);
-      }
+      const tx = ox + x * cell, ty = oy + y * cell;
+      const inset = Math.max(1.5, cell * 0.045);
+      const tile = ctx.createLinearGradient(0, ty, 0, ty + cell);
+      tile.addColorStop(0, (x + y) % 2 ? theme.pathAlt : theme.path);
+      tile.addColorStop(1, theme.path);
+      ctx.fillStyle = tile;
+      rr(ctx, tx + inset, ty + inset, cell - inset * 2, cell - inset * 2, cell * 0.09);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.55)';
+      ctx.fillRect(tx + inset, ty + inset, cell - inset * 2, Math.max(2, cell * 0.055));
+      ctx.fillStyle = 'rgba(160,120,60,0.28)';
+      ctx.fillRect(tx + inset, ty + cell - inset - Math.max(2, cell * 0.06),
+        cell - inset * 2, Math.max(2, cell * 0.06));
       if (hash(x, y, 7) < 0.07) {
         ctx.fillStyle = 'rgba(255,240,200,0.14)';
         ctx.beginPath();
@@ -1368,18 +1403,26 @@ export function drawMaze(ctx, run, t) {
     const [gx, gy] = k.split(',').map(Number);
     if (grid[gy][gx] === 1) continue;
     const px = ox + gx * cell, py = oy + gy * cell;
-    ctx.fillStyle = 'rgba(255,105,175,0.46)';
-    ctx.fillRect(px, py, cell, cell);
-    ctx.fillStyle = 'rgba(110,230,130,0.30)';
-    ctx.beginPath();
-    ctx.ellipse(px + cell * 0.5, py + cell * 0.74, cell * 0.48, cell * 0.27, 0, 0, Math.PI * 2);
+    // Saturated bloom tile (gen 31): the charted route is the
+    // identity — where Wren walked, the tile itself turns magenta
+    // under two big blossoms, readable across the whole frame.
+    const inset = Math.max(1.5, cell * 0.045);
+    const bloomTile = ctx.createLinearGradient(0, py, 0, py + cell);
+    bloomTile.addColorStop(0, 'rgba(255,92,168,0.78)');
+    bloomTile.addColorStop(1, 'rgba(196,32,110,0.72)');
+    ctx.fillStyle = bloomTile;
+    rr(ctx, px + inset, py + inset, cell - inset * 2, cell - inset * 2, cell * 0.09);
     ctx.fill();
-    // One blossom a bloomed cell, set a little larger: the carpet
-    // still flowers where she walked, the geometry stays clean.
-    for (let i = 0; i < 1; i++) {
-      const fx = px + cell * (0.18 + hash(gx, gy, 51 + i) * 0.64);
-      const fy = py + cell * (0.16 + hash(gy, gx, 57 + i) * 0.62);
-      const fr = cell * (0.14 + hash(gx, gy, 63 + i) * 0.05);
+    ctx.fillStyle = 'rgba(255,220,240,0.35)';
+    ctx.fillRect(px + inset, py + inset, cell - inset * 2, Math.max(2, cell * 0.055));
+    ctx.fillStyle = 'rgba(110,230,130,0.34)';
+    ctx.beginPath();
+    ctx.ellipse(px + cell * 0.5, py + cell * 0.78, cell * 0.46, cell * 0.24, 0, 0, Math.PI * 2);
+    ctx.fill();
+    for (let i = 0; i < 2; i++) {
+      const fx = px + cell * (0.2 + hash(gx, gy, 51 + i) * 0.6);
+      const fy = py + cell * (0.18 + hash(gy, gx, 57 + i) * 0.58);
+      const fr = cell * (0.17 + hash(gx, gy, 63 + i) * 0.05);
       ctx.fillStyle = theme.flower[(i + gx + gy) % theme.flower.length];
       for (let p = 0; p < 5; p++) {
         const a = (p / 5) * Math.PI * 2 + hash(gx, gy, 69 + i);
@@ -1422,9 +1465,9 @@ export function drawMaze(ctx, run, t) {
       });
       ctx.stroke();
     };
-    ribbon(cell * 0.68, 'rgba(244,162,97,0.5)');
-    ribbon(cell * 0.42, 'rgba(255,183,3,0.72)');
-    ribbon(cell * 0.18, 'rgba(255,240,190,0.98)');
+    ribbon(cell * 0.82, 'rgba(244,140,60,0.55)');
+    ribbon(cell * 0.54, 'rgba(255,183,3,0.82)');
+    ribbon(cell * 0.25, 'rgba(255,244,200,1)');
   }
   // Mist over the uncharted maze: charted ground is bright, the rest
   // sits under dusk-green fog that lifts cell by cell as Wren runs —
@@ -1440,7 +1483,7 @@ export function drawMaze(ctx, run, t) {
       // Thin mist, not a blindfold: the whole maze geometry stays
       // readable (the brief's first screenshot test), charted
       // ground simply burns brighter than the rest.
-      ctx.fillStyle = nearCharted ? 'rgba(6,20,28,0.27)' : 'rgba(3,12,20,0.47)';
+      ctx.fillStyle = nearCharted ? 'rgba(210,235,250,0.24)' : 'rgba(190,225,245,0.38)';
       ctx.fillRect(ox + x * cell, oy + y * cell, cell, cell);
     }
   }
@@ -1449,12 +1492,12 @@ export function drawMaze(ctx, run, t) {
   ctx.save();
   rr(ctx, ox, oy, cell * w, cell * h, 10); ctx.clip();
   const sun = ctx.createLinearGradient(ox, oy, ox + cell * w, oy + cell * h);
-  sun.addColorStop(0, 'rgba(255,236,170,0.08)');
+  sun.addColorStop(0, 'rgba(255,236,170,0.2)');
   sun.addColorStop(0.45, 'rgba(255,236,170,0)');
-  sun.addColorStop(1, 'rgba(10,30,24,0.22)');
+  sun.addColorStop(1, 'rgba(90,140,60,0.1)');
   ctx.fillStyle = sun;
   ctx.fillRect(ox, oy, cell * w, cell * h);
-  ctx.fillStyle = 'rgba(255,244,200,0.03)';
+  ctx.fillStyle = 'rgba(255,250,210,0.1)';
   for (let i = 0; i < 4; i++) {
     ctx.beginPath();
     const bx = ox + cell * w * (0.12 + i * 0.26);
@@ -1779,22 +1822,22 @@ function drawMinimap(ctx, run, x, y, w, h) {
   const ox = x + (w - cell * mw) / 2, oy = y + (h - cell * mh) / 2;
   ctx.fillStyle = '#e9c46a';
   rr(ctx, x - 6, y - 6, w + 12, h + 12, 12); ctx.fill();
-  ctx.fillStyle = '#0a1f1a';
+  ctx.fillStyle = '#fff8e0';
   rr(ctx, x - 3, y - 3, w + 6, h + 6, 10); ctx.fill();
   for (let gy = 0; gy < mh; gy++) {
     for (let gx = 0; gx < mw; gx++) {
       const seen = run.explored.has(key(gx, gy));
       if (!seen) {
-        // Uncharted stays near-black (gen 28) so the filled part
-        // of the chart pops as it grows.
-        ctx.fillStyle = '#071410';
+        // Uncharted stays pale parchment (gen 32) so the inked
+        // part of the chart pops as it fills.
+        ctx.fillStyle = '#eadfc0';
       } else if (grid[gy][gx] === 1) {
-        ctx.fillStyle = '#6fd68a';
+        ctx.fillStyle = '#2e7d32';
       } else {
-        // Charted path inks night-dark like the maze itself; bloomed
+        // Charted path inks cream like the maze itself; bloomed
         // path inks pink — the chart shows where the garden has
         // flowered, not just where she went.
-        ctx.fillStyle = run.bloomed.has(key(gx, gy)) ? '#ff8fab' : '#2e4a38';
+        ctx.fillStyle = run.bloomed.has(key(gx, gy)) ? '#ff8fab' : '#fdf6dc';
       }
       ctx.fillRect(ox + gx * cell, oy + gy * cell, cell + 0.5, cell + 0.5);
     }
@@ -1923,24 +1966,25 @@ function drawMinimap(ctx, run, x, y, w, h) {
 
 function drawPanel(ctx, run, t) {
   const theme = THEMES[run.level.def.theme];
-  // Dark glass at dusk: deep teal panel, gold rim, cream ink — the
-  // chart and the three huge counts are the whole panel now.
+  // Parchment rail in daylight (gen 32): cream panel, green rim,
+  // deep-green ink — the chart and the huge counts carry it, the
+  // way the bright gen-13 panel read.
   const glass = ctx.createLinearGradient(PANEL.x, PANEL.y, PANEL.x, PANEL.y + PANEL.h);
-  glass.addColorStop(0, 'rgba(16,42,38,0.97)');
-  glass.addColorStop(0.5, 'rgba(12,34,34,0.96)');
-  glass.addColorStop(1, 'rgba(8,26,28,0.97)');
+  glass.addColorStop(0, 'rgba(255,252,238,0.98)');
+  glass.addColorStop(0.5, 'rgba(253,246,220,0.98)');
+  glass.addColorStop(1, 'rgba(250,238,205,0.98)');
   ctx.fillStyle = glass;
   rr(ctx, PANEL.x, PANEL.y, PANEL.w, PANEL.h, 18); ctx.fill();
-  ctx.strokeStyle = 'rgba(255,214,110,0.6)'; ctx.lineWidth = 3;
+  ctx.strokeStyle = 'rgba(46,125,50,0.7)'; ctx.lineWidth = 3;
   rr(ctx, PANEL.x, PANEL.y, PANEL.w, PANEL.h, 18); ctx.stroke();
-  ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 2;
+  ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(PANEL.x + 18, PANEL.y + 3); ctx.lineTo(PANEL.x + PANEL.w - 18, PANEL.y + 3); ctx.stroke();
   const cx = PANEL.x + PANEL.w / 2;
   // Narrow rail (gen 21): the maze took the panel's width, so the
   // rail is one column — chart, bloom, one sky line, MAP and gate
   // steps huge, tool chips stacked, the King's number, one
   // festival line. Everything else lives in the maze itself.
-  text(ctx, 'ATLAS FILLS AS YOU GO', cx, PANEL.y + 22, 15, '#ffe8a3', 'center', 900);
+  text(ctx, 'ATLAS FILLS AS YOU GO', cx, PANEL.y + 22, 15, '#1b4332', 'center', 900);
   // Chart-first rail (gen 28): the map that fills as you go is a
   // scored element, so it grows taller and everything under it
   // compresses a few pixels to pay for it.
@@ -1948,9 +1992,9 @@ function drawPanel(ctx, run, t) {
   // Bloom strip: how much of the garden has flowered and the live
   // chain — counted under the chart it grows from.
   const bpct = bloomPercent(run);
-  text(ctx, '✿ ' + bpct + '%', PANEL.x + 12, PANEL.y + 178, 22, '#ff8fab', 'left', 900);
+  text(ctx, '✿ ' + bpct + '%', PANEL.x + 12, PANEL.y + 178, 22, '#d6336c', 'left', 900);
   text(ctx, 'CHAIN ×' + run.bloomChain,
-    PANEL.x + PANEL.w - 12, PANEL.y + 178, 18, '#ffb3c9', 'right', 900);
+    PANEL.x + PANEL.w - 12, PANEL.y + 178, 18, '#d6336c', 'right', 900);
   ctx.fillStyle = 'rgba(255,143,171,0.22)';
   rr(ctx, PANEL.x + 12, PANEL.y + 190, PANEL.w - 24, 12, 6); ctx.fill();
   if (bpct > 0) {
@@ -1965,19 +2009,19 @@ function drawPanel(ctx, run, t) {
   const season = seasonOf(run);
   const weather = weatherOf(run);
   text(ctx, season.icon + ' ' + season.name + ' · ' + weather.name,
-    cx, PANEL.y + 218, 18, '#ffe8a3', 'center', 900);
+    cx, PANEL.y + 218, 18, '#b3541e', 'center', 900);
   const pct = mapPercent(run);
-  text(ctx, 'MAP ' + pct + '%', PANEL.x + 12, PANEL.y + 248, 29, '#ffffff', 'left', 900);
+  text(ctx, 'MAP ' + pct + '%', PANEL.x + 12, PANEL.y + 248, 29, '#1b4332', 'left', 900);
   if (run.keysTotal) {
     drawItemIcon(ctx, 'key', PANEL.x + PANEL.w - 42, PANEL.y + 248, 20, t, null, run);
-    text(ctx, run.keys + '/' + run.keysTotal, PANEL.x + PANEL.w - 12, PANEL.y + 249, 18, '#ffe8a3', 'right', 900);
+    text(ctx, run.keys + '/' + run.keysTotal, PANEL.x + PANEL.w - 12, PANEL.y + 249, 18, '#b07d10', 'right', 900);
   }
   // Compass to the golden gate: needle points the way, the count is
   // the live BFS distance, recounted every step of the run.
   const route = bfsPath(run.level.maze, run.cellX, run.cellY, run.level.exit.x, run.level.exit.y, null);
   const away = route ? route.length - 1 : 0;
   const ccx = PANEL.x + 32, ccy = PANEL.y + 290;
-  ctx.fillStyle = '#0a2018';
+  ctx.fillStyle = '#1b4332';
   ctx.beginPath(); ctx.arc(ccx, ccy, 20, 0, Math.PI * 2); ctx.fill();
   ctx.strokeStyle = '#e9c46a'; ctx.lineWidth = 3.5;
   ctx.beginPath(); ctx.arc(ccx, ccy, 20, 0, Math.PI * 2); ctx.stroke();
@@ -1989,9 +2033,9 @@ function drawPanel(ctx, run, t) {
   ctx.restore();
   ctx.fillStyle = '#ffffff';
   ctx.beginPath(); ctx.arc(ccx, ccy, 3.2, 0, Math.PI * 2); ctx.fill();
-  text(ctx, away + '', PANEL.x + 96, PANEL.y + 292, 46, '#ffd60a', 'center', 900);
-  text(ctx, 'STEPS', PANEL.x + 158, PANEL.y + 278, 16, '#ffd60a', 'center', 900);
-  text(ctx, 'TO GATE', PANEL.x + 158, PANEL.y + 300, 16, '#ffd60a', 'center', 900);
+  text(ctx, away + '', PANEL.x + 96, PANEL.y + 292, 46, '#b07d10', 'center', 900);
+  text(ctx, 'STEPS', PANEL.x + 158, PANEL.y + 278, 16, '#b07d10', 'center', 900);
+  text(ctx, 'TO GATE', PANEL.x + 158, PANEL.y + 300, 16, '#b07d10', 'center', 900);
   // Active-tool chips: the pouch Wren fires herself — key badge,
   // verb and live charge count, glass-lit while charges remain,
   // dim when spent. Clicking a chip fires it, same as keys 1/2/3.
@@ -2002,8 +2046,8 @@ function drawPanel(ctx, run, t) {
     const x = PANEL.x + TOOL_CHIP.x, y = PANEL.y + TOOL_CHIP.y + i * (TOOL_CHIP.h + TOOL_CHIP.gap), w = TOOL_CHIP.w, h = TOOL_CHIP.h;
     const chip = ctx.createLinearGradient(x, y, x, y + h);
     if (firing) { chip.addColorStop(0, '#fff7cc'); chip.addColorStop(1, '#ffe066'); }
-    else if (owned) { chip.addColorStop(0, 'rgba(62,48,16,0.98)'); chip.addColorStop(1, 'rgba(42,32,10,0.95)'); }
-    else { chip.addColorStop(0, 'rgba(255,255,255,0.14)'); chip.addColorStop(1, 'rgba(255,255,255,0.08)'); }
+    else if (owned) { chip.addColorStop(0, 'rgba(255,248,220,0.98)'); chip.addColorStop(1, 'rgba(250,230,180,0.98)'); }
+    else { chip.addColorStop(0, 'rgba(240,238,220,0.9)'); chip.addColorStop(1, 'rgba(232,228,205,0.9)'); }
     ctx.fillStyle = chip;
     rr(ctx, x, y, w, h, 12); ctx.fill();
     ctx.strokeStyle = firing ? '#f59e0b' : owned ? '#e9c46a' : '#c4cdbb';
@@ -2020,8 +2064,8 @@ function drawPanel(ctx, run, t) {
     ctx.globalAlpha = owned ? 1 : 0.4;
     drawItemIcon(ctx, tool.id, x + 56, y + 25, 30, t, null, run);
     ctx.globalAlpha = 1;
-    text(ctx, tool.id.toUpperCase(), x + 80, y + 16, 15, firing ? '#7a5c00' : owned ? '#ffd60a' : '#8a9a8b', 'left', 900);
-    text(ctx, tool.verb + ' ×' + charges, x + 80, y + 37, 18, firing ? '#1b4332' : owned ? '#ffffff' : '#8a9a8b', 'left', 900);
+    text(ctx, tool.id.toUpperCase(), x + 80, y + 16, 15, firing ? '#7a5c00' : owned ? '#b07d10' : '#8a9a8b', 'left', 900);
+    text(ctx, tool.verb + ' ×' + charges, x + 80, y + 37, 18, firing ? '#1b4332' : owned ? '#1b4332' : '#8a9a8b', 'left', 900);
   });
   // Objective checklist with progress bars: what this run is counted on.
   // When your ghost is running, the last objective is her: the live
@@ -2057,22 +2101,22 @@ function drawPanel(ctx, run, t) {
     // on the screen — the chase is the counted run now.
     const d = kingDistance(run);
     const sleeping = run.time < run.king.wakeAt || run.king.stun > 0;
-    text(ctx, '♛ KING', PANEL.x + 12, PANEL.y + 498, 16, '#ff5d73', 'left', 900);
+    text(ctx, '♛ KING', PANEL.x + 12, PANEL.y + 498, 16, '#d90429', 'left', 900);
     text(ctx, 'PARADE ' + run.butterflies.length + '/' + run.cocoonsTotal,
-      PANEL.x + PANEL.w - 12, PANEL.y + 498, 12.5, '#ff8fab', 'right', 900);
+      PANEL.x + PANEL.w - 12, PANEL.y + 498, 14, '#d6336c', 'right', 900);
     if (run.finished) {
-      text(ctx, 'YOU OUTRAN HIM!', cx, PANEL.y + 530, 24, '#ffd60a', 'center', 900);
+      text(ctx, 'YOU OUTRAN HIM!', cx, PANEL.y + 530, 24, '#b07d10', 'center', 900);
       text(ctx, run.kingCatches ? 'caught ' + run.kingCatches + '× · +' + run.kingCatches * 10 + 's' : 'never caught!',
-        cx, PANEL.y + 556, 17, '#ffe8a3', 'center', 700);
+        cx, PANEL.y + 556, 17, '#1b4332', 'center', 700);
     } else if (sleeping) {
-      text(ctx, 'HE STIRS…', cx, PANEL.y + 530, 26, '#ffe8a3', 'center', 900);
+      text(ctx, 'HE STIRS…', cx, PANEL.y + 530, 26, '#1b4332', 'center', 900);
       text(ctx, 'he wakes in ' + Math.max(0, Math.ceil(run.king.wakeAt - run.time)) + 's — run!',
-        cx, PANEL.y + 556, 16, '#ffe8a3', 'center', 700);
+        cx, PANEL.y + 556, 16, '#1b4332', 'center', 700);
     } else {
       // One huge red number is the moment; no bar under it.
       text(ctx, String(d), PANEL.x + 46, PANEL.y + 542, 76, '#ff2438', 'center', 900);
-      text(ctx, 'STEPS', PANEL.x + 88, PANEL.y + 526, 18, '#ff5d73', 'left', 900);
-      text(ctx, 'BEHIND YOU', PANEL.x + 88, PANEL.y + 552, 18, '#ff5d73', 'left', 900);
+      text(ctx, 'STEPS', PANEL.x + 88, PANEL.y + 526, 18, '#d90429', 'left', 900);
+      text(ctx, 'BEHIND YOU', PANEL.x + 88, PANEL.y + 552, 18, '#d90429', 'left', 900);
     }
   } else if (run.rival) {
     // Race bars replace the checklist: two runners, one gate, and the
@@ -2080,19 +2124,19 @@ function drawPanel(ctx, run, t) {
     const prog = rivalProgress(run);
     const wrenFrac = run.finished ? 1 : Math.max(0, Math.min(1, 1 - away / Math.max(1, run.level.par)));
     const gap = prog.stepsLeft - away;
-    text(ctx, '⚑ RACE', PANEL.x + 12, PANEL.y + 496, 17, '#c77dff', 'left', 900);
+    text(ctx, '⚑ RACE', PANEL.x + 12, PANEL.y + 496, 17, '#7b2cbf', 'left', 900);
     text(ctx, 'PARADE ' + run.butterflies.length + '/' + run.cocoonsTotal,
-      PANEL.x + PANEL.w - 12, PANEL.y + 496, 12.5, '#ff8fab', 'right', 900);
+      PANEL.x + PANEL.w - 12, PANEL.y + 496, 12.5, '#d6336c', 'right', 900);
     const racers = [
       ['WREN', wrenFrac, away + ' to go', '#f59e0b'],
       [run.rival.def.name.toUpperCase(), prog.frac, prog.finished ? 'HOME!' : prog.stepsLeft + ' to go', '#7b2cbf'],
     ];
     racers.forEach(([label, frac, note, color], i) => {
       const y = PANEL.y + 518 + i * 30;
-      text(ctx, label, PANEL.x + 12, y, 16, '#ffffff', 'left', 900);
+      text(ctx, label, PANEL.x + 12, y, 16, '#1b4332', 'left', 900);
       text(ctx, note, PANEL.x + PANEL.w - 12, y, 15, color, 'right', 900);
       const bx = PANEL.x + 12, bw = PANEL.w - 24;
-      ctx.fillStyle = 'rgba(255,255,255,0.18)';
+      ctx.fillStyle = 'rgba(27,67,50,0.15)';
       rr(ctx, bx, y + 7, bw, 9, 4); ctx.fill();
       ctx.fillStyle = color;
       if (frac > 0.02) { rr(ctx, bx, y + 7, Math.max(10, bw * frac), 9, 4); ctx.fill(); }
@@ -2104,14 +2148,14 @@ function drawPanel(ctx, run, t) {
       : gap < 0 ? run.rival.def.name.toUpperCase() + ' LEADS ' + (-gap)
       : 'NECK AND NECK!';
     if (!(run.messageT > 0 && run.message))
-      text(ctx, verdict, cx, PANEL.y + 586, 16, gap >= 0 && !prog.finished ? '#ffd60a' : '#c77dff', 'center', 900);
+      text(ctx, verdict, cx, PANEL.y + 586, 16, gap >= 0 && !prog.finished ? '#b07d10' : '#7b2cbf', 'center', 900);
   } else {
-  text(ctx, 'OBJECTIVES', PANEL.x + 12, PANEL.y + 496, 16, '#ffe8a3', 'left', 900);
+  text(ctx, 'OBJECTIVES', PANEL.x + 12, PANEL.y + 496, 16, '#1b4332', 'left', 900);
   text(ctx, 'PARADE ' + run.butterflies.length + '/' + run.cocoonsTotal,
-    PANEL.x + PANEL.w - 12, PANEL.y + 496, 12.5, '#ff8fab', 'right', 900);
+    PANEL.x + PANEL.w - 12, PANEL.y + 496, 12.5, '#d6336c', 'right', 900);
   objectives.forEach(([label, done, frac], i) => {
     const y = PANEL.y + 516 + i * 20;
-    ctx.strokeStyle = done ? '#80ed99' : '#9db89d'; ctx.lineWidth = 2.5;
+    ctx.strokeStyle = done ? '#2e7d32' : '#9db89d'; ctx.lineWidth = 2.5;
     rr(ctx, PANEL.x + 12, y - 7, 14, 14, 4); ctx.stroke();
     if (done) {
       ctx.strokeStyle = '#2e7d32'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
@@ -2119,22 +2163,22 @@ function drawPanel(ctx, run, t) {
       ctx.moveTo(PANEL.x + 15, y); ctx.lineTo(PANEL.x + 19, y + 4); ctx.lineTo(PANEL.x + 25, y - 5);
       ctx.stroke();
     }
-    text(ctx, label, PANEL.x + 32, y + 1, 14, done ? '#80ed99' : '#e8f5e9', 'left', done ? 900 : 700);
+    text(ctx, label, PANEL.x + 32, y + 1, 14, done ? '#2e7d32' : '#1b4332', 'left', done ? 900 : 700);
   });
   }
   // Message toast, or one festival line when nothing is being said:
   // medals, letters, purse and wrong turns in a single counted row.
   if (run.messageT > 0 && run.message && !run.king && !run.rival) {
-    ctx.fillStyle = '#3a2c10';
+    ctx.fillStyle = '#fff3cf';
     rr(ctx, PANEL.x + 10, PANEL.y + 572, PANEL.w - 20, 30, 10); ctx.fill();
     ctx.strokeStyle = '#e9c46a'; ctx.lineWidth = 2;
     rr(ctx, PANEL.x + 10, PANEL.y + 572, PANEL.w - 20, 30, 10); ctx.stroke();
-    wrapText(ctx, run.message, cx, PANEL.y + 587, PANEL.w - 36, 13, '#ffe8a3');
+    wrapText(ctx, run.message, cx, PANEL.y + 587, PANEL.w - 36, 13, '#5a4632');
   } else {
     text(ctx, '★' + medalCount(run) + '/' + MEDALS.length + ' ✉' +
       letterCount(run) + '/' + LETTERS.length + ' ◆' + (run.purse || 0) +
       ' Pip ' + (run.pip ? run.pip.finds : 0) + ' ✕' + run.wrongTurns,
-      cx, PANEL.y + 590, 14.5, '#ffd60a', 'center', 900);
+      cx, PANEL.y + 590, 16.5, '#b07d10', 'center', 900);
   }
 }
 
@@ -2289,26 +2333,26 @@ function drawLevels(ctx, state, t) {
   const totalStars = Object.values(prog.stars).reduce((a, b) => a + b, 0);
   const done = LEVELS.filter((l) => (prog.stars[l.n] || 0) > 0).length;
   const next = Math.min(prog.unlocked, LEVELS.length);
-  // Dark dusk board with a glass edge (gen 22): the atlas used to
-  // be the one bright cream screen in a dusk game, so it now sits
-  // in the same deep teal night and the gold nodes carry it.
+  // Parchment atlas in daylight (gen 32): a cream board with a
+  // green edge, the six garden bands in fresh hedge green and
+  // the gold nodes carrying the winding path.
   const board = ctx.createLinearGradient(0, 88, 0, 656);
-  board.addColorStop(0, 'rgba(18,46,38,0.98)');
-  board.addColorStop(1, 'rgba(9,28,22,0.98)');
+  board.addColorStop(0, 'rgba(255,252,238,0.98)');
+  board.addColorStop(1, 'rgba(250,238,205,0.98)');
   ctx.fillStyle = board;
   rr(ctx, 24, 88, W - 48, 568, 20); ctx.fill();
-  ctx.strokeStyle = 'rgba(255,214,110,0.6)'; ctx.lineWidth = 3;
+  ctx.strokeStyle = 'rgba(46,125,50,0.7)'; ctx.lineWidth = 3;
   rr(ctx, 24, 88, W - 48, 568, 20); ctx.stroke();
-  ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 2;
+  ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(48, 92); ctx.lineTo(W - 48, 92); ctx.stroke();
-  text(ctx, 'THE GRAND GARDEN ATLAS', 56, 114, 40, '#ffe8a3', 'left', 900);
+  text(ctx, 'THE GRAND GARDEN ATLAS', 56, 114, 40, '#1b4332', 'left', 900);
   const medalsWon = (prog.medals || []).length;
   const lettersWon = LETTERS.filter((l) => (prog.letters || []).includes(l.id)).length;
   const kindsWon = BUTTERFLIES.filter((b) => (prog.butterflies || []).includes(b.id)).length;
   text(ctx, COUNTS.levels + ' mazes · ' + COUNTS.themes + ' gardens · medals ' +
     medalsWon + '/' + COUNTS.medals + ' · letters ' + lettersWon + '/' +
     COUNTS.letters + ' · butterflies ' + kindsWon + '/' + COUNTS.butterflies,
-    58, 141, 18, '#b7e4c7', 'left', 700);
+    58, 141, 18, '#386641', 'left', 700);
   // Totals chips: stars banked, campaign charted, next maze.
   const chips = [
     ['★ ' + totalStars + ' / ' + COUNTS.levels * 3, 'STARS BANKED'],
@@ -2458,14 +2502,14 @@ function drawLevels(ctx, state, t) {
   // sun gems, owned pips lit gold, click a card to buy. The purse
   // is counted big — gems are money now, not just score.
   const stripY = 564;
-  ctx.fillStyle = 'rgba(27,67,50,0.94)';
+  ctx.fillStyle = 'rgba(255,248,220,0.96)';
   rr(ctx, 40, stripY, 1200, 86, 14); ctx.fill();
-  ctx.strokeStyle = 'rgba(255,232,163,0.7)'; ctx.lineWidth = 2;
+  ctx.strokeStyle = 'rgba(46,125,50,0.6)'; ctx.lineWidth = 2;
   rr(ctx, 40, stripY, 1200, 86, 14); ctx.stroke();
-  text(ctx, '◆ FESTIVAL MARKET', 58, stripY + 17, 18, '#ffe8a3', 'left', 900);
+  text(ctx, '◆ FESTIVAL MARKET', 58, stripY + 17, 18, '#1b4332', 'left', 900);
   text(ctx, 'purse ◆ ' + (prog.purse || 0) + ' gems · wares ' +
     wareCount(prog) + '/' + WARES.length + ' · click a ware to buy',
-    1222, stripY + 17, 17, '#b7e4c7', 'right', 900);
+    1222, stripY + 17, 17, '#386641', 'right', 900);
   WARES.forEach((ware, i) => {
     const x = 52 + i * 196, y = stripY + 28, w = 188, h = 50;
     const owned = wareOwned(prog, ware.id);
@@ -2545,16 +2589,16 @@ function drawWin(ctx, state, t) {
   const run = state.run;
   drawMaze(ctx, run, t);
   drawPanel(ctx, run, t);
-  ctx.fillStyle = 'rgba(20,45,30,0.42)';
+  ctx.fillStyle = 'rgba(255,248,220,0.35)';
   ctx.fillRect(0, 64, W, H - 64);
   // Card sits left so Wren standing in the open golden gate, the
   // charted map and the panel all stay visible beside it.
   const bx = 48, by = 100, bw = 624;
-  // Dark glass card, same dusk as the maze — the gold stars and
-  // cream counts carry it; no cream slab breaking the theme.
+  // Parchment card in daylight (gen 32) — gold stars and deep
+  // green counts on cream, same garden as the maze behind it.
   const card = ctx.createLinearGradient(bx, by, bx, by + 488);
-  card.addColorStop(0, 'rgba(10,32,26,0.97)');
-  card.addColorStop(1, 'rgba(16,24,38,0.97)');
+  card.addColorStop(0, 'rgba(255,252,238,0.98)');
+  card.addColorStop(1, 'rgba(250,238,205,0.98)');
   ctx.fillStyle = card;
   rr(ctx, bx, by, bw, 488, 22); ctx.fill();
   ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 4;
@@ -2563,7 +2607,7 @@ function drawWin(ctx, state, t) {
     ? 'YOU OUTRAN THE HEDGE KING!'
     : run.rival
     ? (run.raceWon ? 'YOU BEAT ' + run.rival.def.name.toUpperCase() + ' HOME!' : run.rival.def.name.toUpperCase() + ' GOT THERE FIRST')
-    : 'THROUGH THE GOLDEN GATE!', bx + bw / 2, by + 46, 35, '#ffe8a3', 'center', 900);
+    : 'THROUGH THE GOLDEN GATE!', bx + bw / 2, by + 46, 35, '#1b4332', 'center', 900);
   // Stars, big.
   for (let i = 0; i < 3; i++) {
     const x = bx + bw / 2 + (i - 1) * 88, y = by + 112;
@@ -2618,7 +2662,7 @@ function drawWin(ctx, state, t) {
     (run.weatherPoints ? ' +' + run.weatherPoints : '')]);
   rows.forEach(([label, val], i) => {
     const y = by + 168 + i * 32;
-    text(ctx, label, bx + 52, y, 19, '#b7e4c7', 'left', 900);
+    text(ctx, label, bx + 52, y, 19, '#386641', 'left', 900);
     // Fit the value into the air right of its label, never over it.
     ctx.font = '900 19px "Trebuchet MS", "Segoe UI", sans-serif';
     const labelW = ctx.measureText(label).width;
@@ -2629,7 +2673,7 @@ function drawWin(ctx, state, t) {
       ctx.font = '900 ' + size + 'px "Trebuchet MS", "Segoe UI", sans-serif';
     }
     text(ctx, val, bx + bw - 52, y, size,
-      label === 'MEDALS' ? '#ffd166' : label === 'LETTER · PARADE' ? '#ff8fab' : label === 'GHOST' ? '#67e8f9' : '#fff3cf', 'right', 900);
+      label === 'MEDALS' ? '#b07d10' : label === 'LETTER · PARADE' ? '#d6336c' : label === 'GHOST' ? '#0096c7' : '#1b4332', 'right', 900);
   });
   button(ctx, state, 'next', bx + 40, by + 416, 262, 58, 'NEXT LEVEL ▶', null, true);
   button(ctx, state, 'replay', bx + bw - 302, by + 416, 262, 58, 'REPLAY', null, false);
@@ -2657,21 +2701,28 @@ function drawStudio(ctx, state, t) {
   const { cell, ox, oy } = studioGeometry(studio);
   text(ctx, 'MAZE STUDIO', 1254, 25, 21, '#ffffff', 'right', 900);
   text(ctx, 'paint it · prove it · play it', 1254, 47, 14, '#b7e4c7', 'right', 700);
-  // The canvas board: the same dusk bed as the campaign maze —
-  // dark frame, two-tone checker floor under raised hedges.
-  ctx.fillStyle = 'rgba(8,20,16,0.95)';
+  // The canvas board: the same daylight bed as the campaign
+  // maze — cream frame, two-tone checker floor, raised hedges.
+  ctx.fillStyle = 'rgba(255,251,235,0.96)';
   rr(ctx, MAZE_BOX.x, MAZE_BOX.y, MAZE_BOX.w, MAZE_BOX.h, 18); ctx.fill();
-  ctx.strokeStyle = 'rgba(255,214,110,0.55)'; ctx.lineWidth = 2.5;
+  ctx.strokeStyle = 'rgba(46,125,50,0.65)'; ctx.lineWidth = 2.5;
   rr(ctx, MAZE_BOX.x, MAZE_BOX.y, MAZE_BOX.w, MAZE_BOX.h, 18); ctx.stroke();
   ctx.save();
   rr(ctx, ox, oy, cell * studio.w, cell * studio.h, 10); ctx.clip();
-  ctx.fillStyle = theme.path;
+  // Same grouted garden tiles as the campaign floor (gen 31).
+  ctx.fillStyle = '#d9c08a';
   ctx.fillRect(ox, oy, cell * studio.w, cell * studio.h);
-  ctx.fillStyle = theme.pathAlt;
   for (let y = 0; y < studio.h; y++)
-    for (let x = 0; x < studio.w; x++)
-      if ((x + y) % 2 && studio.grid[y][x] !== 1)
-        ctx.fillRect(ox + x * cell, oy + y * cell, cell, cell);
+    for (let x = 0; x < studio.w; x++) {
+      if (studio.grid[y][x] === 1) continue;
+      const tx = ox + x * cell, ty = oy + y * cell;
+      const inset = Math.max(1.5, cell * 0.045);
+      ctx.fillStyle = (x + y) % 2 ? theme.pathAlt : theme.path;
+      rr(ctx, tx + inset, ty + inset, cell - inset * 2, cell - inset * 2, cell * 0.09);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.55)';
+      ctx.fillRect(tx + inset, ty + inset, cell - inset * 2, Math.max(2, cell * 0.055));
+    }
   for (let y = 0; y < studio.h; y++)
     for (let x = 0; x < studio.w; x++)
       if (studio.grid[y][x] === 1)
@@ -2710,46 +2761,46 @@ function drawStudio(ctx, state, t) {
   const ey = oy + (studio.exit.y + 0.5) * cell;
   drawExitGate(ctx, ex, ey, cell, t);
   ctx.restore();
-  // The palette panel: dark glass like every other panel — 8
+  // The palette panel: parchment like every other panel — 8
   // brushes, the verdict, the share code.
-  ctx.fillStyle = 'rgba(8,26,22,0.94)';
+  ctx.fillStyle = 'rgba(255,252,238,0.98)';
   rr(ctx, PANEL.x, PANEL.y, PANEL.w, PANEL.h, 18); ctx.fill();
-  ctx.strokeStyle = 'rgba(255,214,110,0.55)'; ctx.lineWidth = 2;
+  ctx.strokeStyle = 'rgba(46,125,50,0.7)'; ctx.lineWidth = 2;
   rr(ctx, PANEL.x, PANEL.y, PANEL.w, PANEL.h, 18); ctx.stroke();
-  text(ctx, 'MAZE STUDIO', PANEL.x + PANEL.w / 2, PANEL.y + 26, 25, '#ffe8a3', 'center', 900);
+  text(ctx, 'MAZE STUDIO', PANEL.x + PANEL.w / 2, PANEL.y + 26, 25, '#1b4332', 'center', 900);
   text(ctx, BRUSHES.length + ' brushes · paint · prove · play',
-    PANEL.x + PANEL.w / 2, PANEL.y + 50, 13, '#b7e4c7', 'center', 700);
+    PANEL.x + PANEL.w / 2, PANEL.y + 50, 13, '#386641', 'center', 700);
   BRUSHES.forEach((brush, i) => {
     const bx = PANEL.x + 10 + (i % 2) * 96;
     const by = PANEL.y + 64 + Math.floor(i / 2) * 54;
     const chosen = studio.brush === brush.id;
     const hover = state.hoverId === 'brush:' + brush.id;
-    ctx.fillStyle = chosen ? '#ffe8a3' : hover ? 'rgba(255,255,255,0.22)' : 'rgba(255,255,255,0.10)';
+    ctx.fillStyle = chosen ? '#ffe8a3' : hover ? 'rgba(255,255,255,0.95)' : 'rgba(255,248,220,0.9)';
     rr(ctx, bx, by, 90, 48, 11); ctx.fill();
-    ctx.strokeStyle = chosen ? '#e08a00' : 'rgba(183,228,199,0.45)';
+    ctx.strokeStyle = chosen ? '#e08a00' : 'rgba(56,102,65,0.5)';
     ctx.lineWidth = chosen ? 4 : 2;
     rr(ctx, bx, by, 90, 48, 11); ctx.stroke();
     text(ctx, brush.icon, bx + 45, by + 16, 21, brush.color, 'center', 900);
-    text(ctx, brush.name, bx + 45, by + 37, 13.5, chosen ? '#1b4332' : '#fff3cf', 'center', 900);
+    text(ctx, brush.name, bx + 45, by + 37, 13.5, '#1b4332', 'center', 900);
     state.buttons.push({ id: 'brush:' + brush.id, x: bx, y: by, w: 90, h: 48 });
   });
   const vy = PANEL.y + 64 + 4 * 54 + 28;
   text(ctx, report.solvable ? '✓ SOLVABLE' : '✕ SEALED',
     PANEL.x + PANEL.w / 2, vy, 30,
-    report.solvable ? '#52e0a4' : '#ff5d73', 'center', 900);
+    report.solvable ? '#1e8a56' : '#d90429', 'center', 900);
   text(ctx, report.solvable
       ? 'PAR ' + report.par + ' · ' + report.gems + ' GEMS · ' +
         report.bees + (report.bees === 1 ? ' BEE' : ' BEES')
       : 'gate unreachable — open a path',
-    PANEL.x + PANEL.w / 2, vy + 30, 14.5, '#fff3cf', 'center', 900);
+    PANEL.x + PANEL.w / 2, vy + 30, 14.5, '#1b4332', 'center', 900);
   text(ctx, report.deadEnds + ' DEAD ENDS · ' + report.floors + ' PATHS',
-    PANEL.x + PANEL.w / 2, vy + 54, 13.5, '#b7e4c7', 'center', 700);
+    PANEL.x + PANEL.w / 2, vy + 54, 13.5, '#386641', 'center', 700);
   text(ctx, report.vines + ' VINES · ' + report.thorns + ' THORNS',
-    PANEL.x + PANEL.w / 2, vy + 74, 13.5, '#b7e4c7', 'center', 700);
+    PANEL.x + PANEL.w / 2, vy + 74, 13.5, '#386641', 'center', 700);
   const code = studioCode(studio);
   text(ctx, 'SHARE CODE',
-    PANEL.x + PANEL.w / 2, vy + 102, 13, '#ffd166', 'center', 900);
-  text(ctx, code.slice(0, 30) + '…', PANEL.x + PANEL.w / 2, vy + 120, 10.5, '#b7e4c7', 'center', 700);
+    PANEL.x + PANEL.w / 2, vy + 102, 13, '#b07d10', 'center', 900);
+  text(ctx, code.slice(0, 30) + '…', PANEL.x + PANEL.w / 2, vy + 120, 10.5, '#386641', 'center', 700);
   button(ctx, state, 'studio-play', PANEL.x + 12, PANEL.y + PANEL.h - 112,
     PANEL.w - 24, 48, report.solvable ? '▶ PLAYTEST' : '✕ SEALED',
     null, report.solvable);

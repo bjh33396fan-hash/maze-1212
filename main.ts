@@ -18,7 +18,7 @@
 // bees alike, autumn leaves chart the map from further off, winter
 // freezes the ponds walkable, slows the bees and puts the shifting
 // hedge to sleep under falling snow — one season·weather line in
-// the narrow dark rail beside the wide maze (the finale is 29x17,
+// the narrow parchment rail beside the wide maze (finale 29x17,
 // filling over two thirds of the frame). And the weather
 // rolls over the year: 4 fronts every 18 seconds — a sunshower
 // paying double points for treasures, rain grounding the guard
@@ -103,13 +103,14 @@
 // 10 seconds and sends him back to his throne stunned. 4 modes
 // (campaign, rival race, daily seed, endless time trial), 1–3 star
 // finishes against par, saved progress on the Grand Garden Atlas —
-// all 48 mazes on one winding path through the 6 gardens on a dark
-// dusk-teal board, silhouette hedges (deep-dark bodies under half
-// a cell thick, every exposed edge traced in a bright moonline,
-// extruded side face and cast
-// shadow) under a gate camera zoomed to ~47px cells between Wren
-// and the golden gate, over wide
-// night-dark corridors, the golden route glowing over them,
+// all 48 mazes on one winding path through the 6 gardens on a
+// parchment board, fresh green hedges in daylight (bodies near
+// two thirds of a cell thick, every exposed edge traced in a
+// bright sunline, extruded side face and cast shadow) under a
+// gate camera zoomed to ~47px cells between Wren and the golden
+// gate, over a grouted cream tiled floor whose charted tiles turn
+// saturated magenta where she walked, the golden route burning
+// wide over them,
 // finale nodes crowned, charted nodes gold with stars banked of 144,
 // Wren on the next maze, each keeper guarding her garden's row. A BFS
 // solver robot proves all 48 levels solvable, the keeper's race home,

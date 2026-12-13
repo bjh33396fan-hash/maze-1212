@@ -48,34 +48,28 @@ export const GAME_TAGLINE = 'the maze that blooms where you walk';
 // Six gardens, eight levels each. Every garden re-skins the hedge, the
 // path, the sky and the flowers, and leans on its own trap mix.
 export const THEMES = [
-  // Night-path inversion (gen 25): the strong covers are dark
-  // corridors under lit walls — one hero element on a quiet dark
-  // field — while our near-white paths filled half the frame with
-  // beige and the maze read as camouflage. So the polarity flips:
-  // paths go night-dark in each garden's own tint, hedge tops catch
-  // the moonlight and carry the geometry, and the only bright
-  // things left are the bloom carpet, the golden ribbon, the gate
-  // and the actors. Wall-versus-path contrast stays wide, reversed.
-  // Gen 28: pathAlt moves halfway back to path — the floor checker
-  // quiets so the moonline hedges carry the geometry alone.
-  // Silhouette pass (gen 30): the strong covers are near-black
-  // fields traced with lit wall lines; our moonlit hedge tops were
-  // still the frame's biggest bright mass, green slabs competing
-  // with the actors and the golden ribbon. Hedge bodies drop to
-  // deep silhouette tones in every garden, so only the moonline
-  // edges, the bloom, the ribbon, the gate and the actors burn.
-  { id: 'spring', name: 'Spring Bloom', sky: ['#0b1d18', '#16301f'], hedgeTop: '#1a5230', hedgeSide: '#123a21', hedgeDark: '#0a2614',
-    path: '#16241c', pathAlt: '#1c2f24', flower: ['#ff7eb6', '#ffd166', '#ffffff'], accent: '#ff7eb6', trapBias: ['thorn', 'mud', 'spring'] },
-  { id: 'summer', name: 'Summer Hedge', sky: ['#091c26', '#123026'], hedgeTop: '#17542a', hedgeSide: '#0f3a1e', hedgeDark: '#082712',
-    path: '#12222b', pathAlt: '#182e38', flower: ['#ffb703', '#fb7185', '#ffffff'], accent: '#ffb703', trapBias: ['bee', 'thorn', 'gust'] },
-  { id: 'orchard', name: 'Autumn Orchard', sky: ['#200f06', '#331a09'], hedgeTop: '#6e4214', hedgeSide: '#4a2a0c', hedgeDark: '#2e1a06',
-    path: '#241610', pathAlt: '#2e1e15', flower: ['#e63946', '#f4a261', '#ffe8a3'], accent: '#ff8c42', trapBias: ['snare', 'mud', 'fake'] },
-  { id: 'winter', name: 'Winter Pine', sky: ['#071524', '#10273e'], hedgeTop: '#174a40', hedgeSide: '#0f342c', hedgeDark: '#07211b',
-    path: '#101e2c', pathAlt: '#172a3a', flower: ['#ffffff', '#a8dadc', '#ffd166'], accent: '#4cc9f0', trapBias: ['ice', 'gust', 'thorn'] },
-  { id: 'glass', name: 'Glasshouse', sky: ['#081e18', '#113325'], hedgeTop: '#1a5c3e', hedgeSide: '#123f2b', hedgeDark: '#0a2a1c',
-    path: '#12261e', pathAlt: '#1a3329', flower: ['#ef476f', '#06d6a0', '#ffd166'], accent: '#06d6a0', trapBias: ['portal', 'pond', 'vine'] },
-  { id: 'sunset', name: 'Sunset Terrace', sky: ['#200b26', '#3a1624'], hedgeTop: '#1e4d2c', hedgeSide: '#153620', hedgeDark: '#0b2413',
-    path: '#221428', pathAlt: '#2b1c34', flower: ['#ff5d8f', '#ffb703', '#ffffff'], accent: '#ff5d8f', trapBias: ['bee', 'vine', 'locked'] },
+  // Daylight pass (gen 32): round 3 proved the dark turn wrong —
+  // the bright gen-13 garden scored 586,920, the dusk silhouette
+  // gen-30 scored 523,799 in a field saturated with lantern and
+  // tide darkness. So the garden comes back into daylight: blue
+  // sky, fresh saturated green hedges against cream paths, colour
+  // everywhere — the one sunlit maze among the lanterns. Contrast
+  // stays wide the daylight way: deep green wall, pale path,
+  // actors and the golden gate popping against both. Every
+  // structural gain since gen 13 stays: 68.9% maze, gate camera,
+  // sparse rail, objective banner, all systems and counts.
+  { id: 'spring', name: 'Spring Bloom', sky: ['#8ecdf0', '#fdf3d8'], hedgeTop: '#3d8a3d', hedgeSide: '#256b2a', hedgeDark: '#174a1c',
+    path: '#fdf6dc', pathAlt: '#f3e5bb', flower: ['#ff5d8f', '#ffb703', '#ffffff'], accent: '#e75480', trapBias: ['thorn', 'mud', 'spring'] },
+  { id: 'summer', name: 'Summer Hedge', sky: ['#6ec3f5', '#eafbe7'], hedgeTop: '#2f8a3e', hedgeSide: '#1f6a30', hedgeDark: '#124a20',
+    path: '#fef9e0', pathAlt: '#f7ecc0', flower: ['#ffb703', '#fb7185', '#ffffff'], accent: '#f59e0b', trapBias: ['bee', 'thorn', 'gust'] },
+  { id: 'orchard', name: 'Autumn Orchard', sky: ['#ffd9a0', '#fff3d6'], hedgeTop: '#b06a24', hedgeSide: '#8a4f16', hedgeDark: '#5f3408',
+    path: '#fff2d4', pathAlt: '#f7dfae', flower: ['#e63946', '#f4a261', '#ffe8a3'], accent: '#e76f51', trapBias: ['snare', 'mud', 'fake'] },
+  { id: 'winter', name: 'Winter Pine', sky: ['#a8dcf5', '#ffffff'], hedgeTop: '#1f7a6a', hedgeSide: '#155c50', hedgeDark: '#0c3d34',
+    path: '#ffffff', pathAlt: '#e3f2f7', flower: ['#ffffff', '#4cc9f0', '#ffd166'], accent: '#0096c7', trapBias: ['ice', 'gust', 'thorn'] },
+  { id: 'glass', name: 'Glasshouse', sky: ['#9fe8d8', '#fdfbe8'], hedgeTop: '#1f9a62', hedgeSide: '#157a4a', hedgeDark: '#0c5230',
+    path: '#fdfbe3', pathAlt: '#eef3c8', flower: ['#ef476f', '#06d6a0', '#ffd166'], accent: '#06a67e', trapBias: ['portal', 'pond', 'vine'] },
+  { id: 'sunset', name: 'Sunset Terrace', sky: ['#ffb3c9', '#ffe9c9'], hedgeTop: '#3e8a34', hedgeSide: '#2c6626', hedgeDark: '#1a4515',
+    path: '#fff3d4', pathAlt: '#f9e2b8', flower: ['#ff5d8f', '#ffb703', '#ffffff'], accent: '#e75480', trapBias: ['bee', 'vine', 'locked'] },
 ];
 
 // 48 levels: size, seed, braid (extra loops), trap and treasure budgets.
