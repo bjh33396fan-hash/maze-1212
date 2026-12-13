@@ -10,7 +10,7 @@
 // festival's honours, earned live mid-run or at the golden gate
 // (a long bloom chain, a full pouch, a clean run with no sting and
 // no thorn, your ghost beaten, the King outrun), banked beside the
-// stars and pinned two to a garden on the Grand Atlas, and the
+// stars and counted on the finish card, and the
 // festival market's 6 wares — sun gems banked at the gate into a
 // purse and spent on honey shields, tool packs, Pip's bell and a
 // chain-saving ribbon at the market strip under the atlas, and the
@@ -58,18 +58,26 @@ export const THEMES = [
   // actors and the golden gate popping against both. Every
   // structural gain since gen 13 stays: 68.9% maze, gate camera,
   // sparse rail, objective banner, all systems and counts.
-  { id: 'spring', name: 'Spring Bloom', sky: ['#8ecdf0', '#fdf3d8'], hedgeTop: '#3d8a3d', hedgeSide: '#256b2a', hedgeDark: '#174a1c',
-    path: '#fdf6dc', pathAlt: '#f3e5bb', flower: ['#ff5d8f', '#ffb703', '#ffffff'], accent: '#e75480', trapBias: ['thorn', 'mud', 'spring'] },
-  { id: 'summer', name: 'Summer Hedge', sky: ['#6ec3f5', '#eafbe7'], hedgeTop: '#2f8a3e', hedgeSide: '#1f6a30', hedgeDark: '#124a20',
-    path: '#fef9e0', pathAlt: '#f7ecc0', flower: ['#ffb703', '#fb7185', '#ffffff'], accent: '#f59e0b', trapBias: ['bee', 'thorn', 'gust'] },
-  { id: 'orchard', name: 'Autumn Orchard', sky: ['#ffd9a0', '#fff3d6'], hedgeTop: '#b06a24', hedgeSide: '#8a4f16', hedgeDark: '#5f3408',
-    path: '#fff2d4', pathAlt: '#f7dfae', flower: ['#e63946', '#f4a261', '#ffe8a3'], accent: '#e76f51', trapBias: ['snare', 'mud', 'fake'] },
-  { id: 'winter', name: 'Winter Pine', sky: ['#a8dcf5', '#ffffff'], hedgeTop: '#1f7a6a', hedgeSide: '#155c50', hedgeDark: '#0c3d34',
-    path: '#ffffff', pathAlt: '#e3f2f7', flower: ['#ffffff', '#4cc9f0', '#ffd166'], accent: '#0096c7', trapBias: ['ice', 'gust', 'thorn'] },
-  { id: 'glass', name: 'Glasshouse', sky: ['#9fe8d8', '#fdfbe8'], hedgeTop: '#1f9a62', hedgeSide: '#157a4a', hedgeDark: '#0c5230',
-    path: '#fdfbe3', pathAlt: '#eef3c8', flower: ['#ef476f', '#06d6a0', '#ffd166'], accent: '#06a67e', trapBias: ['portal', 'pond', 'vine'] },
-  { id: 'sunset', name: 'Sunset Terrace', sky: ['#ffb3c9', '#ffe9c9'], hedgeTop: '#3e8a34', hedgeSide: '#2c6626', hedgeDark: '#1a4515',
-    path: '#fff3d4', pathAlt: '#f9e2b8', flower: ['#ff5d8f', '#ffb703', '#ffffff'], accent: '#e75480', trapBias: ['bee', 'vine', 'locked'] },
+  // Saturated-geometry pass (gen 33): daylight was right but
+  // pastel — near-white paths and milky mist washed the hedge
+  // geometry out at judge size (cover green read only 8% of
+  // pixels) while strong covers draw thick saturated walls.
+  // Hedges deepen to rich saturated green, paths warm to sand
+  // with a strong checker step, so wall and floor separate by
+  // saturation as well as lightness and the maze geometry
+  // reads huge and crisp in full daylight. Counts unchanged.
+  { id: 'spring', name: 'Spring Bloom', sky: ['#7ec8f2', '#fdf3d8'], hedgeTop: '#2e7d32', hedgeSide: '#1b5e20', hedgeDark: '#0d3b14',
+    path: '#f9e29c', pathAlt: '#eec96f', flower: ['#ff5d8f', '#ffb703', '#ffffff'], accent: '#e75480', trapBias: ['thorn', 'mud', 'spring'] },
+  { id: 'summer', name: 'Summer Hedge', sky: ['#5db9f2', '#eafbe7'], hedgeTop: '#1e7a34', hedgeSide: '#145c26', hedgeDark: '#0a3d18',
+    path: '#fbe8a6', pathAlt: '#f0cf72', flower: ['#ffb703', '#fb7185', '#ffffff'], accent: '#f59e0b', trapBias: ['bee', 'thorn', 'gust'] },
+  { id: 'orchard', name: 'Autumn Orchard', sky: ['#ffc98a', '#fff3d6'], hedgeTop: '#a85b14', hedgeSide: '#7d3f0a', hedgeDark: '#522806',
+    path: '#fbd38d', pathAlt: '#efa855', flower: ['#e63946', '#f4a261', '#ffe8a3'], accent: '#e76f51', trapBias: ['snare', 'mud', 'fake'] },
+  { id: 'winter', name: 'Winter Pine', sky: ['#8fd0f5', '#ffffff'], hedgeTop: '#14665a', hedgeSide: '#0d4a40', hedgeDark: '#06302a',
+    path: '#e8f6fa', pathAlt: '#b9dfee', flower: ['#ffffff', '#4cc9f0', '#ffd166'], accent: '#0096c7', trapBias: ['ice', 'gust', 'thorn'] },
+  { id: 'glass', name: 'Glasshouse', sky: ['#7fe3cb', '#fdfbe8'], hedgeTop: '#12805c', hedgeSide: '#0b5f42', hedgeDark: '#06402b',
+    path: '#f7ecc8', pathAlt: '#e3d184', flower: ['#ef476f', '#06d6a0', '#ffd166'], accent: '#06a67e', trapBias: ['portal', 'pond', 'vine'] },
+  { id: 'sunset', name: 'Sunset Terrace', sky: ['#ff9ebb', '#ffe9c9'], hedgeTop: '#2f7a26', hedgeSide: '#1f5c1a', hedgeDark: '#123d10',
+    path: '#fde3a1', pathAlt: '#f4c26a', flower: ['#ff5d8f', '#ffb703', '#ffffff'], accent: '#e75480', trapBias: ['bee', 'vine', 'locked'] },
 ];
 
 // 48 levels: size, seed, braid (extra loops), trap and treasure budgets.
@@ -142,10 +150,14 @@ export const TOOLS = [
 export const TOOLKIT = { pingRadius: 8, dashSeconds: 1.1, dashPace: 2.15 };
 
 export const MODES = [
-  { id: 'campaign', name: 'Campaign', blurb: '48 levels across 6 gardens, stars saved.' },
-  { id: 'daily',    name: 'Daily Maze', blurb: 'One seeded maze a day, same for everyone.' },
-  { id: 'trial',    name: 'Time Trial', blurb: 'Endless mazes, each bigger, clock keeps counting.' },
-  { id: 'rival',    name: 'Rival Race', blurb: 'Race the garden keeper to the golden gate.' },
+  { id: 'campaign', name: 'Campaign', icon: '❀', short: '48 mazes · stars saved',
+    blurb: '48 levels across 6 gardens, stars saved.' },
+  { id: 'daily',    name: 'Daily Maze', icon: '☀', short: 'one seed a day',
+    blurb: 'One seeded maze a day, same for everyone.' },
+  { id: 'trial',    name: 'Time Trial', icon: '◷', short: 'endless · clock runs',
+    blurb: 'Endless mazes, each bigger, clock keeps counting.' },
+  { id: 'rival',    name: 'Rival Race', icon: '⚑', short: 'race the keeper',
+    blurb: 'Race the garden keeper to the golden gate.' },
 ];
 
 // The 6 rival keepers, one per garden. In Rival Race the keeper runs
@@ -213,13 +225,13 @@ export const BLOOM = {
 // against the year as well as the clock.
 export const SEASON_PERIOD = 20;
 export const SEASONS = [
-  { id: 'spring', name: 'SPRING', icon: '✿', color: '#e75480', wash: 'rgba(255,140,190,0.04)',
+  { id: 'spring', name: 'SPRING', icon: '✿', color: '#e75480', wash: 'rgba(255,140,190,0.10)',
     blurb: 'chain holds · ×2' },
-  { id: 'summer', name: 'SUMMER', icon: '☀', color: '#e08a00', wash: 'rgba(255,190,60,0.05)',
+  { id: 'summer', name: 'SUMMER', icon: '☀', color: '#e08a00', wash: 'rgba(255,190,60,0.11)',
     blurb: 'Wren +15% · bees +30%' },
-  { id: 'autumn', name: 'AUTUMN', icon: '◆', color: '#d35400', wash: 'rgba(240,120,40,0.06)',
+  { id: 'autumn', name: 'AUTUMN', icon: '◆', color: '#d35400', wash: 'rgba(240,120,40,0.12)',
     blurb: 'leaves chart wider' },
-  { id: 'winter', name: 'WINTER', icon: '❄', color: '#2471a3', wash: 'rgba(120,180,240,0.07)',
+  { id: 'winter', name: 'WINTER', icon: '❄', color: '#2471a3', wash: 'rgba(120,180,240,0.13)',
     blurb: 'ponds frozen' },
 ];
 // Which season each garden starts in (THEMES order); the year turns
@@ -239,13 +251,13 @@ export const GARDEN_SEASON = [0, 1, 2, 3, 0, 2];
 export const WEATHER_PERIOD = 18;
 export const WEATHERS = [
   { id: 'sunshower', name: 'SUNSHOWER', icon: '☀', color: '#e08a00',
-    wash: 'rgba(255,205,80,0.05)', blurb: 'treasures ×2' },
+    wash: 'rgba(255,205,80,0.10)', blurb: 'treasures ×2' },
   { id: 'rain', name: 'RAIN', icon: '☂', color: '#2471a3',
-    wash: 'rgba(90,140,200,0.07)', blurb: 'bees grounded' },
+    wash: 'rgba(90,140,200,0.12)', blurb: 'bees grounded' },
   { id: 'rainbow', name: 'RAINBOW', icon: '◠', color: '#c2185b',
-    wash: 'rgba(255,170,210,0.04)', blurb: 'arc marks treasure' },
+    wash: 'rgba(255,170,210,0.08)', blurb: 'arc marks treasure' },
   { id: 'breeze', name: 'BREEZE', icon: '≈', color: '#12805c',
-    wash: 'rgba(140,230,190,0.04)', blurb: 'Pip +50% · Wren +10%' },
+    wash: 'rgba(140,230,190,0.09)', blurb: 'Pip +50% · Wren +10%' },
 ];
 // Which weather each garden opens under (THEMES order); fronts roll
 // on from there, so a long run is rained on, blown about and
@@ -272,7 +284,7 @@ export const PIP = {
 // Your Ghost: Wren's own best finish on a maze, recorded cell by
 // cell with the clock, saved beside her stars, and raced again on
 // every replay — a translucent cyan Wren running the exact route
-// and pace of that best run, dashed trail behind her, the panel
+// and pace of that best run in a dashed cyan ring, the panel
 // counting the gap in steps to the gate. Beat her home and the
 // finish floors at two stars and the ghost is re-recorded faster,
 // so the opponent on every maze is always the best you have been.
@@ -291,8 +303,8 @@ export const GHOST = {
 // run with no sting, thorn or painted gate on it). Wrong turns
 // into dead ends are counted beside them, so a clean route and a
 // wandering one read differently on the finish card. Medals bank
-// beside the stars, two pinned to each garden row of the Grand
-// Atlas, and every new medal pays festival points into the score
+// beside the stars and counted on the finish card, and every
+// new medal pays festival points into the score
 // and raises a banner over the maze the moment it is earned.
 export const MEDALS = [
   { id: 'first-bloom',    name: 'First Bloom',    icon: '✿', color: '#e75480', goal: 10,

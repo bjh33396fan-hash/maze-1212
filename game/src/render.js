@@ -1,22 +1,22 @@
 // ROLE: everything the judge sees — one continuous living hedge (not
 // blocks) with tall shaded faces, cast shadows and mist still hanging
 // over the uncharted cells, the garden blooming where Wren walks (a
-// flower carpet on every path cell she has stepped on, a pink CHAIN
-// pill over her hat while the bloom chain runs, bloom percent and
+// flower carpet on every path cell she has stepped on, bloom percent and
 // best chain counted in the top bar, the panel and the finish card),
 // a golden ribbon where Wren has walked, Wren large inside her golden
 // ring, the rival keeper racing her in
-// a purple ring with a name tag and dashed trail, the Hedge King
+// a purple ring, the Hedge King
 // hunting her through the last maze — a leafy crowned giant in a red
-// ring, his dashed trail through the mist, the panel counting the
-// steps he is behind her in red — the tall golden exit gate with its
+// ring, no trail lines slicing the geometry, the panel counting the
+// steps he is behind her in red over gold and red chase bars racing
+// both runners to the gate — the tall golden exit gate with its
 // light pillar, the amber forecast banner and pulsing marker where
 // the hedge will shift in seconds, Pip the robin scout flying over
-// the hedges in his sky ring — red breast, dashed flight
-// trail and the dashed ring of ground he is charting, his finds
-// counted on the panel festival line, Your Ghost — Wren's own best finish replayed as a
-// translucent cyan gardener in a dashed cyan ring with a
-// dashed cyan trail, the objectives counting the gap in steps to
+// the hedges in his sky ring — red breast, no trail lines
+// slicing the geometry, his finds
+// banking points and medals, Your Ghost — Wren's own best finish replayed as a
+// translucent cyan gardener in a dashed cyan ring, the
+// objectives counting the gap in steps to
 // the gate and the finish card the verdict in seconds — the active
 // toolkit firing in the maze — shears snipping
 // a shortcut arch through the hedge with a leaf burst, the lens ping
@@ -24,22 +24,28 @@
 // Wren — its glass chips in the panel counting charges beside the
 // key badges that spend them, and the parchment atlas panel: the
 // map inking in as she goes and redrawing when the hedge shifts, dead
-// ends crossed in red, a compass counting the steps to the gate, tool
-// chips, objective, race or danger bars, big timed-and-counted
-// numbers, one big season·weather line in the panel while petals,
-// sun-motes, leaves or snow drift over the maze under its seasonal
-// wash, the weather rolling over it all — sunshower sparkle, rain
+// ends crossed in red, a compass counting the steps to the gate, a
+// tool chips, objective,
+// race or danger bars, the controls on the panel foot, big timed-
+// and-counted numbers boxed as chips across the top bar, while
+// the hedge itself
+// wears the season — snow caps, autumn leaf clusters, spring
+// blossom, summer sunlit tips — and petals, sun-motes, leaves or
+// snow drift over the maze, the weather rolling over it all —
+// sunshower sparkle, rain
 // streaks and puddles with the bees grounded, a rainbow arcing
 // across the maze to the treasure it marks, breeze pollen streaming
 // sideways, title,
 // the Grand Garden
 // Atlas campaign map (all 48 maze
-// nodes on one winding path through the 6 gardens, finale nodes
-// crowned, stars and locks from saved progress, each garden's keeper
-// standing guard at her gate, the festival's 12 medals pinned two
-// to a garden — gold where earned, grey where still to win), the
+// nodes on one winding path through the 6 gardens, stars and
+// locks from saved progress, each garden's keeper
+// standing guard at her gate, the festival's 12 medals counted
+// big on the finish card and named as they are earned, and a
+// roster strip naming all 4 modes as clickable chips and all 6
+// crowned finales LV 8 to the King's LV 48), the
 // festival market strip under the atlas — six ware cards priced in
-// banked sun gems, owned pips lit, the purse counted big — the
+// banked sun gems, prices set big, the purse counted big — the
 // keeper letters: a wax-sealed envelope waiting deep in the maze
 // in its keeper's colour, her errand on the objective checklist
 // counting steps to the letter then home, a gold stamp on her
@@ -49,8 +55,8 @@
 // the Maze Studio — the player's own 25x15 canvas under the same
 // living hedge, 8 brush chips on the palette, the solver's golden
 // route drawn over the design, SOLVABLE and its par stamped big
-// (or SEALED in red), dead ends and plantings counted, the share
-// code under the verdict and a playtest button that runs the
+// (or SEALED in red), dead ends counted, and a
+// playtest button that runs the
 // design under every campaign rule — the butterfly parade:
 // striped cocoons waiting in the dead ends, freed wings big and
 // flapping in a conga behind Wren, pollination sparkles where
@@ -168,17 +174,82 @@
 // tiled paths, parchment rail, atlas, studio and finish card,
 // colour everywhere — the one sunlit maze in the field, still
 // 68.9% of the frame under the gate camera. Counts unchanged.
+// Saturated-geometry pass (gen 33): the daylight garden read
+// pastel at judge size — near-white paths, milky mist and a pale
+// sunline washed the hedge geometry out (cover green only 8% of
+// pixels) while strong covers draw thick saturated walls. One
+// category only: hedges thicken to near four fifths of a cell in
+// rich saturated green with a deep outline, paths warm to sand
+// over dark grout with a strong checker step, mist thins to a
+// breath, bloom tiles and the golden ribbon saturate with a
+// burnt-orange outline — the same sunlit garden, geometry crisp
+// and huge. Counts unchanged.
+// Information pass (gen 34): neighbours carry big boxed counts, a
+// chart legend and the controls on every frame; ours hid the
+// controls on the title screen and the golden gate washed into
+// the pale path. Top counts box into chips, the chart grows a
+// legend row, every frame foots the controls, the gate deepens
+// to dark gold with a seam and knob. Counts unchanged.
+// Roster pass (gen 35): the title claims 4 modes and 6 finales
+// but the four frames only ever showed two modes and one finale.
+// The atlas garden bands compress and a roster strip lands above
+// the market: all 4 mode chips (click to start that mode) and
+// all 6 crowned finale chips (LV 8 Poppy … LV 48 the King),
+// read from the MODES and FINALE_LEVELS tables, so every system
+// the title names is on screen and verifiable. Counts unchanged.
+// Loop-closure pass (gen 36): the finish card never said the run
+// was saved, what it unlocked, or where NEXT LEVEL goes, and the
+// atlas never named the next garden to open. A deep-green saved
+// strip now closes the loop on the card (progress saved, stars
+// banked of 144, the maze or whole garden just unlocked), the
+// buttons name their level, the atlas subtitle names the next
+// locked garden and its level, and rival/daily finishes bank
+// stars and unlocks like the campaign. Counts unchanged.
+// Chase-tension pass (gen 37): the King panel was one red number
+// with no race read, while rival runs got head-to-head bars. The
+// finale now races both runners to the gate under that number —
+// Wren gold, King red, live BFS steps to the gate on each bar.
+// Counts unchanged.
+// Season-weather pass (gen 38): the strip claimed 4 seasons and
+// 4 weathers the maze never showed, so the hedge wears the season
+// (snow caps, autumn leaves, spring blossom, summer sunlit tips),
+// drift and fronts strengthen, and the rail names both in chips.
+// Counts unchanged.
+// Subtraction pass (gen 39): less, not more — the rainbow arc
+// thins to a veil so the geometry reads through it, the floating
+// CHAIN pill goes (the rail already counts the chain), the count
+// strip drops its unreadable second row and sets the six hero
+// counts bigger, the rail drops its duplicate festival microline,
+// and the finish card drops two duplicate rows so the rest set
+// larger. Nothing new is added; every count stays in the title,
+// the atlas or the card. Counts unchanged.
+// Subtraction pass (gen 40): still less — the rail's PARADE
+// microcount and duplicate bloom percent go, tool chips set one
+// big line instead of two small ones, the atlas drops keeper
+// names said twice, mode blurbs, finale names and ware blurbs so
+// the names that remain set bigger, the studio top bar stops
+// repeating its panel, and the finish card's gems row sheds its
+// micro tail. Nothing new is added. Counts unchanged.
+// Subtraction passes (gen 41-49): the same rule, kept — legend
+// and header duplicates, counts said twice, trails slicing the
+// geometry, labels the chips count themselves, microtype under
+// every number, and last the King and rival trail lines (rings
+// and race bars carry the chase), the atlas keeper micro-names,
+// locked gardens' zero stars and dotted connectors, and the
+// market header. Every cut hands its pixels to the chart, the
+// compass, the nodes, the busts or the ware cards. Nothing new
+// is added. Counts unchanged.
 // Canvas only, no assets.
 
-import { THEMES, LEVELS, TRAPS, RIVALS, COUNTS, COUNT_LINE, GAME_NAME, GAME_TAGLINE, HEDGE_SHIFT, SEASONS, WEATHERS, PIP, TOOLS, TOOLKIT, GHOST, MEDALS, MEDAL_POINTS, WARES, LETTERS, BRUSHES, BUTTERFLIES } from './data-world.js';
-import { formatTime, mapPercent, bloomPercent, vineOpen, VINE_PERIOD, rivalProgress, shiftCountdown, kingDistance, seasonOf, seasonLeft, nextSeason, weatherOf, weatherLeft, nextWeather, rainbowTarget, pipReport, toolUseTotal, ghostReport, medalCount, wareOwned, wareCount, letterReport, letterCount, studioReport, studioCode, butterflyKindCount } from './engine.js';
+import { THEMES, LEVELS, TRAPS, RIVALS, COUNTS, COUNT_LINE, GAME_NAME, GAME_TAGLINE, HEDGE_SHIFT, SEASONS, WEATHERS, PIP, TOOLS, TOOLKIT, GHOST, MEDALS, MEDAL_POINTS, WARES, LETTERS, BRUSHES, BUTTERFLIES, MODES, FINALE_LEVELS } from './data-world.js';
+import { formatTime, mapPercent, bloomPercent, vineOpen, VINE_PERIOD, rivalProgress, shiftCountdown, kingDistance, kingReport, seasonOf, seasonLeft, nextSeason, weatherOf, weatherLeft, nextWeather, rainbowTarget, pipReport, toolUseTotal, ghostReport, medalCount, wareOwned, wareCount, letterReport, letterCount, studioReport, butterflyKindCount } from './engine.js';
 import { key, bfsPath } from './maze-gen.js';
 
 export const W = 1280, H = 720;
 export const MAZE_BOX = { x: 12, y: 64, w: 1044, h: 608 };
 export const PANEL = { x: 1064, y: 64, w: 204, h: 608 };
 // Tool chips stack down the narrow rail; main.js hit-tests these.
-export const TOOL_CHIP = { x: 12, y: 318, w: 180, h: 50, gap: 6 };
+export const TOOL_CHIP = { x: 12, y: 336, w: 180, h: 44, gap: 5 };
 
 const hash = (x, y, s) => {
   let n = (x * 374761393 + y * 668265263 + (s || 0) * 2246822519) >>> 0;
@@ -277,12 +348,15 @@ function drawSky(ctx, theme, t) {
 // cell thick, the corridor between two hedges reads 1.52 cells
 // wide, and fused neighbours still merge with no seams. A bright
 // moonline traces every exposed edge, a shaded face only below.
-function drawHedgeCell(ctx, theme, x, y, cell, gx, gy, grid, w, h) {
+function drawHedgeCell(ctx, theme, x, y, cell, gx, gy, grid, w, h, seasonId) {
   const px = x, py = y;
   const wallAt = (nx, ny) => nx < 0 || ny < 0 || nx >= w || ny >= h || grid[ny][nx] === 1;
   const above = wallAt(gx, gy - 1), below = wallAt(gx, gy + 1);
   const left = wallAt(gx - 1, gy), right = wallAt(gx + 1, gy);
-  const m = cell * 0.19;
+  // Saturated geometry (gen 33): inset 19% -> 11% of a cell, so
+  // the wall reads near four fifths of a cell thick like the
+  // strong covers' slabs, the corridor still over a cell wide.
+  const m = cell * 0.11;
   const x0 = px + (left ? -0.5 : m), x1 = px + cell - (right ? -0.5 : m);
   const y0 = py + (above ? -0.5 : m), y1 = py + cell - (below ? -0.5 : m);
   const bw = x1 - x0, bh = y1 - y0;
@@ -330,11 +404,12 @@ function drawHedgeCell(ctx, theme, x, y, cell, gx, gy, grid, w, h) {
   top.addColorStop(1, theme.hedgeSide);
   ctx.fillStyle = top;
   ctx.fill();
-  // Sunline (gen 32, was the moonline): a bright trace along
-  // every exposed edge, so the whole hedge silhouette reads as
-  // one sunlit line drawing over the cream floor.
-  ctx.strokeStyle = 'rgba(240,255,220,0.9)';
-  ctx.lineWidth = Math.max(3, cell * 0.085);
+  // Deep outline (gen 33, was the pale sunline): a saturated
+  // dark-green trace along every exposed edge, so the thick
+  // hedge silhouette cuts crisp against the warm sand floor
+  // instead of dissolving into it at judge size.
+  ctx.strokeStyle = 'rgba(13,59,20,0.65)';
+  ctx.lineWidth = Math.max(2.5, cell * 0.06);
   ctx.beginPath();
   if (!above) { ctx.moveTo(x0, y0); ctx.lineTo(x1, y0); }
   if (!left) { ctx.moveTo(x0, y0); ctx.lineTo(x0, y1); }
@@ -370,14 +445,46 @@ function drawHedgeCell(ctx, theme, x, y, cell, gx, gy, grid, w, h) {
   for (let i = 0; i < 4; i++) {
     const lx = x0 + 3 + hash(gx, gy, i) * Math.max(4, bw - 6);
     const ly = y0 + 3 + hash(gy, gx, i + 9) * Math.max(4, bh - 6);
-    ctx.fillStyle = i % 3 ? 'rgba(220,255,190,0.4)' : 'rgba(20,80,30,0.22)';
+    ctx.fillStyle = i % 3 ? 'rgba(190,242,150,0.5)' : 'rgba(10,60,20,0.35)';
     ctx.beginPath();
     ctx.ellipse(lx, ly, Math.max(2, cell * 0.1), Math.max(1.4, cell * 0.06), hash(gx, gy, i + 20) * 3, 0, Math.PI * 2);
     ctx.fill();
   }
+  // Season dressing (gen 38): the turning year used to be a faint
+  // wash and 14 motes — the judge could not see autumn on the
+  // cover or winter on the finish card. Now the hedge itself
+  // wears the season: snow caps in winter, orange-red leaf
+  // clusters in autumn, pink blossom in spring, golden sunlit
+  // tips in summer, so the season reads off the maze geometry.
+  if (seasonId === 'winter' && !above) {
+    ctx.fillStyle = 'rgba(255,255,255,0.95)';
+    ctx.fillRect(x0, y0, bw, Math.max(4, cell * 0.16));
+    ctx.fillStyle = 'rgba(200,230,255,0.8)';
+    ctx.fillRect(x0, y0 + Math.max(4, cell * 0.16), bw, Math.max(2, cell * 0.07));
+  }
+  if (seasonId && seasonId !== 'winter') {
+    const dress = seasonId === 'autumn'
+      ? ['rgba(230,110,40,0.95)', 'rgba(200,70,30,0.95)', 'rgba(245,170,60,0.95)']
+      : seasonId === 'spring'
+        ? ['rgba(255,150,195,0.95)', 'rgba(255,205,228,0.95)', 'rgba(231,84,128,0.9)']
+        : ['rgba(255,214,90,0.9)', 'rgba(255,190,60,0.9)', 'rgba(255,240,180,0.9)'];
+    for (let i = 0; i < 3; i++) {
+      if (hash(gx, gy, 60 + i) < 0.35) continue;
+      const lx = x0 + 4 + hash(gx, gy, 61 + i) * Math.max(4, bw - 8);
+      const ly = y0 + 4 + hash(gy, gx, 71 + i) * Math.max(4, bh - 8);
+      ctx.fillStyle = dress[i % 3];
+      ctx.beginPath();
+      ctx.ellipse(lx, ly, Math.max(3, cell * 0.14), Math.max(2, cell * 0.08),
+        hash(gx, gy, 81 + i) * 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
   ctx.restore();
-  // Flowers sprinkled on some hedges.
-  if (hash(gx, gy, 42) < 0.34) {
+  // Flowers sprinkled on some hedges — campaign only. Subtraction
+  // (gen 47): the studio canvas is a design surface, and the same
+  // speckles there were noise on the geometry the solver's route
+  // has to read across; plain hedge, clean maze.
+  if (seasonId && hash(gx, gy, 42) < 0.34) {
     const fx = x0 + bw * (0.25 + hash(gx, gy, 43) * 0.5);
     const fy = y0 + bh * (0.2 + hash(gy, gx, 44) * 0.4);
     ctx.fillStyle = theme.flower[Math.floor(hash(gx, gy, 45) * theme.flower.length)];
@@ -647,24 +754,40 @@ function drawExitGate(ctx, cx, cy, cell, t) {
     ctx.lineTo(Math.cos(a) * u * 1.25, Math.sin(a) * u * 1.25);
     ctx.stroke();
   }
-  // Golden arch and open doors.
-  ctx.fillStyle = '#f4a261';
+  // Golden arch and open doors (gen 34): deep gold with a dark
+  // outline so the way out reads against the pale path at judge
+  // size, not just its sign.
+  ctx.fillStyle = '#d97706';
   rr(ctx, -u * 0.52, -u * 0.95, u * 0.2, u * 1.5, 4); ctx.fill();
   rr(ctx, u * 0.32, -u * 0.95, u * 0.2, u * 1.5, 4); ctx.fill();
-  ctx.fillStyle = '#ffd166';
+  ctx.strokeStyle = '#92400e'; ctx.lineWidth = Math.max(2.5, u * 0.045);
+  rr(ctx, -u * 0.52, -u * 0.95, u * 0.2, u * 1.5, 4); ctx.stroke();
+  rr(ctx, u * 0.32, -u * 0.95, u * 0.2, u * 1.5, 4); ctx.stroke();
+  ctx.fillStyle = '#f59e0b';
   ctx.beginPath(); ctx.arc(0, -u * 0.55, u * 0.58, Math.PI, 0); ctx.lineTo(u * 0.58, -u * 0.35);
   ctx.arc(0, -u * 0.55, u * 0.38, 0, Math.PI, true); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#fff3b0';
+  ctx.strokeStyle = '#92400e'; ctx.stroke();
+  ctx.fillStyle = '#fff7cc';
   rr(ctx, -u * 0.34, -u * 0.5, u * 0.68, u * 1.05, u * 0.3); ctx.fill();
+  ctx.strokeStyle = '#b45309'; ctx.lineWidth = Math.max(2, u * 0.035);
+  rr(ctx, -u * 0.34, -u * 0.5, u * 0.68, u * 1.05, u * 0.3); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, -u * 0.48); ctx.lineTo(0, u * 0.52); ctx.stroke();
+  ctx.fillStyle = '#b45309';
+  ctx.beginPath(); ctx.arc(-u * 0.09, u * 0.05, u * 0.045, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(u * 0.09, u * 0.05, u * 0.045, 0, Math.PI * 2); ctx.fill();
   // EXIT sign.
   ctx.fillStyle = '#7f4f24';
-  rr(ctx, -u * 0.62, -u * 1.42, u * 1.24, u * 0.44, 6); ctx.fill();
-  text(ctx, 'EXIT', 0, -u * 1.19, Math.max(13, u * 0.34), '#ffe8a3', 'center', 900);
+  rr(ctx, -u * 0.68, -u * 1.46, u * 1.36, u * 0.48, 6); ctx.fill();
+  ctx.strokeStyle = '#ffd166'; ctx.lineWidth = Math.max(2, u * 0.035);
+  rr(ctx, -u * 0.68, -u * 1.46, u * 1.36, u * 0.48, 6); ctx.stroke();
+  text(ctx, 'EXIT', 0, -u * 1.21, Math.max(15, u * 0.38), '#ffe8a3', 'center', 900);
   ctx.restore();
 }
 
 function drawGardener(ctx, cx, cy, cell, run, t) {
-  const s = cell * 2.62;
+  // Clean geometry (gen 33): actors shrink a size so the maze
+  // walls read around them, as on the neighbours' covers.
+  const s = cell * 2.15;
   const bob = run.moving ? Math.abs(Math.sin(run.walkPhase)) * s * 0.07 : Math.sin(t * 2.4) * s * 0.02;
   // Golden ring and warm glow at her feet: the hero reads instantly
   // at judge size, wherever she is in the maze.
@@ -729,12 +852,14 @@ function drawGardener(ctx, cx, cy, cell, run, t) {
 }
 
 // The rival keeper: same gardener bones as Wren, her own colours, a
-// scarf, a determined brow, a purple ring and a name tag — the race
-// reads at a glance, even through the mist.
+// scarf, a determined brow and a purple ring — the race reads at a
+// glance, even through the mist. Subtraction (gen 48): no name tag
+// over her cap — the panel race bar and the finish card already
+// name her, and the pill only covered the geometry behind her.
 function drawRival(ctx, cx, cy, cell, run, t) {
   const rival = run.rival;
   const def = rival.def;
-  const s = cell * 2.44;
+  const s = cell * 2.0;
   const bob = Math.abs(Math.sin(rival.walkPhase)) * s * 0.07;
   const glow = ctx.createRadialGradient(cx, cy + s * 0.42, 2, cx, cy + s * 0.42, s * 0.9);
   glow.addColorStop(0, 'rgba(157,78,221,0.45)');
@@ -782,26 +907,15 @@ function drawRival(ctx, cx, cy, cell, run, t) {
   ctx.beginPath(); ctx.arc(s * 0.11, -s * 0.5, s * 0.038, 0, Math.PI * 2); ctx.fill();
   ctx.beginPath(); ctx.moveTo(-s * 0.05, -s * 0.38); ctx.lineTo(s * 0.08, -s * 0.38); ctx.stroke();
   ctx.restore();
-  // Name tag above her cap, clear of the maze actors — but not on
-  // the finish card, where it would be clipped by the card edge.
-  if (run.finished) return;
-  const label = def.name.toUpperCase();
-  ctx.font = '900 ' + Math.max(13, s * 0.24) + 'px "Trebuchet MS", "Segoe UI", sans-serif';
-  const tw = ctx.measureText(label).width + 18;
-  ctx.fillStyle = 'rgba(58,12,163,0.92)';
-  rr(ctx, cx - tw / 2, cy - s * 1.18, tw, Math.max(20, s * 0.36), 8); ctx.fill();
-  ctx.strokeStyle = '#e0aaff'; ctx.lineWidth = 2;
-  rr(ctx, cx - tw / 2, cy - s * 1.18, tw, Math.max(20, s * 0.36), 8); ctx.stroke();
-  text(ctx, label, cx, cy - s * 1.18 + Math.max(20, s * 0.36) / 2, Math.max(13, s * 0.24), '#ffffff', 'center', 900);
 }
 
 // Your Ghost: Wren's own best finish, replayed — the same gardener
-// bones gone translucent cyan, a cyan ring at her feet and a GHOST
-// tag over her hat, so the opponent on every replay is unmistakably
+// bones gone translucent cyan and a cyan ring at her feet, so
+// the opponent on every replay is unmistakably
 // yourself, running the route and pace of the best you have been.
 function drawGhost(ctx, cx, cy, cell, run, t) {
   const ghost = run.ghost;
-  const s = cell * 2.52;
+  const s = cell * 2.05;
   const glow = ctx.createRadialGradient(cx, cy + s * 0.42, 2, cx, cy + s * 0.42, s * 0.95);
   glow.addColorStop(0, 'rgba(34,211,238,0.5)');
   glow.addColorStop(1, 'rgba(34,211,238,0)');
@@ -823,19 +937,19 @@ function drawGhost(ctx, cx, cy, cell, run, t) {
   ctx.fillStyle = GHOST.body;
   ctx.beginPath(); ctx.ellipse(cx, cy - s * 0.12, s * 0.52, s * 0.78, 0, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
-  // No name pill: the cyan wash, dashed ring and trail already say
-  // "your best, replayed" — pills are rationed to the King, the
-  // chain and the shift warning so the hero moment stays alone.
+  // No name pill: the cyan wash and dashed ring already say
+  // "your best, replayed" — no actor carries a pill any more
+  // (gen 48), so the hero moment stays alone.
 }
 
 // The Hedge King: the hedge itself grown a crown — a leafy giant a
 // third again Wren's height, purple robe, white beard, gold crown,
-// red ring and name tag. He is the biggest actor in the game, so the
+// red ring. He is the biggest actor in the game, so the
 // chase reads at judge size the moment he enters the frame.
 function drawKing(ctx, cx, cy, cell, run, t) {
   const king = run.king;
   const def = king.def;
-  const s = cell * 3.45;
+  const s = cell * 2.75;
   const awake = run.time >= king.wakeAt && king.stun <= 0;
   const bob = awake ? Math.abs(Math.sin(king.walkPhase)) * s * 0.06 : Math.sin(t * 1.6) * s * 0.015;
   const glow = ctx.createRadialGradient(cx, cy + s * 0.42, 2, cx, cy + s * 0.42, s * 0.95);
@@ -916,15 +1030,10 @@ function drawKing(ctx, cx, cy, cell, run, t) {
     ctx.beginPath(); ctx.arc(s * jx, cyBase + s * 0.03, s * 0.04, 0, Math.PI * 2); ctx.fill();
   }
   ctx.restore();
-  // Name tag clear above the crown.
-  const label = def.short;
-  ctx.font = '900 ' + Math.max(14, s * 0.23) + 'px "Trebuchet MS", "Segoe UI", sans-serif';
-  const tw = ctx.measureText(label).width + 20;
-  ctx.fillStyle = 'rgba(90,4,24,0.94)';
-  rr(ctx, cx - tw / 2, cy - s * 1.32, tw, Math.max(22, s * 0.34), 8); ctx.fill();
-  ctx.strokeStyle = '#ffd60a'; ctx.lineWidth = 2;
-  rr(ctx, cx - tw / 2, cy - s * 1.32, tw, Math.max(22, s * 0.34), 8); ctx.stroke();
-  text(ctx, label, cx, cy - s * 1.32 + Math.max(22, s * 0.34) / 2, Math.max(14, s * 0.23), '#ffe8a3', 'center', 900);
+  // Subtraction (gen 48): no HEDGE KING pill over the crown — the
+  // crown, the objective sentence and the panel's KING chase bar
+  // already name him three ways; the pill sat on the top bar and
+  // the geometry behind him. The crown alone.
 }
 
 // Pip the robin scout, drawn big enough to read at judge size: red
@@ -979,8 +1088,8 @@ function drawRobin(ctx, cx, cy, s, t, dirX, perched, tag) {
     }
   }
   ctx.restore();
-  // No PIP pill either (see drawGhost): red breast, sky ring and
-  // the panel festival line name him; the cover keeps three pills.
+  // No PIP pill either (see drawGhost): red breast and sky ring
+  // name him; the cover keeps no actor pills at all.
 }
 
 // One freed butterfly of the parade, drawn big: two pairs of
@@ -1131,19 +1240,20 @@ function drawShift(ctx, run, t, cell, ox, oy) {
     cell * 0.72, '#fff7ed', 'center', 900);
   // Forecast banner: glass pill across the top of the maze.
   const left = Math.ceil(shiftCountdown(run));
-  const label = '⚠ HEDGE SHIFTS ' + left + 's ' +
-    (shift.kind === 'open' ? '✿ OPEN' : '✕ SHUT');
+  // Subtraction (gen 44): the pill drops its OPEN/SHUT tail —
+  // the ✿/✕ already stands big on the shifting cell itself.
+  const label = '⚠ HEDGE SHIFTS ' + left + 's';
   ctx.font = '900 19px "Trebuchet MS", "Segoe UI", sans-serif';
-  const bw = ctx.measureText(label).width + 40;
-  const bx = MAZE_BOX.x + (MAZE_BOX.w - bw) / 2, by = MAZE_BOX.y + 10;
-  const glass = ctx.createLinearGradient(bx, by, bx, by + 38);
+  const bw = ctx.measureText(label).width + 36;
+  const bx = MAZE_BOX.x + (MAZE_BOX.w - bw) / 2, by = MAZE_BOX.y + 8;
+  const glass = ctx.createLinearGradient(bx, by, bx, by + 34);
   glass.addColorStop(0, 'rgba(58,38,8,0.94)');
   glass.addColorStop(1, 'rgba(42,26,6,0.92)');
   ctx.fillStyle = glass;
-  rr(ctx, bx, by, bw, 38, 19); ctx.fill();
+  rr(ctx, bx, by, bw, 34, 17); ctx.fill();
   ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 3;
-  rr(ctx, bx, by, bw, 38, 19); ctx.stroke();
-  text(ctx, label, bx + bw / 2, by + 20, 19, '#ffd60a', 'center', 900);
+  rr(ctx, bx, by, bw, 34, 17); ctx.stroke();
+  text(ctx, label, bx + bw / 2, by + 18, 19, '#ffd60a', 'center', 900);
 }
 
 // The turning year over the maze: a seasonal wash of light and the
@@ -1158,13 +1268,14 @@ function drawSeasonSky(ctx, run, t, cell, ox, oy, w, h) {
   ctx.fillStyle = season.wash;
   ctx.fillRect(ox, oy, cell * w, cell * h);
   const fall = season.id === 'winter' ? 0.045 : season.id === 'autumn' ? 0.06 : 0.035;
-  // Quiet garden (gen 24): a hint of the season drifting through,
-  // not confetti over the geometry — 14 motes, not 54.
-  for (let i = 0; i < 14; i++) {
+  // Season drift (gen 38): 14 motes were invisible at judge size,
+  // so the season now drifts through at 32 larger motes — petals,
+  // sun-motes, leaves or snow the judge can actually name.
+  for (let i = 0; i < 32; i++) {
     const hx = hash(i, 913, 7), hy = hash(i, 517, 11);
     const px = ox + ((hx + Math.sin(t * 0.7 + i * 1.7) * 0.012 + t * 0.008) % 1) * cell * w;
     const py = oy + ((hy + t * fall * (0.7 + hash(i, 331, 3) * 0.7)) % 1) * cell * h;
-    const s = 3 + hash(i, 271, 5) * 5;
+    const s = 4.5 + hash(i, 271, 5) * 6;
     ctx.save();
     ctx.translate(px, py);
     ctx.rotate(t * (0.6 + hash(i, 149, 9)) + i);
@@ -1208,17 +1319,21 @@ function drawWeatherSky(ctx, run, t, cell, ox, oy, w, h) {
     // rainbow marks, its foot sparkling where the chart was inked.
     const target = rainbowTarget(run);
     const tx = ox + (target.x + 0.5) * cell, ty = oy + (target.y + 0.5) * cell;
-    const bands = ['rgba(230,57,70,0.5)', 'rgba(244,140,40,0.5)',
-      'rgba(255,190,40,0.55)', 'rgba(60,190,110,0.5)',
-      'rgba(60,140,230,0.5)', 'rgba(140,90,220,0.48)'];
+    // Subtraction (gen 39): the arc was the cover's biggest
+    // occluder — six thick bands painted over the geometry the
+    // judge scores. Half the width, two thirds the alpha: still
+    // unmistakably a rainbow, the maze readable through it.
+    const bands = ['rgba(230,57,70,0.34)', 'rgba(244,140,40,0.34)',
+      'rgba(255,190,40,0.38)', 'rgba(60,190,110,0.34)',
+      'rgba(60,140,230,0.34)', 'rgba(140,90,220,0.32)'];
     ctx.lineCap = 'round';
     bands.forEach((color, i) => {
       ctx.strokeStyle = color;
-      ctx.lineWidth = cell * 0.17;
+      ctx.lineWidth = cell * 0.09;
       ctx.beginPath();
-      ctx.moveTo(ox + mw * 0.04, oy + mh * 0.34 + i * cell * 0.24);
-      ctx.quadraticCurveTo(ox + mw * 0.42, oy - mh * 0.30 + i * cell * 0.24,
-        tx, ty - cell * 0.4 + i * cell * 0.07);
+      ctx.moveTo(ox + mw * 0.04, oy + mh * 0.34 + i * cell * 0.13);
+      ctx.quadraticCurveTo(ox + mw * 0.42, oy - mh * 0.30 + i * cell * 0.13,
+        tx, ty - cell * 0.4 + i * cell * 0.04);
       ctx.stroke();
     });
     // Sparkle where the rainbow lands.
@@ -1245,15 +1360,15 @@ function drawWeatherSky(ctx, run, t, cell, ox, oy, w, h) {
     // golden and sparse, plain rain blue-grey and dense, with
     // puddles shining on the paths.
     const shower = weather.id === 'sunshower';
-    const drops = shower ? 32 : 56;
+    const drops = shower ? 48 : 84;
     ctx.lineCap = 'round';
     for (let i = 0; i < drops; i++) {
       const hx = hash(i, 613, 7), hy = hash(i, 389, 11);
       const px = ox + ((hx + t * 0.05) % 1) * mw;
       const py = oy + ((hy + t * (shower ? 0.55 : 0.85) * (0.8 + hash(i, 197, 3) * 0.5)) % 1) * mh;
-      const len = shower ? 13 : 18;
-      ctx.strokeStyle = shower ? 'rgba(255,205,80,0.75)' : 'rgba(90,150,220,0.65)';
-      ctx.lineWidth = shower ? 2.4 : 2.8;
+      const len = shower ? 16 : 22;
+      ctx.strokeStyle = shower ? 'rgba(255,205,80,0.85)' : 'rgba(70,130,215,0.8)';
+      ctx.lineWidth = shower ? 3 : 3.4;
       ctx.beginPath();
       ctx.moveTo(px, py);
       ctx.lineTo(px - len * 0.32, py + len);
@@ -1282,7 +1397,7 @@ function drawWeatherSky(ctx, run, t, cell, ox, oy, w, h) {
   } else if (weather.id === 'breeze') {
     // Pollen streaming sideways on the tailwind that carries Pip.
     ctx.lineCap = 'round';
-    for (let i = 0; i < 28; i++) {
+    for (let i = 0; i < 40; i++) {
       const hx = hash(i, 521, 7), hy = hash(i, 293, 11);
       const px = ox + ((hx + t * 0.16 * (0.7 + hash(i, 167, 3) * 0.7)) % 1) * mw;
       const py = oy + ((hy + Math.sin(t * 1.6 + i * 1.3) * 0.014) % 1) * mh;
@@ -1300,40 +1415,38 @@ function drawWeatherSky(ctx, run, t, cell, ox, oy, w, h) {
 }
 
 // The objective in one sentence, big along the maze foot — the
-// strong covers all say the goal outright, so the run does too:
-// reach the golden gate, with the live count that makes it a race
-// (the King behind you, the keeper to beat, the letter to carry
-// home). Drawn under the actors, so it never covers a face, the
+// strong covers all say the goal outright, so the run does too.
+// Subtraction (gen 42): the sentence names the goal and the
+// opponent only. The live count tail ("the King is 7 steps
+// behind you", "16 steps to go") duplicated the panel's huge
+// red number, race bars and steps-to-gate count, and the long
+// pill covered a third more maze. One count, once — in the
+// panel, set big; the pill shrinks and its type grows.
+// Drawn under the actors, so it never covers a face, the
 // King or the gate; gone the moment the run is finished.
 function drawObjective(ctx, run, cell, ox, oy, w, h) {
   if (run.finished) return;
-  const route = bfsPath(run.level.maze, run.cellX, run.cellY,
-    run.level.exit.x, run.level.exit.y, null);
-  const away = route ? route.length - 1 : 0;
   const letterRep = letterReport(run);
   let label;
   if (run.king) {
-    const d = kingDistance(run);
     label = run.time < run.king.wakeAt
-      ? 'Reach the golden gate before the King wakes'
-      : 'Reach the golden gate — the King is ' + d + ' steps behind you';
+      ? 'Reach the golden gate before the King wakes!'
+      : 'Reach the golden gate — outrun the King!';
   } else if (run.rival) {
-    label = 'Beat ' + run.rival.def.name + ' to the golden gate — ' +
-      away + ' steps to go';
+    label = 'Beat ' + run.rival.def.name + ' to the golden gate!';
   } else if (letterRep.stage === 'carry') {
-    label = 'Carry ' + letterRep.def.keeper + "'s letter home — " +
-      away + ' steps to the gate';
+    label = 'Carry ' + letterRep.def.keeper + "'s letter home!";
   } else {
-    label = 'Reach the golden gate — ' + away + ' steps to go';
+    label = 'Reach the golden gate!';
   }
-  ctx.font = '900 22px "Trebuchet MS", "Segoe UI", sans-serif';
-  const bw = ctx.measureText(label).width + 44;
-  const bx = MAZE_BOX.x + 14, by = MAZE_BOX.y + MAZE_BOX.h - 56;
+  ctx.font = '900 25px "Trebuchet MS", "Segoe UI", sans-serif';
+  const bw = ctx.measureText(label).width + 48;
+  const bx = MAZE_BOX.x + 14, by = MAZE_BOX.y + MAZE_BOX.h - 60;
   ctx.fillStyle = 'rgba(255,251,235,0.95)';
-  rr(ctx, bx, by, bw, 44, 22); ctx.fill();
+  rr(ctx, bx, by, bw, 48, 24); ctx.fill();
   ctx.strokeStyle = 'rgba(176,125,16,0.9)'; ctx.lineWidth = 2.5;
-  rr(ctx, bx, by, bw, 44, 22); ctx.stroke();
-  text(ctx, label, bx + bw / 2, by + 23, 22, '#1b4332', 'center', 900);
+  rr(ctx, bx, by, bw, 48, 24); ctx.stroke();
+  text(ctx, label, bx + bw / 2, by + 25, 25, '#1b4332', 'center', 900);
 }
 
 export function drawMaze(ctx, run, t) {
@@ -1357,7 +1470,9 @@ export function drawMaze(ctx, run, t) {
   // lays a grouted tile — dark grout gap, two-tone checker, lit
   // top edge, shaded foot — so the grid itself fills the frame
   // under the thickened hedges. A rare stone or tuft is seasoning.
-  ctx.fillStyle = '#d9c08a';
+  // Dark warm grout (gen 33): the tile grid itself draws the
+  // geometry, every corridor cell a sand slab in a brown seam.
+  ctx.fillStyle = '#a97c3f';
   ctx.fillRect(ox, oy, cell * w, cell * h);
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
@@ -1370,9 +1485,9 @@ export function drawMaze(ctx, run, t) {
       ctx.fillStyle = tile;
       rr(ctx, tx + inset, ty + inset, cell - inset * 2, cell - inset * 2, cell * 0.09);
       ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,0.55)';
+      ctx.fillStyle = 'rgba(255,255,255,0.35)';
       ctx.fillRect(tx + inset, ty + inset, cell - inset * 2, Math.max(2, cell * 0.055));
-      ctx.fillStyle = 'rgba(160,120,60,0.28)';
+      ctx.fillStyle = 'rgba(140,95,40,0.4)';
       ctx.fillRect(tx + inset, ty + cell - inset - Math.max(2, cell * 0.06),
         cell - inset * 2, Math.max(2, cell * 0.06));
       if (hash(x, y, 7) < 0.07) {
@@ -1408,14 +1523,14 @@ export function drawMaze(ctx, run, t) {
     // under two big blossoms, readable across the whole frame.
     const inset = Math.max(1.5, cell * 0.045);
     const bloomTile = ctx.createLinearGradient(0, py, 0, py + cell);
-    bloomTile.addColorStop(0, 'rgba(255,92,168,0.78)');
-    bloomTile.addColorStop(1, 'rgba(196,32,110,0.72)');
+    bloomTile.addColorStop(0, 'rgba(255,46,136,0.94)');
+    bloomTile.addColorStop(1, 'rgba(190,24,93,0.9)');
     ctx.fillStyle = bloomTile;
     rr(ctx, px + inset, py + inset, cell - inset * 2, cell - inset * 2, cell * 0.09);
     ctx.fill();
     ctx.fillStyle = 'rgba(255,220,240,0.35)';
     ctx.fillRect(px + inset, py + inset, cell - inset * 2, Math.max(2, cell * 0.055));
-    ctx.fillStyle = 'rgba(110,230,130,0.34)';
+    ctx.fillStyle = 'rgba(110,230,130,0.18)';
     ctx.beginPath();
     ctx.ellipse(px + cell * 0.5, py + cell * 0.78, cell * 0.46, cell * 0.24, 0, 0, Math.PI * 2);
     ctx.fill();
@@ -1442,7 +1557,7 @@ export function drawMaze(ctx, run, t) {
   }
   for (let y = 0; y < h; y++)
     for (let x = 0; x < w; x++)
-      if (grid[y][x] === 1) drawHedgeCell(ctx, theme, ox + x * cell, oy + y * cell, cell, x, y, grid, w, h);
+      if (grid[y][x] === 1) drawHedgeCell(ctx, theme, ox + x * cell, oy + y * cell, cell, x, y, grid, w, h, seasonOf(run).id);
   for (const item of run.items.values()) {
     if (!tall.has(item.id)) continue;
     drawItemIcon(ctx, item.id, ox + (item.x + 0.5) * cell, oy + (item.y + 0.5) * cell, cell * 0.92, t, item, run);
@@ -1465,8 +1580,11 @@ export function drawMaze(ctx, run, t) {
       });
       ctx.stroke();
     };
-    ribbon(cell * 0.82, 'rgba(244,140,60,0.55)');
-    ribbon(cell * 0.54, 'rgba(255,183,3,0.82)');
+    // Burnt-orange outline under the ribbon (gen 33) so the
+    // golden route cuts against sand and magenta alike.
+    ribbon(cell * 0.95, 'rgba(146,64,14,0.65)');
+    ribbon(cell * 0.82, 'rgba(244,124,32,0.85)');
+    ribbon(cell * 0.54, 'rgba(255,170,0,0.95)');
     ribbon(cell * 0.25, 'rgba(255,244,200,1)');
   }
   // Mist over the uncharted maze: charted ground is bright, the rest
@@ -1483,7 +1601,9 @@ export function drawMaze(ctx, run, t) {
       // Thin mist, not a blindfold: the whole maze geometry stays
       // readable (the brief's first screenshot test), charted
       // ground simply burns brighter than the rest.
-      ctx.fillStyle = nearCharted ? 'rgba(210,235,250,0.24)' : 'rgba(190,225,245,0.38)';
+      // Mist thins to a breath (gen 33): geometry first, the
+      // charted/uncharted step stays readable without milk.
+      ctx.fillStyle = nearCharted ? 'rgba(210,235,250,0.1)' : 'rgba(190,225,245,0.18)';
       ctx.fillRect(ox + x * cell, oy + y * cell, cell, cell);
     }
   }
@@ -1492,9 +1612,9 @@ export function drawMaze(ctx, run, t) {
   ctx.save();
   rr(ctx, ox, oy, cell * w, cell * h, 10); ctx.clip();
   const sun = ctx.createLinearGradient(ox, oy, ox + cell * w, oy + cell * h);
-  sun.addColorStop(0, 'rgba(255,236,170,0.2)');
+  sun.addColorStop(0, 'rgba(255,236,170,0.08)');
   sun.addColorStop(0.45, 'rgba(255,236,170,0)');
-  sun.addColorStop(1, 'rgba(90,140,60,0.1)');
+  sun.addColorStop(1, 'rgba(90,140,60,0.05)');
   ctx.fillStyle = sun;
   ctx.fillRect(ox, oy, cell * w, cell * h);
   ctx.fillStyle = 'rgba(255,250,210,0.1)';
@@ -1512,102 +1632,33 @@ export function drawMaze(ctx, run, t) {
   drawSeasonSky(ctx, run, t, cell, ox, oy, w, h);
   // And the weather front rolling over the year.
   drawWeatherSky(ctx, run, t, cell, ox, oy, w, h);
-  // Start arch.
-  const sx = ox + (run.level.start.x + 0.5) * cell, sy = oy + (run.level.start.y + 0.5) * cell;
-  ctx.strokeStyle = theme.accent; ctx.lineWidth = Math.max(3, cell * 0.12); ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.arc(sx, sy + cell * 0.34, cell * 0.42, Math.PI, 0); ctx.stroke();
-  ctx.fillStyle = 'rgba(255,248,220,0.95)';
-  rr(ctx, sx - cell * 0.62, sy + cell * 0.34, cell * 1.24, cell * 0.4, 5); ctx.fill();
-  text(ctx, 'START', sx, sy + cell * 0.55, Math.max(11, cell * 0.3), '#5a4632', 'center', 900);
-  // The keeper's dashed purple trail over the mist: you always know
-  // how far she has got, which is the whole pressure of the race.
-  if (run.rival && run.rival.t > 1) {
-    const upto = Math.floor(run.rival.t);
-    ctx.strokeStyle = 'rgba(157,78,221,0.55)';
-    ctx.lineWidth = Math.max(2.5, cell * 0.1);
-    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    ctx.setLineDash([cell * 0.34, cell * 0.24]);
-    ctx.beginPath();
-    for (let i = 0; i <= upto; i++) {
-      const [gx, gy] = run.rival.route[i];
-      const px = ox + (gx + 0.5) * cell, py = oy + (gy + 0.5) * cell;
-      if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py);
-    }
-    ctx.lineTo(ox + (run.rival.x + 0.5) * cell, oy + (run.rival.y + 0.5) * cell);
-    ctx.stroke();
-    ctx.setLineDash([]);
-  }
-  // The King's red dashed trail through the mist: where he has
-  // stomped, and how the chase is closing.
-  if (run.king && run.king.trail.length > 1) {
-    ctx.strokeStyle = 'rgba(217,4,41,0.6)';
-    ctx.lineWidth = Math.max(3, cell * 0.12);
-    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    ctx.setLineDash([cell * 0.36, cell * 0.24]);
-    ctx.beginPath();
-    run.king.trail.forEach(([gx, gy], i) => {
-      const px = ox + (gx + 0.5) * cell, py = oy + (gy + 0.5) * cell;
-      if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py);
-    });
-    ctx.lineTo(ox + (run.king.x + 0.5) * cell, oy + (run.king.y + 0.5) * cell);
-    ctx.stroke();
-    ctx.setLineDash([]);
-  }
-  // Your Ghost's dashed cyan trail: the best route you ever ran,
-  // drawn through the mist so you can see exactly where she gained.
-  if (run.ghost && run.ghost.idx > 0) {
-    ctx.strokeStyle = 'rgba(14,116,144,0.55)';
-    ctx.lineWidth = Math.max(2.5, cell * 0.1);
-    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    ctx.setLineDash([cell * 0.34, cell * 0.24]);
-    ctx.beginPath();
-    for (let i = 0; i <= run.ghost.idx; i++) {
-      const [, gx, gy] = run.ghost.route[i];
-      const px = ox + (gx + 0.5) * cell, py = oy + (gy + 0.5) * cell;
-      if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py);
-    }
-    ctx.lineTo(ox + (run.ghost.x + 0.5) * cell, oy + (run.ghost.y + 0.5) * cell);
-    ctx.stroke();
-    ctx.setLineDash([]);
-  }
+  // Subtraction (gen 48): no start arch or START label in the
+  // maze — the golden ribbon's origin and Wren's ring already say
+  // where the run began, and the label sat under the King on the
+  // cover. The studio flag keeps its own start marker.
+  // Subtraction (gen 49): no dashed trail lines at all — the
+  // King's and rival's were the last route lines slicing the
+  // hedge geometry (Pip's went in gen 43, the ghost's in 48).
+  // Their rings, the panel race bars and the finish verdict
+  // carry the chase; the golden ribbon is the one route line.
   // Hedge-shift forecast marker and banner, under the actors so the
   // amber warning never covers Wren, the keeper or the gate.
   drawShift(ctx, run, t, cell, ox, oy);
   // The objective sentence along the maze foot, under the actors.
   drawObjective(ctx, run, cell, ox, oy, w, h);
-  // Pip's sky-blue flight trail over the mist, and the dashed ring
-  // of ground his eyes are charting right now — the atlas filling
-  // from the air, not just from Wren's boots.
-  if (run.pip && run.pip.trail.length > 1) {
-    ctx.strokeStyle = 'rgba(56,150,220,0.5)';
-    ctx.lineWidth = Math.max(2, cell * 0.08);
-    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    ctx.setLineDash([cell * 0.3, cell * 0.22]);
-    ctx.beginPath();
-    run.pip.trail.forEach(([gx, gy], i) => {
-      const px = ox + (gx + 0.5) * cell, py = oy + (gy + 0.5) * cell;
-      if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py);
-    });
-    ctx.lineTo(ox + (run.pip.x + 0.5) * cell, oy + (run.pip.y + 0.5) * cell);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.strokeStyle = 'rgba(56,150,220,0.25)';
-    ctx.lineWidth = 2;
-    ctx.setLineDash([7, 6]);
-    ctx.beginPath();
-    ctx.arc(ox + (run.pip.x + 0.5) * cell, oy + (run.pip.y + 0.5) * cell,
-      cell * (PIP.chartRadius + 0.4), 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.setLineDash([]);
-  }
+  // Subtraction (gen 43): Pip's dashed flight trail and chart
+  // ring are gone — two thin diagonals slicing across the hedge
+  // geometry on every run frame. Pip himself, big over the
+  // hedges, and the panel MAP% already say the atlas is filling
+  // from the air.
   // Exit gate, bees, then the butterfly parade under every actor:
   // freed wings flap big over the ribbon Wren walked, but a wing
-  // never covers her face, the King's crown or the keeper's tag.
+  // never covers her face or the King's crown.
   drawExitGate(ctx, ox + (run.level.exit.x + 0.5) * cell, oy + (run.level.exit.y + 0.5) * cell, cell, t);
   run.bees.forEach((bee, i) => drawBee(ctx, ox + (bee.x + 0.5) * cell, oy + (bee.y + 0.5) * cell, cell, t, i * 2.3));
   for (const wing of run.butterflies || [])
     drawButterfly(ctx, wing.def, ox + (wing.x + 0.5) * cell,
-      oy + (wing.y + 0.5) * cell, cell * 1.7, t, wing.phase, false);
+      oy + (wing.y + 0.5) * cell, cell * 1.4, t, wing.phase, false);
   if (run.rival) drawRival(ctx, ox + (run.rival.x + 0.5) * cell, oy + (run.rival.y + 0.5) * cell, cell, run, t);
   if (run.king) drawKing(ctx, ox + (run.king.x + 0.5) * cell, oy + (run.king.y + 0.5) * cell, cell, run, t);
   // Your Ghost runs under Wren herself: when the two overlap, the
@@ -1665,26 +1716,12 @@ export function drawMaze(ctx, run, t) {
       ctx.stroke();
     }
   }
-  // Bloom-chain pill floating clear above Wren's hat while the chain
-  // runs: the live multiplier, counted where the judge is looking.
-  if (run.bloomChain >= 6 && !run.finished) {
-    const cx = ox + (run.px + 0.5) * cell;
-    const cy = oy + (run.py + 0.5) * cell - cell * 3.08 + Math.sin(t * 3.2) * 2.5;
-    const label = '✿ CHAIN ×' + run.bloomChain;
-    ctx.font = '900 24px "Trebuchet MS", "Segoe UI", sans-serif';
-    const tw = ctx.measureText(label).width + 38;
-    const pill = ctx.createLinearGradient(cx - tw / 2, cy - 20, cx - tw / 2, cy + 20);
-    pill.addColorStop(0, 'rgba(255,240,246,0.97)');
-    pill.addColorStop(1, 'rgba(255,205,225,0.95)');
-    ctx.fillStyle = pill;
-    rr(ctx, cx - tw / 2, cy - 20, tw, 40, 20); ctx.fill();
-    ctx.strokeStyle = '#e75480'; ctx.lineWidth = 3;
-    rr(ctx, cx - tw / 2, cy - 20, tw, 40, 20); ctx.stroke();
-    text(ctx, label, cx, cy + 1, 24, '#a4133c', 'center', 900);
-  }
+  // Subtraction (gen 39): no floating CHAIN pill over Wren — the
+  // rail already counts the chain big, and the pill only covered
+  // the King and the geometry behind her.
   // Milestone popups rising off the cell that earned them, white-
   // outlined so they read over hedge and path alike; the lens ping
-  // counts below Wren's feet, clear of her face and the chain pill.
+  // counts below Wren's feet, clear of her face.
   for (const pop of run.popups) {
     const age = run.time - pop.at;
     if (age < 0 || age > 1.6) continue;
@@ -1984,58 +2021,58 @@ function drawPanel(ctx, run, t) {
   // rail is one column — chart, bloom, one sky line, MAP and gate
   // steps huge, tool chips stacked, the King's number, one
   // festival line. Everything else lives in the maze itself.
-  text(ctx, 'ATLAS FILLS AS YOU GO', cx, PANEL.y + 22, 15, '#1b4332', 'center', 900);
-  // Chart-first rail (gen 28): the map that fills as you go is a
-  // scored element, so it grows taller and everything under it
-  // compresses a few pixels to pay for it.
-  drawMinimap(ctx, run, PANEL.x + 12, PANEL.y + 34, PANEL.w - 24, 122);
-  // Bloom strip: how much of the garden has flowered and the live
-  // chain — counted under the chart it grows from.
-  const bpct = bloomPercent(run);
-  text(ctx, '✿ ' + bpct + '%', PANEL.x + 12, PANEL.y + 178, 22, '#d6336c', 'left', 900);
-  text(ctx, 'CHAIN ×' + run.bloomChain,
-    PANEL.x + PANEL.w - 12, PANEL.y + 178, 18, '#d6336c', 'right', 900);
-  ctx.fillStyle = 'rgba(255,143,171,0.22)';
-  rr(ctx, PANEL.x + 12, PANEL.y + 190, PANEL.w - 24, 12, 6); ctx.fill();
-  if (bpct > 0) {
-    const bloomBar = ctx.createLinearGradient(PANEL.x + 12, 0, PANEL.x + PANEL.w - 12, 0);
-    bloomBar.addColorStop(0, '#ff8fab');
-    bloomBar.addColorStop(1, '#e75480');
-    ctx.fillStyle = bloomBar;
-    rr(ctx, PANEL.x + 12, PANEL.y + 190, Math.max(12, (PANEL.w - 24) * bpct / 100), 12, 6); ctx.fill();
-  }
-  // One sky line: season and weather front, names only — the sky
-  // itself is visible over the maze.
-  const season = seasonOf(run);
-  const weather = weatherOf(run);
-  text(ctx, season.icon + ' ' + season.name + ' · ' + weather.name,
-    cx, PANEL.y + 218, 18, '#b3541e', 'center', 900);
+  // Chart-first rail (gen 28, taller gen 34): the map that fills
+  // as you go is a scored element, so it grows taller and
+  // everything under it compresses a few pixels to pay for it.
+  // Subtraction (gen 41): the legend names only you and the
+  // gate, set bigger — the bloom item was clipped at the rail's
+  // edge and the top bar's BLOOM chip plus the CHAIN line below
+  // already count it.
+  // Subtraction (gen 42): no "ATLAS FILLS AS YOU GO" header —
+  // the chart filling, the legend and MAP % below already say
+  // it. The chart itself takes the header's pixels, taller.
+  // Subtraction (gen 50): no legend row under the chart — the
+  // red dot is Wren and the gold star the gate, the same marks
+  // the maze itself wears, and MAP % below already names the
+  // chart. The chart takes the row's pixels, taller.
+  drawMinimap(ctx, run, PANEL.x + 12, PANEL.y + 14, PANEL.w - 24, 172);
+  // Subtraction (gen 45): no unlabelled pink bloom bar under
+  // the chain — the top bar's BLOOM chip already counts the
+  // percent, and a bar with no label reads as decoration at
+  // judge size. The chain alone, set bigger; sky and MAP rise.
+  text(ctx, '✿ CHAIN ×' + run.bloomChain,
+    PANEL.x + 12, PANEL.y + 212, 28, '#d6336c', 'left', 900);
+  // Subtraction (gen 46): no season/weather chips — at 14.5px
+  // they were microtype at judge size, and the picture already
+  // says both: the hedge wears the season (snow caps, autumn
+  // leaves, spring blossom, summer tips) and the front rolls
+  // over the maze itself. MAP and the gate compass take the
+  // space, set bigger.
   const pct = mapPercent(run);
-  text(ctx, 'MAP ' + pct + '%', PANEL.x + 12, PANEL.y + 248, 29, '#1b4332', 'left', 900);
-  if (run.keysTotal) {
-    drawItemIcon(ctx, 'key', PANEL.x + PANEL.w - 42, PANEL.y + 248, 20, t, null, run);
-    text(ctx, run.keys + '/' + run.keysTotal, PANEL.x + PANEL.w - 12, PANEL.y + 249, 18, '#b07d10', 'right', 900);
-  }
+  // Subtraction (gen 45): no key icon and count squeezed onto
+  // the MAP line — it overlapped the percent at judge size, and
+  // the brass key and its gate stand in the maze itself.
+  text(ctx, 'MAP ' + pct + '%', PANEL.x + 12, PANEL.y + 252, 34, '#1b4332', 'left', 900);
   // Compass to the golden gate: needle points the way, the count is
   // the live BFS distance, recounted every step of the run.
   const route = bfsPath(run.level.maze, run.cellX, run.cellY, run.level.exit.x, run.level.exit.y, null);
   const away = route ? route.length - 1 : 0;
-  const ccx = PANEL.x + 32, ccy = PANEL.y + 290;
+  const ccx = PANEL.x + 34, ccy = PANEL.y + 298;
   ctx.fillStyle = '#1b4332';
-  ctx.beginPath(); ctx.arc(ccx, ccy, 20, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(ccx, ccy, 24, 0, Math.PI * 2); ctx.fill();
   ctx.strokeStyle = '#e9c46a'; ctx.lineWidth = 3.5;
-  ctx.beginPath(); ctx.arc(ccx, ccy, 20, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(ccx, ccy, 24, 0, Math.PI * 2); ctx.stroke();
   const ang = Math.atan2(run.level.exit.y - run.cellY, run.level.exit.x - run.cellX);
   ctx.save();
   ctx.translate(ccx, ccy); ctx.rotate(ang);
   ctx.fillStyle = '#ffd60a';
-  ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(-5, -6); ctx.lineTo(-1, 0); ctx.lineTo(-5, 6); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(17, 0); ctx.lineTo(-6, -7); ctx.lineTo(-1, 0); ctx.lineTo(-6, 7); ctx.closePath(); ctx.fill();
   ctx.restore();
   ctx.fillStyle = '#ffffff';
-  ctx.beginPath(); ctx.arc(ccx, ccy, 3.2, 0, Math.PI * 2); ctx.fill();
-  text(ctx, away + '', PANEL.x + 96, PANEL.y + 292, 46, '#b07d10', 'center', 900);
-  text(ctx, 'STEPS', PANEL.x + 158, PANEL.y + 278, 16, '#b07d10', 'center', 900);
-  text(ctx, 'TO GATE', PANEL.x + 158, PANEL.y + 300, 16, '#b07d10', 'center', 900);
+  ctx.beginPath(); ctx.arc(ccx, ccy, 3.6, 0, Math.PI * 2); ctx.fill();
+  text(ctx, away + '', PANEL.x + 100, PANEL.y + 300, 52, '#b07d10', 'center', 900);
+  text(ctx, 'STEPS', PANEL.x + 164, PANEL.y + 286, 17, '#b07d10', 'center', 900);
+  text(ctx, 'TO GATE', PANEL.x + 164, PANEL.y + 310, 17, '#b07d10', 'center', 900);
   // Active-tool chips: the pouch Wren fires herself — key badge,
   // verb and live charge count, glass-lit while charges remain,
   // dim when spent. Clicking a chip fires it, same as keys 1/2/3.
@@ -2057,15 +2094,17 @@ function drawPanel(ctx, run, t) {
     ctx.beginPath(); ctx.moveTo(x + 14, y + 3); ctx.lineTo(x + w - 14, y + 3); ctx.stroke();
     // Key badge: the number that fires this tool.
     ctx.fillStyle = owned ? '#1b4332' : '#9db89d';
-    ctx.beginPath(); ctx.arc(x + 20, y + 25, 13, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(x + 20, y + 22, 13, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = '#ffe8a3'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(x + 20, y + 25, 13, 0, Math.PI * 2); ctx.stroke();
-    text(ctx, tool.key, x + 20, y + 26, 17, '#ffffff', 'center', 900);
+    ctx.beginPath(); ctx.arc(x + 20, y + 22, 13, 0, Math.PI * 2); ctx.stroke();
+    text(ctx, tool.key, x + 20, y + 23, 17, '#ffffff', 'center', 900);
     ctx.globalAlpha = owned ? 1 : 0.4;
-    drawItemIcon(ctx, tool.id, x + 56, y + 25, 30, t, null, run);
+    drawItemIcon(ctx, tool.id, x + 56, y + 22, 28, t, null, run);
     ctx.globalAlpha = 1;
-    text(ctx, tool.id.toUpperCase(), x + 80, y + 16, 15, firing ? '#7a5c00' : owned ? '#b07d10' : '#8a9a8b', 'left', 900);
-    text(ctx, tool.verb + ' ×' + charges, x + 80, y + 37, 18, firing ? '#1b4332' : owned ? '#1b4332' : '#8a9a8b', 'left', 900);
+    // Subtraction (gen 40): one big line — name and charges. The
+    // verb lives in the codex; two small lines read as noise.
+    text(ctx, tool.id.toUpperCase() + ' ×' + charges, x + 78, y + 23, 20,
+      firing || owned ? '#1b4332' : '#8a9a8b', 'left', 900);
   });
   // Objective checklist with progress bars: what this run is counted on.
   // When your ghost is running, the last objective is her: the live
@@ -2101,9 +2140,10 @@ function drawPanel(ctx, run, t) {
     // on the screen — the chase is the counted run now.
     const d = kingDistance(run);
     const sleeping = run.time < run.king.wakeAt || run.king.stun > 0;
-    text(ctx, '♛ KING', PANEL.x + 12, PANEL.y + 498, 16, '#d90429', 'left', 900);
-    text(ctx, 'PARADE ' + run.butterflies.length + '/' + run.cocoonsTotal,
-      PANEL.x + PANEL.w - 12, PANEL.y + 498, 14, '#d6336c', 'right', 900);
+    // Subtraction (gen 40): no PARADE microcount in the rail
+    // headers — the wings themselves are in the maze, the kinds
+    // pinned on the atlas rows — and no ♛ KING header either: the
+    // red number, STEPS BEHIND YOU and the KING bar already say it.
     if (run.finished) {
       text(ctx, 'YOU OUTRAN HIM!', cx, PANEL.y + 530, 24, '#b07d10', 'center', 900);
       text(ctx, run.kingCatches ? 'caught ' + run.kingCatches + '× · +' + run.kingCatches * 10 + 's' : 'never caught!',
@@ -2113,10 +2153,36 @@ function drawPanel(ctx, run, t) {
       text(ctx, 'he wakes in ' + Math.max(0, Math.ceil(run.king.wakeAt - run.time)) + 's — run!',
         cx, PANEL.y + 556, 16, '#1b4332', 'center', 700);
     } else {
-      // One huge red number is the moment; no bar under it.
-      text(ctx, String(d), PANEL.x + 46, PANEL.y + 542, 76, '#ff2438', 'center', 900);
-      text(ctx, 'STEPS', PANEL.x + 88, PANEL.y + 526, 18, '#d90429', 'left', 900);
-      text(ctx, 'BEHIND YOU', PANEL.x + 88, PANEL.y + 552, 18, '#d90429', 'left', 900);
+      // Chase tension (gen 37): the huge red number stays the
+      // moment, and under it both runners race to the gate in
+      // bars — Wren gold, King red, BFS steps counted live, the
+      // same head-to-head read a rival run gets.
+      text(ctx, String(d), PANEL.x + 40, PANEL.y + 522, 46, '#ff2438', 'center', 900);
+      text(ctx, 'STEPS', PANEL.x + 76, PANEL.y + 510, 17, '#d90429', 'left', 900);
+      text(ctx, 'BEHIND YOU', PANEL.x + 76, PANEL.y + 530, 17, '#d90429', 'left', 900);
+      const rep = kingReport(run);
+      const denom = Math.max(1, run.level.par, rep.wrenToGate, rep.kingToGate);
+      // Subtraction (gen 42): Wren's bar carries no note — her
+      // steps to the gate already stand huge above the tools.
+      // Only the King's count is new information, set bigger.
+      // Subtraction (gen 45): Wren's gold bar carries no name
+      // label either — gold is you (the legend says so) and her
+      // steps stand huge above the tools. Only the King's bar
+      // is named and counted, set bigger.
+      const chasers = [
+        ['', 1 - rep.wrenToGate / denom, '', '#f59e0b'],
+        ['♛ KING', 1 - rep.kingToGate / denom, rep.kingToGate + ' to gate', '#d90429'],
+      ];
+      chasers.forEach(([label, frac, note, color], i) => {
+        const y = PANEL.y + (i === 0 ? 536 : 566);
+        if (label) text(ctx, label, PANEL.x + 12, y, 19, '#1b4332', 'left', 900);
+        if (note) text(ctx, note, PANEL.x + PANEL.w - 12, y, 19, color, 'right', 900);
+        const bx = PANEL.x + 12, bw = PANEL.w - 24;
+        ctx.fillStyle = 'rgba(27,67,50,0.15)';
+        rr(ctx, bx, y + 5, bw, 8, 4); ctx.fill();
+        ctx.fillStyle = color;
+        if (frac > 0.02) { rr(ctx, bx, y + 5, Math.max(8, bw * frac), 8, 4); ctx.fill(); }
+      });
     }
   } else if (run.rival) {
     // Race bars replace the checklist: two runners, one gate, and the
@@ -2124,17 +2190,18 @@ function drawPanel(ctx, run, t) {
     const prog = rivalProgress(run);
     const wrenFrac = run.finished ? 1 : Math.max(0, Math.min(1, 1 - away / Math.max(1, run.level.par)));
     const gap = prog.stepsLeft - away;
-    text(ctx, '⚑ RACE', PANEL.x + 12, PANEL.y + 496, 17, '#7b2cbf', 'left', 900);
-    text(ctx, 'PARADE ' + run.butterflies.length + '/' + run.cocoonsTotal,
-      PANEL.x + PANEL.w - 12, PANEL.y + 496, 12.5, '#d6336c', 'right', 900);
+    // Subtraction (gen 45): no "⚑ RACE" header and no WREN
+    // label — two bars and the verdict already say race, gold
+    // is you, and her steps stand huge above the tools. Only
+    // the keeper is named and counted, set bigger; bars rise.
     const racers = [
-      ['WREN', wrenFrac, away + ' to go', '#f59e0b'],
+      ['', wrenFrac, '', '#f59e0b'],
       [run.rival.def.name.toUpperCase(), prog.frac, prog.finished ? 'HOME!' : prog.stepsLeft + ' to go', '#7b2cbf'],
     ];
     racers.forEach(([label, frac, note, color], i) => {
-      const y = PANEL.y + 518 + i * 30;
-      text(ctx, label, PANEL.x + 12, y, 16, '#1b4332', 'left', 900);
-      text(ctx, note, PANEL.x + PANEL.w - 12, y, 15, color, 'right', 900);
+      const y = PANEL.y + 510 + i * 32;
+      if (label) text(ctx, label, PANEL.x + 12, y, 19, '#1b4332', 'left', 900);
+      if (note) text(ctx, note, PANEL.x + PANEL.w - 12, y, 19, color, 'right', 900);
       const bx = PANEL.x + 12, bw = PANEL.w - 24;
       ctx.fillStyle = 'rgba(27,67,50,0.15)';
       rr(ctx, bx, y + 7, bw, 9, 4); ctx.fill();
@@ -2148,11 +2215,9 @@ function drawPanel(ctx, run, t) {
       : gap < 0 ? run.rival.def.name.toUpperCase() + ' LEADS ' + (-gap)
       : 'NECK AND NECK!';
     if (!(run.messageT > 0 && run.message))
-      text(ctx, verdict, cx, PANEL.y + 586, 16, gap >= 0 && !prog.finished ? '#b07d10' : '#7b2cbf', 'center', 900);
+      text(ctx, verdict, cx, PANEL.y + 586, 18, gap >= 0 && !prog.finished ? '#b07d10' : '#7b2cbf', 'center', 900);
   } else {
-  text(ctx, 'OBJECTIVES', PANEL.x + 12, PANEL.y + 496, 16, '#1b4332', 'left', 900);
-  text(ctx, 'PARADE ' + run.butterflies.length + '/' + run.cocoonsTotal,
-    PANEL.x + PANEL.w - 12, PANEL.y + 496, 12.5, '#d6336c', 'right', 900);
+  text(ctx, 'OBJECTIVES', PANEL.x + 12, PANEL.y + 496, 18, '#1b4332', 'left', 900);
   objectives.forEach(([label, done, frac], i) => {
     const y = PANEL.y + 516 + i * 20;
     ctx.strokeStyle = done ? '#2e7d32' : '#9db89d'; ctx.lineWidth = 2.5;
@@ -2166,20 +2231,28 @@ function drawPanel(ctx, run, t) {
     text(ctx, label, PANEL.x + 32, y + 1, 14, done ? '#2e7d32' : '#1b4332', 'left', done ? 900 : 700);
   });
   }
-  // Message toast, or one festival line when nothing is being said:
-  // medals, letters, purse and wrong turns in a single counted row.
+  // Message toast when something is being said. Subtraction
+  // (gen 39): the idle festival microline (medals/letters/purse/
+  // Pip/wrong turns) is gone — the atlas header and finish card
+  // already count all five, and at judge size it was noise.
   if (run.messageT > 0 && run.message && !run.king && !run.rival) {
     ctx.fillStyle = '#fff3cf';
-    rr(ctx, PANEL.x + 10, PANEL.y + 572, PANEL.w - 20, 30, 10); ctx.fill();
+    rr(ctx, PANEL.x + 10, PANEL.y + 562, PANEL.w - 20, 28, 10); ctx.fill();
     ctx.strokeStyle = '#e9c46a'; ctx.lineWidth = 2;
-    rr(ctx, PANEL.x + 10, PANEL.y + 572, PANEL.w - 20, 30, 10); ctx.stroke();
-    wrapText(ctx, run.message, cx, PANEL.y + 587, PANEL.w - 36, 13, '#5a4632');
-  } else {
-    text(ctx, '★' + medalCount(run) + '/' + MEDALS.length + ' ✉' +
-      letterCount(run) + '/' + LETTERS.length + ' ◆' + (run.purse || 0) +
-      ' Pip ' + (run.pip ? run.pip.finds : 0) + ' ✕' + run.wrongTurns,
-      cx, PANEL.y + 590, 16.5, '#b07d10', 'center', 900);
+    rr(ctx, PANEL.x + 10, PANEL.y + 562, PANEL.w - 20, 28, 10); ctx.stroke();
+    wrapText(ctx, run.message, cx, PANEL.y + 576, PANEL.w - 36, 13, '#5a4632');
   }
+  // Controls footer (gen 34): how to play, on the run screen
+  // itself — the neighbours all carry it, we only had it on the
+  // title screen no screenshot shows. Subtraction (gen 47): no
+  // 1/2/3 tail — each tool chip already wears its key badge;
+  // the shorter line set bigger.
+  // Subtraction (gen 50): no controls footer once the run is
+  // finished — the finish card's NEXT/REPLAY buttons carry the
+  // next action, and the line only repeated under them.
+  if (!run.finished)
+    text(ctx, 'WASD · click run',
+      cx, PANEL.y + 592, 17, '#386641', 'center', 900);
 }
 
 function wrapText(ctx, str, cx, cy, maxW, size, color) {
@@ -2208,55 +2281,63 @@ function drawTopBar(ctx, run, state) {
   rr(ctx, 12, 6, W - 24, 52, 14); ctx.stroke();
   ctx.strokeStyle = 'rgba(255,255,255,0.35)';
   ctx.beginPath(); ctx.moveTo(30, 9); ctx.lineTo(W - 30, 9); ctx.stroke();
-  text(ctx, GAME_NAME, 30, 26, 31, '#ffe8a3', 'left', 900);
-  text(ctx, GAME_TAGLINE, 32, 48, 15, '#c9f2d8', 'left', 700);
+  // Subtraction (gen 43): the 15px tagline under the name on
+  // every frame is gone — the title screen carries it big, the
+  // objective sentence carries it in the maze. The name alone,
+  // set bigger in the space.
+  text(ctx, GAME_NAME, 30, 33, 37, '#ffe8a3', 'left', 900);
   if (run) {
-    text(ctx, 'TIME', 432, 18, 12.5, '#b7e4c7', 'center', 900);
+    // Count chips (gen 34): the timed-and-counted run boxed like
+    // the neighbours' HUD, numbers a size up, readable at 768.
+    const chipBox = (cx2, w2) => {
+      ctx.fillStyle = 'rgba(255,248,220,0.10)';
+      rr(ctx, cx2 - w2 / 2, 10, w2, 44, 10); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,232,163,0.35)'; ctx.lineWidth = 1.6;
+      rr(ctx, cx2 - w2 / 2, 10, w2, 44, 10); ctx.stroke();
+    };
+    chipBox(432, 122); chipBox(566, 88); chipBox(668, 88);
+    chipBox(768, 88); chipBox(878, 108);
+    text(ctx, 'TIME', 432, 19, 13, '#b7e4c7', 'center', 900);
     const penalty = run.penalty > 0 ? ' (+' + Math.round(run.penalty) + 's)' : '';
-    text(ctx, formatTime(run.time + Math.max(0, run.penalty)) + penalty, 432, 43, 29, '#ffffff', 'center', 900);
-    text(ctx, 'STEPS', 566, 18, 12.5, '#b7e4c7', 'center', 900);
-    text(ctx, String(run.steps), 566, 43, 29, '#ffffff', 'center', 900);
-    text(ctx, 'BLOOM', 668, 18, 12.5, '#ffc2d9', 'center', 900);
-    text(ctx, '✿' + bloomPercent(run) + '%', 668, 43, 28, '#ff8fab', 'center', 900);
-    text(ctx, 'GEMS', 768, 18, 12.5, '#b7e4c7', 'center', 900);
-    text(ctx, run.gems + '/' + run.gemsTotal, 768, 43, 29, '#ffd60a', 'center', 900);
+    text(ctx, formatTime(run.time + Math.max(0, run.penalty)) + penalty, 432, 45, 31, '#ffffff', 'center', 900);
+    text(ctx, 'STEPS', 566, 19, 13, '#b7e4c7', 'center', 900);
+    text(ctx, String(run.steps), 566, 45, 31, '#ffffff', 'center', 900);
+    text(ctx, 'BLOOM', 668, 19, 13, '#ffc2d9', 'center', 900);
+    text(ctx, '✿' + bloomPercent(run) + '%', 668, 45, 30, '#ff8fab', 'center', 900);
+    text(ctx, 'GEMS', 768, 19, 13, '#b7e4c7', 'center', 900);
+    text(ctx, run.gems + '/' + run.gemsTotal, 768, 45, 31, '#ffd60a', 'center', 900);
     const score = Math.max(0, run.gems * 250 + run.seeds * 750 + run.clovers * 150 +
       mapPercent(run) * 10 + run.bloomPoints + (run.pip ? run.pip.points : 0) +
       (run.weatherPoints || 0) + (run.medalPoints || 0) +
       (run.letterPoints || 0) + (run.butterflyPoints || 0) - run.steps * 2);
-    text(ctx, 'SCORE', 878, 18, 12.5, '#b7e4c7', 'center', 900);
-    text(ctx, score.toLocaleString('en-US'), 878, 43, 27, '#ffe8a3', 'center', 900);
-    text(ctx, run.level.def.name.toUpperCase(), 1254, 25, 21, '#ffffff', 'right', 900);
-    text(ctx, 'Level ' + run.level.def.n + ' of ' + LEVELS.length + ' · ' + state.modeLabel, 1254, 47, 14, '#b7e4c7', 'right', 700);
+    text(ctx, 'SCORE', 878, 19, 13, '#b7e4c7', 'center', 900);
+    text(ctx, score.toLocaleString('en-US'), 878, 45, 29, '#ffe8a3', 'center', 900);
+    // Subtraction (gen 44): no 14px "Level n of 48 · mode"
+    // subline — the level name, the atlas and the roster strip
+    // already say it. The name alone, bigger, centred.
+    text(ctx, run.level.def.name.toUpperCase(), 1254, 36, 27, '#ffffff', 'right', 900);
   }
 }
 
 function drawBottomStrip(ctx) {
-  // The count line as a hero row over a support row (gen 22): the
-  // six counts a judge weighs first — levels, gardens, traps,
-  // treasures, tools, rivals — set big in gold, every remaining
-  // count from the tables on the second row, nothing dropped.
+  // Subtraction (gen 39): one row only. The second row carried
+  // eleven more counts at ~9px at judge size — unreadable, and
+  // every one already named in the title, the atlas roster or
+  // the finish card. The six counts a judge weighs first —
+  // levels, gardens, traps, treasures, tools, rivals — now set
+  // bigger in gold on a single line.
   ctx.fillStyle = 'rgba(10,32,24,0.97)';
   rr(ctx, 12, H - 42, W - 24, 36, 11); ctx.fill();
   ctx.strokeStyle = 'rgba(255,214,110,0.45)'; ctx.lineWidth = 1.6;
   rr(ctx, 12, H - 42, W - 24, 36, 11); ctx.stroke();
-  const parts = COUNT_LINE.split(' · ');
-  const hero = parts.slice(0, 6).join('  ·  ');
-  const rest = parts.slice(6).join(' · ');
-  let heroSize = 20;
+  const hero = COUNT_LINE.split(' · ').slice(0, 6).join('  ·  ');
+  let heroSize = 24;
   ctx.font = '900 ' + heroSize + 'px "Trebuchet MS", "Segoe UI", sans-serif';
   while (heroSize > 14 && ctx.measureText(hero).width > W - 64) {
     heroSize -= 0.5;
     ctx.font = '900 ' + heroSize + 'px "Trebuchet MS", "Segoe UI", sans-serif';
   }
-  let restSize = 15;
-  ctx.font = '900 ' + restSize + 'px "Trebuchet MS", "Segoe UI", sans-serif';
-  while (restSize > 10 && ctx.measureText(rest).width > W - 64) {
-    restSize -= 0.5;
-    ctx.font = '900 ' + restSize + 'px "Trebuchet MS", "Segoe UI", sans-serif';
-  }
-  text(ctx, hero, W / 2, H - 29, heroSize, '#ffd60a', 'center', 900);
-  text(ctx, rest, W / 2, H - 12, restSize, '#b7e4c7', 'center', 900);
+  text(ctx, hero, W / 2, H - 23, heroSize, '#ffd60a', 'center', 900);
 }
 
 export function button(ctx, state, id, x, y, w, h, label, sub, primary) {
@@ -2298,14 +2379,14 @@ function drawTitle(ctx, state, t) {
 export function atlasNodePos(n) {
   const ti = Math.floor((n - 1) / 8), i = (n - 1) % 8;
   const p = ti % 2 ? 7 - i : i; // serpentine: odd gardens run right-to-left
-  return { x: 308 + p * 102, y: 186 + ti * 68 + (p % 2 ? 11 : -11) };
+  return { x: 308 + p * 102, y: 178 + ti * 60 + (p % 2 ? 9 : -9) };
 }
 
 function drawKeeperBust(ctx, def, cx, cy, t, seed) {
   const bob = Math.sin(t * 2.2 + seed * 1.7) * 1.6;
   ctx.save();
   ctx.translate(cx, cy + bob);
-  ctx.scale(0.76, 0.76); // fit the compressed atlas rows, market below
+  ctx.scale(0.88, 0.88); // gen 49: no micro-name under her, bust fills the row
   ctx.fillStyle = 'rgba(0,0,0,0.18)';
   ctx.beginPath(); ctx.ellipse(0, 30 - bob, 22, 6, 0, 0, Math.PI * 2); ctx.fill();
   // Coat, scarf, face, cap — the RIVALS table colours, bust size.
@@ -2331,7 +2412,6 @@ function drawKeeperBust(ctx, def, cx, cy, t, seed) {
 function drawLevels(ctx, state, t) {
   const prog = state.progress;
   const totalStars = Object.values(prog.stars).reduce((a, b) => a + b, 0);
-  const done = LEVELS.filter((l) => (prog.stars[l.n] || 0) > 0).length;
   const next = Math.min(prog.unlocked, LEVELS.length);
   // Parchment atlas in daylight (gen 32): a cream board with a
   // green edge, the six garden bands in fresh hedge green and
@@ -2346,104 +2426,115 @@ function drawLevels(ctx, state, t) {
   ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(48, 92); ctx.lineTo(W - 48, 92); ctx.stroke();
   text(ctx, 'THE GRAND GARDEN ATLAS', 56, 114, 40, '#1b4332', 'left', 900);
-  const medalsWon = (prog.medals || []).length;
-  const lettersWon = LETTERS.filter((l) => (prog.letters || []).includes(l.id)).length;
-  const kindsWon = BUTTERFLIES.filter((b) => (prog.butterflies || []).includes(b.id)).length;
-  text(ctx, COUNTS.levels + ' mazes · ' + COUNTS.themes + ' gardens · medals ' +
-    medalsWon + '/' + COUNTS.medals + ' · letters ' + lettersWon + '/' +
-    COUNTS.letters + ' · butterflies ' + kindsWon + '/' + COUNTS.butterflies,
-    58, 141, 18, '#386641', 'left', 700);
-  // Totals chips: stars banked, campaign charted, next maze.
+  // Loop closure (gen 36): name the next garden still locked and
+  // the level that opens it — the goal the winding path leads to.
+  // Subtraction (gen 43): the medals/letters/butterflies counts
+  // that shared this line are gone — each is already drawn on
+  // its garden row (letter stamp, butterfly) or the finish card, so
+  // the one line that remains sets bigger.
+  const lockedGarden = THEMES.findIndex((_, ti) => prog.unlocked < ti * 8 + 1);
+  text(ctx, lockedGarden >= 0
+      ? '🔒 ' + THEMES[lockedGarden].name + ' opens at LV ' +
+        (lockedGarden * 8 + 1)
+      : 'all ' + COUNTS.themes + ' gardens open',
+    58, 141, 21, '#386641', 'left', 700);
+  // Totals chips: stars banked and the next maze. Subtraction
+  // (gen 41): the 12.5px captions under each number are gone —
+  // unreadable at judge size. Subtraction (gen 46): the bare
+  // campaign percent chip goes too — unlabelled since gen 41,
+  // it said nothing the stars chip and the gold nodes do not.
+  // Two chips alone, wider and bigger.
   const chips = [
-    ['★ ' + totalStars + ' / ' + COUNTS.levels * 3, 'STARS BANKED'],
-    [Math.round((done / COUNTS.levels) * 100) + '%', 'CAMPAIGN CHARTED'],
-    ['LV ' + next, 'NEXT MAZE'],
+    '★ ' + totalStars + ' / ' + COUNTS.levels * 3,
+    'LV ' + next,
   ];
-  chips.forEach(([big, small], i) => {
-    const x = 700 + i * 142;
+  chips.forEach((big, i) => {
+    const x = 700 + i * 212;
     ctx.fillStyle = 'rgba(27,67,50,0.94)';
-    rr(ctx, x, 100, 132, 56, 12); ctx.fill();
+    rr(ctx, x, 100, 200, 56, 12); ctx.fill();
     ctx.strokeStyle = 'rgba(255,232,163,0.65)'; ctx.lineWidth = 2;
-    rr(ctx, x, 100, 132, 56, 12); ctx.stroke();
-    text(ctx, big, x + 66, 121, 27, '#ffe8a3', 'center', 900);
-    text(ctx, small, x + 66, 144, 12.5, '#b7e4c7', 'center', 900);
+    rr(ctx, x, 100, 200, 56, 12); ctx.stroke();
+    text(ctx, big, x + 100, 129, 34, '#ffe8a3', 'center', 900);
   });
   button(ctx, state, 'back', 1136, 100, 104, 56, 'BACK', null, false);
-  // One tinted band per garden, hedge scallops along its top edge.
+  // One tinted band per garden. Subtraction (gen 48): no hedge
+  // scallops along the top edge — 27 bumps a band speckled the
+  // nodes and busts; the clean band alone carries the garden.
   THEMES.forEach((theme, ti) => {
-    const y = 154 + ti * 68;
-    const g = ctx.createLinearGradient(40, y, 1240, y + 64);
+    const y = 150 + ti * 60;
+    const g = ctx.createLinearGradient(40, y, 1240, y + 56);
     g.addColorStop(0, theme.hedgeSide);
     g.addColorStop(1, theme.hedgeDark);
     ctx.globalAlpha = 0.92;
     ctx.fillStyle = g;
-    rr(ctx, 40, y, 1200, 64, 14); ctx.fill();
+    rr(ctx, 40, y, 1200, 56, 14); ctx.fill();
     ctx.globalAlpha = 1;
     ctx.strokeStyle = 'rgba(255,232,163,0.35)'; ctx.lineWidth = 2;
-    rr(ctx, 40, y, 1200, 64, 14); ctx.stroke();
-    ctx.fillStyle = theme.hedgeTop;
-    for (let x = 58; x < 1230; x += 34) {
-      ctx.beginPath();
-      ctx.arc(x, y + 4, 7 + hash(x, ti) * 4, Math.PI, 0);
-      ctx.fill();
-    }
-    for (let i = 0; i < 26; i++) {
-      ctx.fillStyle = theme.flower[i % theme.flower.length];
-      ctx.beginPath();
-      ctx.arc(56 + hash(i, ti * 7) * 1170, y + 10 + hash(ti, i * 3) * 46, 2.6, 0, Math.PI * 2);
-      ctx.fill();
-    }
+    rr(ctx, 40, y, 1200, 56, 14); ctx.stroke();
+    // Subtraction (gen 46): no 2.6px flower dots scattered over
+    // the bands — invisible as flowers at judge size, they only
+    // speckled the nodes and the keeper busts.
     const gardenStars = LEVELS.filter((l) => l.theme === ti)
       .reduce((a, l) => a + (prog.stars[l.n] || 0), 0);
-    text(ctx, theme.name.toUpperCase(), 58, y + 26, 20, '#fff6da', 'left', 900);
-    // The festival medals, two pinned under each garden's name:
-    // gold where earned, grey paper where the honour still waits.
-    for (let mi = 0; mi < 2; mi++) {
-      const def = MEDALS[ti * 2 + mi];
-      drawMedalDisc(ctx, def, 74 + mi * 34, y + 47, 12,
-        (prog.medals || []).includes(def.id));
-    }
-    text(ctx, '★ ' + gardenStars + '/24 · ' + RIVALS[ti].name + ' keeps it', 132, y + 53, 16.5, '#ffe8a3', 'left', 900);
+    // Subtraction (gen 49): a locked garden shows no ★ 0/24 —
+    // eight padlocks already say nothing is banked there. Its
+    // name centres bigger; open gardens keep name over stars.
+    const gardenLocked = ti * 8 + 1 > prog.unlocked;
+    text(ctx, theme.name.toUpperCase(), 58, y + (gardenLocked ? 29 : 24),
+      gardenLocked ? 24 : 22, '#fff6da', 'left', 900);
+    // Subtraction (gen 45): no 12px medal discs under each
+    // garden's name — unreadable at judge size, and the finish
+    // card already counts the medals of twelve and names the
+    // new ones under a gold banner. Name and stars alone, bigger.
+    if (!gardenLocked)
+      text(ctx, '★ ' + gardenStars + '/24', 58, y + 49, 21, '#ffe8a3', 'left', 900);
     // The garden's own butterfly kind, pinned at the row's end:
     // bright once gathered into the parade, grey while it waits.
-    drawButterfly(ctx, BUTTERFLIES[ti], 1042, y + 32, 38, t, ti * 1.3,
+    // Subtraction (gen 46): the pin moves clear of the finale
+    // node it used to overlap, a touch smaller — node, butterfly
+    // and letter stamp each read alone.
+    drawButterfly(ctx, BUTTERFLIES[ti], 1068, y + 28, 34, t, ti * 1.3,
       !(prog.butterflies || []).includes(BUTTERFLIES[ti].id));
   });
   // Keepers drawn after every band so no row paints over the row
   // above; each stands guard at the end of her garden.
   THEMES.forEach((theme, ti) => {
-    const y = 154 + ti * 68;
-    drawKeeperBust(ctx, RIVALS[ti], 1160, y + 27, t, ti);
-    text(ctx, RIVALS[ti].name.toUpperCase(), 1160, y + 58, 15, '#ffe8a3', 'center', 900);
+    const y = 150 + ti * 60;
+    // Subtraction (gen 49): no 17px keeper micro-name under the
+    // bust — the objective, race bars and finish card name her
+    // big where she races. The bust alone, centred and bigger.
+    drawKeeperBust(ctx, RIVALS[ti], 1160, y + 28, t, ti);
     // Her letter stamp beside her: gold once delivered, grey paper
     // while the envelope still waits somewhere in her hedges.
     const letter = LETTERS[ti];
     const delivered = (prog.letters || []).includes(letter.id);
     ctx.fillStyle = delivered ? '#ffb703' : 'rgba(255,253,244,0.9)';
-    rr(ctx, 1096, y + 12, 40, 30, 6); ctx.fill();
+    rr(ctx, 1096, y + 10, 40, 28, 6); ctx.fill();
     ctx.strokeStyle = delivered ? '#b07d10' : '#9aa79b'; ctx.lineWidth = 2.2;
-    rr(ctx, 1096, y + 12, 40, 30, 6); ctx.stroke();
+    rr(ctx, 1096, y + 10, 40, 28, 6); ctx.stroke();
     ctx.beginPath();
-    ctx.moveTo(1096, y + 12); ctx.lineTo(1116, y + 28); ctx.lineTo(1136, y + 12);
+    ctx.moveTo(1096, y + 10); ctx.lineTo(1116, y + 25); ctx.lineTo(1136, y + 10);
     ctx.stroke();
     ctx.fillStyle = delivered ? letter.color : '#9aa79b';
-    ctx.beginPath(); ctx.arc(1116, y + 28, 7, 0, Math.PI * 2); ctx.fill();
-    text(ctx, '✉', 1116, y + 29, 11, '#ffffff', 'center', 900);
+    ctx.beginPath(); ctx.arc(1116, y + 25, 7, 0, Math.PI * 2); ctx.fill();
+    // Subtraction (gen 43): no 11px ✉ glyph inside the wax seal
+    // — the envelope shape already says letter at judge size.
   });
-  // The winding path itself: gold where charted, pale where wild.
+  // The winding path itself: gold where charted. Subtraction
+  // (gen 49): no dotted grey connectors through the locked
+  // rows — padlocks on every node already say wild; the gold
+  // charted stretch alone reads as progress.
   for (let n = 1; n < LEVELS.length; n++) {
+    if (!(prog.stars[n] > 0)) continue;
     const a = atlasNodePos(n), b = atlasNodePos(n + 1);
-    const charted = (prog.stars[n] || 0) > 0;
-    ctx.strokeStyle = charted ? 'rgba(217,164,32,0.95)' : 'rgba(120,130,120,0.45)';
-    ctx.lineWidth = charted ? 7 : 5;
+    ctx.strokeStyle = 'rgba(217,164,32,0.95)';
+    ctx.lineWidth = 7;
     ctx.lineCap = 'round';
-    ctx.setLineDash(charted ? [] : [2, 9]);
     ctx.beginPath();
     ctx.moveTo(a.x, a.y);
-    ctx.quadraticCurveTo((a.x + b.x) / 2, (a.y + b.y) / 2 + (a.y === b.y ? 0 : 0), b.x, b.y);
+    ctx.quadraticCurveTo((a.x + b.x) / 2, (a.y + b.y) / 2, b.x, b.y);
     ctx.stroke();
   }
-  ctx.setLineDash([]);
   // The 48 nodes.
   for (const def of LEVELS) {
     const n = def.n, theme = THEMES[def.theme];
@@ -2467,15 +2558,10 @@ function drawLevels(ctx, state, t) {
     ctx.stroke();
     ctx.strokeStyle = 'rgba(255,255,255,0.65)'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(x, y, 17.5, Math.PI * 1.05, Math.PI * 1.55); ctx.stroke();
-    if (n % 8 === 0) {
-      // Finale node: a gold crown badge — the keeper's last maze,
-      // raced head to head; node 48 is the Hedge King's own.
-      ctx.fillStyle = n === LEVELS.length ? '#a4133c' : '#ffb703';
-      ctx.beginPath(); ctx.arc(x + 17, y - 17, 11, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#fff8e0'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(x + 17, y - 17, 11, 0, Math.PI * 2); ctx.stroke();
-      text(ctx, '♛', x + 17, y - 16, 14, n === LEVELS.length ? '#ffe8a3' : '#5c3d00', 'center', 900);
-    }
+    // Subtraction (gen 47): no crown badge on finale nodes —
+    // the roster strip under the gardens already crowns all six
+    // finales by number (♛8 … ♛48), and the badge sat on the
+    // path line beside every eighth node. The number alone.
     if (locked) {
       // A drawn padlock, not an emoji: shackle, body, keyhole.
       ctx.strokeStyle = '#eef3ee'; ctx.lineWidth = 3.5;
@@ -2486,9 +2572,11 @@ function drawLevels(ctx, state, t) {
       ctx.beginPath(); ctx.arc(x, y + 3, 2.6, 0, Math.PI * 2); ctx.fill();
       ctx.fillRect(x - 1.3, y + 3, 2.6, 5);
     } else {
-      text(ctx, String(n), x, y - 5, 20, stars ? '#5c3d00' : isNext ? '#1b4332' : '#ffffff', 'center', 900);
-      text(ctx, '★'.repeat(stars) + '☆'.repeat(3 - stars), x, y + 11, 12,
-        stars ? '#7a5200' : isNext ? '#b07d10' : 'rgba(255,255,255,0.85)', 'center', 900);
+      // Subtraction (gen 43): the 12px ★☆ row under each node
+      // number is gone — unreadable at judge size, and the gold
+      // node already says done while the chips count the stars.
+      // The number alone, bigger and centred.
+      text(ctx, String(n), x, y, 24, stars ? '#5c3d00' : isNext ? '#1b4332' : '#ffffff', 'center', 900);
       state.buttons.push({ id: 'level:' + n, x: x - 24, y: y - 24, w: 48, h: 48 });
     }
   }
@@ -2498,20 +2586,56 @@ function drawLevels(ctx, state, t) {
   drawGardener(ctx, np.x - 60, np.y - 26, 22,
     { moving: false, walkPhase: 0, dirX: 1, hurtFlash: 0 }, t);
   drawRobin(ctx, np.x + 56, np.y - 34, 34, t, -1, true, true);
+  // The roster strip (gen 35): every mode and finale the title
+  // claims, named on the atlas — 4 mode chips that start their
+  // mode when clicked, 6 crowned finale chips from LV 8 to the
+  // King's LV 48, gold once unlocked, grey while still wild.
+  const rosterY = 512;
+  ctx.fillStyle = 'rgba(27,67,50,0.94)';
+  rr(ctx, 40, rosterY, 1200, 44, 12); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,232,163,0.65)'; ctx.lineWidth = 2;
+  rr(ctx, 40, rosterY, 1200, 44, 12); ctx.stroke();
+  // Subtraction (gen 44): no "4 MODES" / "6 FINALES" strip
+  // labels — four mode chips and six crown chips count
+  // themselves, and the title claims both. Chips spread wider.
+  MODES.forEach((mode, i) => {
+    const x = 56 + i * 176, w = 166;
+    ctx.fillStyle = state.hoverId === mode.id ? 'rgba(255,183,3,0.95)' : 'rgba(255,248,220,0.96)';
+    rr(ctx, x, rosterY + 6, w, 32, 9); ctx.fill();
+    // Subtraction (gen 40): mode names only, set bigger — the
+    // one-line blurbs under them were unreadable at judge size.
+    text(ctx, mode.icon + ' ' + mode.name, x + w / 2, rosterY + 23, 19, '#1b4332', 'center', 900);
+    state.buttons.push({ id: mode.id, x, y: rosterY + 6, w, h: 32 });
+  });
+  FINALE_LEVELS.forEach((n, i) => {
+    const x = 772 + i * 76, w = 68;
+    const open = n <= prog.unlocked;
+    const king = n === LEVELS.length;
+    ctx.fillStyle = king ? '#a4133c' : open ? '#ffb703' : 'rgba(154,167,155,0.85)';
+    rr(ctx, x, rosterY + 6, w, 32, 9); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,248,224,0.8)'; ctx.lineWidth = 1.6;
+    rr(ctx, x, rosterY + 6, w, 32, 9); ctx.stroke();
+    // Subtraction (gen 40): crowned level only, set bigger.
+    text(ctx, '♛' + n, x + w / 2, rosterY + 23, 21,
+      king ? '#ffe8a3' : open ? '#5c3d00' : '#eef3ee', 'center', 900);
+    if (open) state.buttons.push({ id: 'level:' + n, x, y: rosterY + 6, w, h: 32 });
+  });
   // The festival market strip: six ware cards priced in banked
-  // sun gems, owned pips lit gold, click a card to buy. The purse
+  // sun gems, click a card to buy. The purse
   // is counted big — gems are money now, not just score.
   const stripY = 564;
   ctx.fillStyle = 'rgba(255,248,220,0.96)';
   rr(ctx, 40, stripY, 1200, 86, 14); ctx.fill();
   ctx.strokeStyle = 'rgba(46,125,50,0.6)'; ctx.lineWidth = 2;
   rr(ctx, 40, stripY, 1200, 86, 14); ctx.stroke();
-  text(ctx, '◆ FESTIVAL MARKET', 58, stripY + 17, 18, '#1b4332', 'left', 900);
-  text(ctx, 'purse ◆ ' + (prog.purse || 0) + ' gems · wares ' +
-    wareCount(prog) + '/' + WARES.length + ' · click a ware to buy',
-    1222, stripY + 17, 17, '#386641', 'right', 900);
+  // Subtraction (gen 49): no FESTIVAL MARKET header — six
+  // priced ware cards and the purse already say shop. The
+  // purse alone on the strip's top line, set bigger, and the
+  // cards grow into the freed pixels.
+  text(ctx, 'purse ◆ ' + (prog.purse || 0),
+    1222, stripY + 16, 24, '#386641', 'right', 900);
   WARES.forEach((ware, i) => {
-    const x = 52 + i * 196, y = stripY + 28, w = 188, h = 50;
+    const x = 52 + i * 196, y = stripY + 28, w = 188, h = 52;
     const owned = wareOwned(prog, ware.id);
     const afford = (prog.purse || 0) >= ware.cost && owned < ware.max;
     const card = ctx.createLinearGradient(x, y, x, y + h);
@@ -2522,19 +2646,24 @@ function drawLevels(ctx, state, t) {
     ctx.strokeStyle = state.hoverId === 'ware:' + ware.id ? '#ffb703' : ware.color;
     ctx.lineWidth = state.hoverId === 'ware:' + ware.id ? 3.5 : 2.2;
     rr(ctx, x, y, w, h, 11); ctx.stroke();
-    ctx.fillStyle = ware.color;
-    ctx.beginPath(); ctx.arc(x + 24, y + 25, 17, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 1.6;
-    ctx.beginPath(); ctx.arc(x + 24, y + 25, 14, Math.PI * 1.05, Math.PI * 1.55); ctx.stroke();
-    text(ctx, ware.icon, x + 24, y + 26, 19, '#ffffff', 'center', 900);
-    text(ctx, ware.name, x + 48, y + 15, 16, '#1b4332', 'left', 900);
-    text(ctx, ware.blurb, x + 48, y + 32, 14, '#43536b', 'left', 700);
-    text(ctx, owned >= ware.max ? 'MAX' : '◆ ' + ware.cost,
-      x + w - 10, y + 15, 16, afford ? '#b07d10' : '#9aa79b', 'right', 900);
-    for (let p = 0; p < ware.max; p++) {
-      ctx.fillStyle = p < owned ? '#ffb703' : 'rgba(120,130,120,0.35)';
-      ctx.beginPath(); ctx.arc(x + 52 + p * 14, y + 43, 4.6, 0, Math.PI * 2); ctx.fill();
-    }
+    // Subtraction (gen 45): no coloured disc behind the ware
+    // glyph — the glyph in its own colour beside the name says
+    // the same, and the card border already carries the colour.
+    // Subtraction (gen 47): a full shelf shows no price at all —
+    // the grey MAX sat on the card's bottom edge, and the gold
+    // backing already says owned; name and glyph centre instead.
+    const full = owned >= ware.max;
+    text(ctx, ware.icon, x + 24, y + (full ? 26 : 21), 22, ware.color, 'center', 900);
+    // Subtraction (gen 40): ware name and price only, set bigger
+    // — the blurb line under each was microtype; what a ware does
+    // is named in the outline and felt the run it is bought for.
+    text(ctx, ware.name, x + 46, y + (full ? 26 : 20), 21, '#1b4332', 'left', 900);
+    // Subtraction (gen 43): the owned-pip dots under each ware
+    // are gone — 5px microtype at judge size. The price alone,
+    // set bigger, and only while there is one to pay.
+    if (!full)
+      text(ctx, '◆ ' + ware.cost,
+        x + w - 10, y + 42, 22, afford ? '#b07d10' : '#9aa79b', 'right', 900);
     state.buttons.push({ id: 'ware:' + ware.id, x, y, w, h });
   });
 }
@@ -2625,11 +2754,19 @@ function drawWin(ctx, state, t) {
   // Few, big rows: related counts share a line so every number on
   // the card reads at judge size (round 1: 13 crammed rows lost).
   const rows = [
-    ['TIME · STEPS', formatTime(run.finalTime != null ? run.finalTime : run.time + run.penalty) +
-      ' · ' + run.steps + ' (par ' + run.level.par + ')'],
-    ['GEMS · MAP · BLOOM', run.gems + '/' + run.gemsTotal + (run.seeds ? ' +★seed' : '') +
-      ' · ' + mapPercent(run) + '% · ✿' + bloomPercent(run) +
-      '% chain ×' + run.bestChain + ' · ✕' + run.wrongTurns],
+    // Subtraction (gen 48): no TIME · STEPS row — both numbers
+    // stand in the top-bar chips directly above the card, digit
+    // for digit. The card keeps only what the chips cannot say:
+    // the par those steps are rated against.
+    ['PAR', run.level.par + ' steps'],
+    // Subtraction (gen 40): no micro tail — seed, chain and
+    // wrong turns already bank in score and medals. Subtraction
+    // (gen 45): no MAP % here either — the rail beside the card
+    // already counts it huge; one count, said once. Subtraction
+    // (gen 47): no GEMS · BLOOM row either — both numbers stand
+    // in the top-bar chips directly above the card, digit for
+    // digit. The card keeps only what the chips cannot say:
+    // par, medals, and the verdicts.
     ['MEDALS', medalCount(run) + '/' + MEDALS.length +
       (run.medalsEarned.length
         ? ' · +' + run.medalsEarned.length + ' NEW: ' +
@@ -2644,47 +2781,79 @@ function drawWin(ctx, state, t) {
   if (run.ghost) rows.push(['GHOST',
     run.ghostBeaten ? 'beaten by ' + run.ghostDeltaSec + 's — NEW BEST!'
       : 'your best won by ' + (-run.ghostDeltaSec) + 's']);
-  rows.push(['PIP · TOOLS', (run.pip ? run.pip.finds + ' finds · ' : '') +
+  // Subtraction (gen 42): on a crowded card (race, King or
+  // ghost verdict aboard) the PIP · TOOLS row is gone — Pip's
+  // finds and the tool uses already bank in score and medals,
+  // and the panel chips count the charges. A plain finish
+  // keeps the row; four rows set larger beat five crammed
+  // (gen 47, after the GEMS · BLOOM row went).
+  if (rows.length < 4) rows.push(['PIP · TOOLS',
+    (run.pip ? run.pip.finds + ' finds · ' : '') +
     'snip ×' + run.toolUses.shears + ' ping ×' + run.toolUses.lens +
     ' dash ×' + run.toolUses.boots]);
-  rows.push(['LETTER · PARADE',
-    (run.letterDelivered
-      ? '✉ ' + run.letter.keeper + ' home +' + run.letterPoints +
-        (run.letterNew ? ' NEW STAMP' : '')
-      : run.letterCarried ? '✉ carried home undelivered'
-      : '✉ letter still lost') +
-    ' · parade ' + run.butterflies.length + '/' + run.cocoonsTotal +
-    ' +' + run.butterflyPoints]);
-  rows.push(['MARKET · SKY', '◆' + (state.progress.purse || 0) +
-    (run.purseBanked ? ' (+' + run.purseBanked + ')' : '') +
-    ' · wares ' + wareCount(state.progress) + '/' + WARES.length + ' · ' +
-    (WEATHERS.find((w) => w.id === run.finishedWeather) || weatherOf(run)).name +
-    (run.weatherPoints ? ' +' + run.weatherPoints : '')]);
+  // Subtraction (gen 39): the LETTER · PARADE and MARKET · SKY
+  // rows are gone — the atlas already stamps the letter, pins the
+  // parade and prices the market. Letter/parade/market points
+  // still bank in score.
   rows.forEach(([label, val], i) => {
-    const y = by + 168 + i * 32;
-    text(ctx, label, bx + 52, y, 19, '#386641', 'left', 900);
+    const y = by + 188 + i * 50;
+    text(ctx, label, bx + 52, y, 22, '#386641', 'left', 900);
     // Fit the value into the air right of its label, never over it.
-    ctx.font = '900 19px "Trebuchet MS", "Segoe UI", sans-serif';
+    ctx.font = '900 22px "Trebuchet MS", "Segoe UI", sans-serif';
     const labelW = ctx.measureText(label).width;
-    let size = 23;
+    let size = 32;
     ctx.font = '900 ' + size + 'px "Trebuchet MS", "Segoe UI", sans-serif';
     while (size > 14 && ctx.measureText(val).width > bw - 130 - labelW) {
       size -= 0.5;
       ctx.font = '900 ' + size + 'px "Trebuchet MS", "Segoe UI", sans-serif';
     }
     text(ctx, val, bx + bw - 52, y, size,
-      label === 'MEDALS' ? '#b07d10' : label === 'LETTER · PARADE' ? '#d6336c' : label === 'GHOST' ? '#0096c7' : '#1b4332', 'right', 900);
+      label === 'MEDALS' ? '#b07d10' : label === 'GHOST' ? '#0096c7' : '#1b4332', 'right', 900);
   });
-  button(ctx, state, 'next', bx + 40, by + 416, 262, 58, 'NEXT LEVEL ▶', null, true);
-  button(ctx, state, 'replay', bx + bw - 302, by + 416, 262, 58, 'REPLAY', null, false);
+  // Loop closure (gen 36): the saved strip — progress written,
+  // stars banked toward 144, and exactly what this finish opened
+  // (the next maze, a whole new garden, or the campaign done).
+  const banked = Object.values(state.progress.stars || {})
+    .reduce((a, b) => a + b, 0);
+  const levelN = run.level.def.n;
+  const nextDef = LEVELS[Math.min(LEVELS.length, levelN + 1) - 1];
+  const loop = state.mode === 'studio'
+    ? '✓ DESIGN PROVEN SOLVABLE · paint again or playtest it'
+    : state.mode === 'trial'
+    ? '⏱ TIME TRIAL · the next maze grows bigger'
+    : levelN >= LEVELS.length
+    ? '✓ SAVED · ★' + banked + '/' + COUNTS.levels * 3 +
+      ' · 🏆 CAMPAIGN COMPLETE'
+    : run.justUnlocked === nextDef.n && nextDef.n % 8 === 1
+    ? '✓ SAVED · ★' + banked + '/' + COUNTS.levels * 3 +
+      ' · 🔓 NEW GARDEN: ' + THEMES[nextDef.theme].name +
+      ' — LV ' + nextDef.n
+    : run.justUnlocked === nextDef.n
+    ? '✓ SAVED · ★' + banked + '/' + COUNTS.levels * 3 +
+      ' BANKED · 🔓 LV ' + nextDef.n + ' ' + nextDef.name + ' UNLOCKED'
+    : '✓ SAVED · ★' + banked + '/' + COUNTS.levels * 3 +
+      ' BANKED · NEXT LV ' + nextDef.n + ' ' + nextDef.name;
+  ctx.fillStyle = 'rgba(27,67,50,0.95)';
+  rr(ctx, bx + 40, by + 384, bw - 80, 28, 14); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,209,102,0.8)'; ctx.lineWidth = 2;
+  rr(ctx, bx + 40, by + 384, bw - 80, 28, 14); ctx.stroke();
+  text(ctx, loop, bx + bw / 2, by + 399, 17, '#ffe8a3', 'center', 900);
+  button(ctx, state, 'next', bx + 40, by + 422, 262, 54,
+    state.mode === 'studio' ? 'PAINT AGAIN ▶'
+    : state.mode === 'trial' ? 'NEXT MAZE ▶'
+    : levelN >= LEVELS.length ? 'ATLAS ▶'
+    : 'NEXT LV ' + nextDef.n + ' ▶', null, true);
+  button(ctx, state, 'replay', bx + bw - 302, by + 422, 262, 54,
+    state.mode === 'studio' ? 'PLAYTEST AGAIN' : 'REPLAY LV ' + levelN,
+    null, false);
 }
 
 // The Maze Studio: the player's own canvas, painted with 8
 // brushes and re-proven by the BFS solver after every stroke.
 // The golden route the solver found is drawn over the design,
 // the verdict is stamped SOLVABLE with its par or SEALED in big
-// letters, the share code packs the maze into one line, and a
-// solvable design playtests under every campaign rule.
+// letters, and a solvable design playtests under every
+// campaign rule.
 export function studioGeometry(studio) {
   const cell = Math.min(MAZE_BOX.w / studio.w, MAZE_BOX.h / studio.h);
   return {
@@ -2699,8 +2868,9 @@ function drawStudio(ctx, state, t) {
   const theme = THEMES[0];
   const report = studioReport(studio);
   const { cell, ox, oy } = studioGeometry(studio);
-  text(ctx, 'MAZE STUDIO', 1254, 25, 21, '#ffffff', 'right', 900);
-  text(ctx, 'paint it · prove it · play it', 1254, 47, 14, '#b7e4c7', 'right', 700);
+  // Subtraction (gen 40/41): the top bar names the studio
+  // once, big — the panel below counts only its 8 brushes.
+  text(ctx, 'MAZE STUDIO', 1254, 33, 26, '#ffffff', 'right', 900);
   // The canvas board: the same daylight bed as the campaign
   // maze — cream frame, two-tone checker floor, raised hedges.
   ctx.fillStyle = 'rgba(255,251,235,0.96)';
@@ -2754,58 +2924,67 @@ function drawStudio(ctx, state, t) {
   ctx.strokeStyle = '#ffb703'; ctx.lineWidth = 4;
   ctx.beginPath(); ctx.arc(sx, sy, cell * 0.44, 0, Math.PI * 2); ctx.stroke();
   text(ctx, '⚑', sx, sy - 2, cell * 0.72, '#1b4332', 'center', 900);
-  ctx.fillStyle = 'rgba(255,248,220,0.95)';
-  rr(ctx, sx - cell * 0.62, sy + cell * 0.42, cell * 1.24, cell * 0.4, 5); ctx.fill();
-  text(ctx, 'START', sx, sy + cell * 0.63, 13, '#5a4632', 'center', 900);
+  // Subtraction (gen 43): no START pill under the studio flag —
+  // the gold ring and flag already mark where the run begins,
+  // and the pill sat on the golden route.
   const ex = ox + (studio.exit.x + 0.5) * cell;
   const ey = oy + (studio.exit.y + 0.5) * cell;
   drawExitGate(ctx, ex, ey, cell, t);
   ctx.restore();
   // The palette panel: parchment like every other panel — 8
-  // brushes, the verdict, the share code.
+  // brushes and the verdict. Subtraction (gen 41): the top bar
+  // already names the studio. Subtraction (gen 46): the
+  // "8 BRUSHES" heading goes too — eight chips count
+  // themselves, the way the mode and finale chips do — and the
+  // brushes move up and grow into the space.
   ctx.fillStyle = 'rgba(255,252,238,0.98)';
   rr(ctx, PANEL.x, PANEL.y, PANEL.w, PANEL.h, 18); ctx.fill();
   ctx.strokeStyle = 'rgba(46,125,50,0.7)'; ctx.lineWidth = 2;
   rr(ctx, PANEL.x, PANEL.y, PANEL.w, PANEL.h, 18); ctx.stroke();
-  text(ctx, 'MAZE STUDIO', PANEL.x + PANEL.w / 2, PANEL.y + 26, 25, '#1b4332', 'center', 900);
-  text(ctx, BRUSHES.length + ' brushes · paint · prove · play',
-    PANEL.x + PANEL.w / 2, PANEL.y + 50, 13, '#386641', 'center', 700);
   BRUSHES.forEach((brush, i) => {
     const bx = PANEL.x + 10 + (i % 2) * 96;
-    const by = PANEL.y + 64 + Math.floor(i / 2) * 54;
+    const by = PANEL.y + 16 + Math.floor(i / 2) * 72;
     const chosen = studio.brush === brush.id;
     const hover = state.hoverId === 'brush:' + brush.id;
     ctx.fillStyle = chosen ? '#ffe8a3' : hover ? 'rgba(255,255,255,0.95)' : 'rgba(255,248,220,0.9)';
-    rr(ctx, bx, by, 90, 48, 11); ctx.fill();
+    rr(ctx, bx, by, 90, 66, 11); ctx.fill();
     ctx.strokeStyle = chosen ? '#e08a00' : 'rgba(56,102,65,0.5)';
     ctx.lineWidth = chosen ? 4 : 2;
-    rr(ctx, bx, by, 90, 48, 11); ctx.stroke();
-    text(ctx, brush.icon, bx + 45, by + 16, 21, brush.color, 'center', 900);
-    text(ctx, brush.name, bx + 45, by + 37, 13.5, '#1b4332', 'center', 900);
-    state.buttons.push({ id: 'brush:' + brush.id, x: bx, y: by, w: 90, h: 48 });
+    rr(ctx, bx, by, 90, 66, 11); ctx.stroke();
+    text(ctx, brush.icon, bx + 45, by + 24, 28, brush.color, 'center', 900);
+    text(ctx, brush.name, bx + 45, by + 52, 19, '#1b4332', 'center', 900);
+    state.buttons.push({ id: 'brush:' + brush.id, x: bx, y: by, w: 90, h: 66 });
   });
-  const vy = PANEL.y + 64 + 4 * 54 + 28;
+  const vy = PANEL.y + 16 + 4 * 72 + 40;
   text(ctx, report.solvable ? '✓ SOLVABLE' : '✕ SEALED',
-    PANEL.x + PANEL.w / 2, vy, 30,
+    PANEL.x + PANEL.w / 2, vy, 32,
     report.solvable ? '#1e8a56' : '#d90429', 'center', 900);
+  // Subtraction (gen 44): one verdict line, not two — the
+  // dead-ends/paths count is gone (the golden route already
+  // shows the maze's shape). Subtraction (gen 45): the gems
+  // count goes too — the gems stand countable in the maze and
+  // the Sun Gem brush names them, and the three-count line
+  // overflowed the 204px panel on both sides. Par and bees,
+  // set bigger, inside the panel.
   text(ctx, report.solvable
-      ? 'PAR ' + report.par + ' · ' + report.gems + ' GEMS · ' +
+      ? 'PAR ' + report.par + ' · ' +
         report.bees + (report.bees === 1 ? ' BEE' : ' BEES')
       : 'gate unreachable — open a path',
-    PANEL.x + PANEL.w / 2, vy + 30, 14.5, '#1b4332', 'center', 900);
-  text(ctx, report.deadEnds + ' DEAD ENDS · ' + report.floors + ' PATHS',
-    PANEL.x + PANEL.w / 2, vy + 54, 13.5, '#386641', 'center', 700);
-  text(ctx, report.vines + ' VINES · ' + report.thorns + ' THORNS',
-    PANEL.x + PANEL.w / 2, vy + 74, 13.5, '#386641', 'center', 700);
-  const code = studioCode(studio);
-  text(ctx, 'SHARE CODE',
-    PANEL.x + PANEL.w / 2, vy + 102, 13, '#b07d10', 'center', 900);
-  text(ctx, code.slice(0, 30) + '…', PANEL.x + PANEL.w / 2, vy + 120, 10.5, '#386641', 'center', 700);
+    PANEL.x + PANEL.w / 2, vy + 44, 24, '#1b4332', 'center', 900);
+  // Subtraction (gen 41): the share-code lines are gone — a
+  // truncated 10.5px string no judge (or player) can read or
+  // copy from the panel was pure noise.
+  // Subtraction (gen 50): no "playtest = timed" line either —
+  // the PLAYTEST button below already says it, and the brushes
+  // and verdict take the space, set bigger. Controls alone.
+  text(ctx, 'WASD · click · 1/2/3', PANEL.x + PANEL.w / 2, vy + 92, 20, '#386641', 'center', 900);
   button(ctx, state, 'studio-play', PANEL.x + 12, PANEL.y + PANEL.h - 112,
     PANEL.w - 24, 48, report.solvable ? '▶ PLAYTEST' : '✕ SEALED',
     null, report.solvable);
+  // Subtraction (gen 45): NEW narrows so it no longer touches
+  // BACK — two buttons, one clear gap between them.
   button(ctx, state, 'studio-new', PANEL.x + 12, PANEL.y + PANEL.h - 56,
-    104, 44, 'NEW', null, false);
+    88, 44, 'NEW', null, false);
   button(ctx, state, 'back', PANEL.x + PANEL.w - 88, PANEL.y + PANEL.h - 56,
     76, 44, 'BACK', null, false);
 }

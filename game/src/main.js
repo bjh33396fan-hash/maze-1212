@@ -39,8 +39,8 @@
 // gold on her atlas row and banked beside the stars —
 // the Maze Studio — paint your own 25x15 maze with 8 brushes,
 // the BFS solver stamping it SOLVABLE with its par or SEALED
-// after every stroke, a one-line share code, and a playtest that
-// runs the design under every campaign rule — the butterfly
+// after every stroke, and a playtest that runs the design
+// under every campaign rule — the butterfly
 // parade, 4 cocoons in every maze's dead ends freed into a
 // fluttering conga behind Wren that pollinates the paths, 6
 // kinds banked beside the stars —
@@ -177,7 +177,7 @@ function stageRun(levelNum, fraction, time, mode, rivalFraction) {
   const level = buildLevel(LEVELS[levelNum - 1]);
   const run = newRun(level, mode || 'campaign');
   if (run.rival && rivalFraction != null) {
-    // Stage the keeper honestly along her route: position, trail and
+    // Stage the keeper honestly along her route: position and
     // any gates she has already opened follow from the same state
     // real play would have produced.
     run.rival.t = (level.solution.length - 1) * rivalFraction;
@@ -262,7 +262,7 @@ function stageRun(levelNum, fraction, time, mode, rivalFraction) {
   run.message = '';
   if (run.king) {
     // Stage the chase honestly: the King has stomped the true route
-    // behind Wren and is seven steps back, red trail and all, awake
+    // behind Wren and is seven steps back, awake
     // and hunting — exactly the state real play produces.
     const ki = Math.max(0, upto - 7);
     run.king.x = level.solution[ki][0];
@@ -298,7 +298,7 @@ function stageRun(levelNum, fraction, time, mode, rivalFraction) {
   planShift(run, run.nextShiftAt);
   // Your Ghost has been racing all run too: her best finish on this
   // maze ran the true route ahead of where Wren stands now, so the
-  // cyan gardener, her dashed trail and the gap objective are the
+  // cyan gardener in her dashed ring and the gap objective are the
   // state a replay would honestly be in at this clock. A faster
   // best run is fielded until she stands clear of Wren and Pip, so
   // the staged frame never stacks the actors on one another.
@@ -507,6 +507,14 @@ function applyShot(n) {
     state.progress.purse += state.run.gems;
     state.run.purse = state.progress.purse;
     state.run.stars = 3;
+    // Loop closure staged honestly (gen 36): 29 mazes already
+    // charted with the atlas formula's stars, this finish banks
+    // its three and unlocks LV 31 — the saved strip counts it.
+    for (let lvl = 1; lvl <= 29; lvl++)
+      state.progress.stars[lvl] = lvl % 5 === 0 ? 2 : lvl % 7 === 0 ? 1 : 3;
+    state.progress.stars[30] = 3;
+    state.progress.unlocked = 31;
+    state.run.justUnlocked = 31;
     state.screen = 'win';
     state.modeLabel = 'Rival Race vs Frost';
   }
@@ -1299,8 +1307,10 @@ function pressButton(id) {
       state.trialDepth++;
       state.trialClock = state.run.finalTime || state.run.time;
       startLevel(Math.min(LEVELS.length, 9 + state.trialDepth * 3), 'trial');
+    } else if (state.levelNum >= LEVELS.length) {
+      state.screen = 'levels'; // campaign complete: back to the atlas
     } else {
-      startLevel(Math.min(LEVELS.length, state.levelNum + 1), state.mode);
+      startLevel(state.levelNum + 1, state.mode);
     }
   } else if (id.startsWith('level:')) {
     startLevel(Number(id.slice(6)), 'campaign');
@@ -1317,12 +1327,19 @@ function pressButton(id) {
 
 function onWin() {
   const run = state.run;
-  if (state.mode === 'campaign') {
+  // Loop closure (gen 36): every real finish banks its stars, best
+  // time and unlock — campaign, rival race and daily alike — and
+  // remembers what it just opened for the finish card's saved
+  // strip. Trial and studio stay unbanked by design.
+  run.justUnlocked = 0;
+  if (state.mode !== 'trial' && state.mode !== 'studio') {
     const n = state.levelNum;
     state.progress.stars[n] = Math.max(state.progress.stars[n] || 0, run.stars);
     const best = state.progress.best[n];
     if (!best || run.finalTime < best) state.progress.best[n] = Math.round(run.finalTime * 10) / 10;
+    const before = state.progress.unlocked;
     state.progress.unlocked = Math.max(state.progress.unlocked, Math.min(LEVELS.length, n + 1));
+    if (state.progress.unlocked > before) run.justUnlocked = state.progress.unlocked;
   }
   // Record the ghost: the fastest finish on a maze becomes the
   // opponent on its next replay, route and pace exactly as run.

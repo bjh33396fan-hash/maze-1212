@@ -1021,8 +1021,8 @@ export function rivalProgress(run) {
 // ---- the Hedge King hunts ----------------------------------------------
 // In the last maze the hedge itself gives chase: the King replans a
 // BFS route to Wren's cell twice a second (gates are his own hedges,
-// they never bar him), runs it just under her pace, and leaves a red
-// dashed trail through the mist. The panel counts the steps he is
+// they never bar him) and runs it just under her pace. The panel
+// counts the steps he is
 // behind her, live. A catch costs 10 seconds; then he stomps back
 // to his throne at the start and sulks, stunned, while she runs on.
 
@@ -1032,6 +1032,20 @@ export function kingDistance(run) {
     Math.round(run.king.x), Math.round(run.king.y), null);
   const d = dist.get(key(run.cellX, run.cellY));
   return d == null ? 99 : d;
+}
+
+// The chase counted both ways (gen 37): steps the King is behind
+// Wren, and each runner's BFS steps to the golden gate, so the
+// panel can race them head to head like a rival run.
+export function kingReport(run) {
+  if (!run.king) return null;
+  const fromGate = bfsDistances(run.level.maze,
+    run.level.exit.x, run.level.exit.y, null);
+  const wrenToGate = run.finished ? 0
+    : (fromGate.get(key(run.cellX, run.cellY)) ?? 99);
+  const kingToGate = fromGate.get(
+    key(Math.round(run.king.x), Math.round(run.king.y))) ?? 99;
+  return { behind: kingDistance(run), wrenToGate, kingToGate };
 }
 
 function updateKing(run, dt, events) {
