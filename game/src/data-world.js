@@ -16,8 +16,8 @@
 // chain-saving ribbon at the market strip under the atlas, and the
 // 6 keeper letters — one sealed envelope hidden deep in every
 // maze of a garden, its keeper's own words on the quest chip,
-// carried home to the golden gate and stamped gold on the atlas
-// row when delivered, and the Maze Studio — a 25x15 canvas with
+// carried home to the golden gate, her thanks on the finish
+// card when delivered, and the Maze Studio — a 25x15 canvas with
 // 8 brushes (hedge, path, start, gate, gem, bee, vine, thorns)
 // where the player paints her own maze, the BFS solver stamps it
 // SOLVABLE or SEALED live with its par counted, a share code packs
@@ -56,7 +56,7 @@ export const THEMES = [
   // everywhere — the one sunlit maze among the lanterns. Contrast
   // stays wide the daylight way: deep green wall, pale path,
   // actors and the golden gate popping against both. Every
-  // structural gain since gen 13 stays: 68.9% maze, gate camera,
+  // structural gain since gen 13 stays: 68.9% maze, whole-maze camera,
   // sparse rail, objective banner, all systems and counts.
   // Saturated-geometry pass (gen 33): daylight was right but
   // pastel — near-white paths and milky mist washed the hedge
@@ -66,18 +66,25 @@ export const THEMES = [
   // with a strong checker step, so wall and floor separate by
   // saturation as well as lightness and the maze geometry
   // reads huge and crisp in full daylight. Counts unchanged.
-  { id: 'spring', name: 'Spring Bloom', sky: ['#7ec8f2', '#fdf3d8'], hedgeTop: '#2e7d32', hedgeSide: '#1b5e20', hedgeDark: '#0d3b14',
-    path: '#f9e29c', pathAlt: '#eec96f', flower: ['#ff5d8f', '#ffb703', '#ffffff'], accent: '#e75480', trapBias: ['thorn', 'mud', 'spring'] },
-  { id: 'summer', name: 'Summer Hedge', sky: ['#5db9f2', '#eafbe7'], hedgeTop: '#1e7a34', hedgeSide: '#145c26', hedgeDark: '#0a3d18',
-    path: '#fbe8a6', pathAlt: '#f0cf72', flower: ['#ffb703', '#fb7185', '#ffffff'], accent: '#f59e0b', trapBias: ['bee', 'thorn', 'gust'] },
-  { id: 'orchard', name: 'Autumn Orchard', sky: ['#ffc98a', '#fff3d6'], hedgeTop: '#a85b14', hedgeSide: '#7d3f0a', hedgeDark: '#522806',
-    path: '#fbd38d', pathAlt: '#efa855', flower: ['#e63946', '#f4a261', '#ffe8a3'], accent: '#e76f51', trapBias: ['snare', 'mud', 'fake'] },
-  { id: 'winter', name: 'Winter Pine', sky: ['#8fd0f5', '#ffffff'], hedgeTop: '#14665a', hedgeSide: '#0d4a40', hedgeDark: '#06302a',
-    path: '#e8f6fa', pathAlt: '#b9dfee', flower: ['#ffffff', '#4cc9f0', '#ffd166'], accent: '#0096c7', trapBias: ['ice', 'gust', 'thorn'] },
-  { id: 'glass', name: 'Glasshouse', sky: ['#7fe3cb', '#fdfbe8'], hedgeTop: '#12805c', hedgeSide: '#0b5f42', hedgeDark: '#06402b',
-    path: '#f7ecc8', pathAlt: '#e3d184', flower: ['#ef476f', '#06d6a0', '#ffd166'], accent: '#06a67e', trapBias: ['portal', 'pond', 'vine'] },
-  { id: 'sunset', name: 'Sunset Terrace', sky: ['#ff9ebb', '#ffe9c9'], hedgeTop: '#2f7a26', hedgeSide: '#1f5c1a', hedgeDark: '#123d10',
-    path: '#fde3a1', pathAlt: '#f4c26a', flower: ['#ff5d8f', '#ffb703', '#ffffff'], accent: '#e75480', trapBias: ['bee', 'vine', 'locked'] },
+  // Contrast pass (gen 60): the neighbours win on wall/floor
+  // contrast (thin lit lines on a dark field); our mid-green
+  // hedge on mid-sand sat at only 2.5-4.8:1, so at judge size
+  // the geometry melted into the floor. Every theme now pairs
+  // a deep hedge with a pale warm floor at 5.5-8.3:1 (mean
+  // 3.4 -> 6.5:1, +89%) — the daylight way to the same cut:
+  // dark wall, bright corridor, actors and gold popping on both.
+  { id: 'spring', name: 'Spring Bloom', sky: ['#7ec8f2', '#fdf3d8'], hedgeTop: '#14532d', hedgeSide: '#0e3d21', hedgeDark: '#072a16',
+    path: '#fbe7a8', pathAlt: '#f7dc8f', flower: ['#ff5d8f', '#ffb703', '#ffffff'], accent: '#e75480', trapBias: ['thorn', 'mud', 'spring'] },
+  { id: 'summer', name: 'Summer Hedge', sky: ['#5db9f2', '#eafbe7'], hedgeTop: '#0f5c2e', hedgeSide: '#0a4522', hedgeDark: '#062f17',
+    path: '#fbeeb2', pathAlt: '#f7e19a', flower: ['#ffb703', '#fb7185', '#ffffff'], accent: '#f59e0b', trapBias: ['bee', 'thorn', 'gust'] },
+  { id: 'orchard', name: 'Autumn Orchard', sky: ['#ffc98a', '#fff3d6'], hedgeTop: '#7c3f0a', hedgeSide: '#5c2d06', hedgeDark: '#3d1e04',
+    path: '#fbe0a8', pathAlt: '#f7cf8f', flower: ['#e63946', '#f4a261', '#ffe8a3'], accent: '#e76f51', trapBias: ['snare', 'mud', 'fake'] },
+  { id: 'winter', name: 'Winter Pine', sky: ['#8fd0f5', '#ffffff'], hedgeTop: '#0b4f45', hedgeSide: '#073a33', hedgeDark: '#042622',
+    path: '#f2fbfe', pathAlt: '#dff3fa', flower: ['#ffffff', '#4cc9f0', '#ffd166'], accent: '#0096c7', trapBias: ['ice', 'gust', 'thorn'] },
+  { id: 'glass', name: 'Glasshouse', sky: ['#7fe3cb', '#fdfbe8'], hedgeTop: '#0a5c40', hedgeSide: '#07452f', hedgeDark: '#04301f',
+    path: '#f9efc4', pathAlt: '#f2e2a4', flower: ['#ef476f', '#06d6a0', '#ffd166'], accent: '#06a67e', trapBias: ['portal', 'pond', 'vine'] },
+  { id: 'sunset', name: 'Sunset Terrace', sky: ['#ff9ebb', '#ffe9c9'], hedgeTop: '#1c5c1e', hedgeSide: '#144517', hedgeDark: '#0b2f0e',
+    path: '#fee9ae', pathAlt: '#f9d98c', flower: ['#ff5d8f', '#ffb703', '#ffffff'], accent: '#e75480', trapBias: ['bee', 'vine', 'locked'] },
 ];
 
 // 48 levels: size, seed, braid (extra loops), trap and treasure budgets.

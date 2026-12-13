@@ -24,9 +24,9 @@
 // filling over two thirds of the frame). And the weather
 // rolls over the year: 4 fronts every 18 seconds — a sunshower
 // paying double points for treasures, rain grounding the guard
-// bees slow and stingless while puddles shine, a rainbow arcing
-// clear across the maze to the most useful unfound treasure and
-// inking the chart around its foot (home under one floors the
+// bees slow and stingless while puddles shine, rainbow sparkle
+// marking the most useful unfound treasure and inking the chart
+// around its foot (home under one floors the
 // stars), a breeze streaming pollen sideways and carrying Pip and
 // Wren quicker. And 1 robin
 // scout, Pip, flies over the hedges on errands to the most useful
@@ -63,7 +63,7 @@
 // invoice, Frost's invitation, Fern's diary page, Ember's
 // postcard — fetched and carried home to the golden gate, the
 // errand counted in steps on the objective checklist, delivered
-// for festival points and a gold stamp on her atlas row. And
+// for festival points, her thanks on the finish card. And
 // 1 Maze Studio with 8 brushes: paint your own 25x15 hedge maze
 // — hedge, path, start, gate, gem, bee, vine, thorns — the BFS
 // solver re-proving the design after every stroke, its golden
@@ -83,8 +83,9 @@
 // crosses dead ends in red, points a compass at the gate and counts
 // the steps left, active-tool charge chips, objective bars and
 // the controls on the
-// panel foot alongside, the timed counts boxed as big chips across
-// the top bar, and a big banner along the maze foot saying the goal
+// panel foot alongside, label-free counts everywhere — timed
+// chips across the top bar, gate and crowned King counts huge in
+// the rail — and a big banner along the maze foot saying the goal
 // in one sentence — reach the golden gate, the King so many steps
 // behind you — counted live, the panel racing Wren and the King to
 // the gate in gold and red chase bars, and
@@ -117,13 +118,14 @@
 // it, a roster
 // strip under them naming all 4 mode chips (click to start) and
 // all 6 crowned finales LV 8 to the King's LV 48, on a parchment
-// board, rich saturated green hedges in daylight
-// (bodies near four fifths of a cell thick, every exposed edge
+// board, deep green hedges in daylight at 5.5-8.3:1 contrast
+// against the floor in every garden
+// (bodies near a full cell thick, every exposed edge
 // cut with a deep green outline, extruded side face and cast
 // shadow, actors a size smaller so the geometry reads) under a
-// gate camera zoomed to ~47px cells between Wren and the golden
-// gate, over a warm sand tiled floor in dark grout whose charted
-// tiles turn saturated magenta where she walked, the golden
+// whole-maze camera fitting the full 29x17 finale in frame at
+// ~36px cells, over one flat pale warm-sand floor (no tile seams or
+// checker step) whose charted cells turn saturated magenta where she walked, the golden
 // route burning wide with a burnt-orange outline over them,
 // charted nodes gold with stars banked of 144,
 // Wren on the next maze, each keeper guarding her garden's row. A BFS

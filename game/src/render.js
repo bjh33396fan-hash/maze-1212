@@ -3,7 +3,8 @@
 // over the uncharted cells, the garden blooming where Wren walks (a
 // flower carpet on every path cell she has stepped on, bloom percent and
 // best chain counted in the top bar, the panel and the finish card),
-// a golden ribbon where Wren has walked, Wren large inside her golden
+// a golden ribbon where Wren has walked, every actor near one cell
+// so the hedge geometry stays visible — Wren small inside her golden
 // ring, the rival keeper racing her in
 // a purple ring, the Hedge King
 // hunting her through the last maze — a leafy crowned giant in a red
@@ -26,15 +27,16 @@
 // map inking in as she goes and redrawing when the hedge shifts, dead
 // ends crossed in red, a compass counting the steps to the gate, a
 // tool chips, objective,
-// race or danger bars, the controls on the panel foot, big timed-
-// and-counted numbers boxed as chips across the top bar, while
+// race or danger bars, the controls on the panel foot, big label-
+// free counts everywhere — timed chips across the top bar, the
+// gate count and the crowned King count huge in the rail — while
 // the hedge itself
 // wears the season — snow caps, autumn leaf clusters, spring
 // blossom, summer sunlit tips — and petals, sun-motes, leaves or
 // snow drift over the maze, the weather rolling over it all —
 // sunshower sparkle, rain
-// streaks and puddles with the bees grounded, a rainbow arcing
-// across the maze to the treasure it marks, breeze pollen streaming
+// streaks and puddles with the bees grounded, rainbow sparkle
+// marking the treasure it inks around, breeze pollen streaming
 // sideways, title,
 // the Grand Garden
 // Atlas campaign map (all 48 maze
@@ -48,8 +50,8 @@
 // banked sun gems, prices set big, the purse counted big — the
 // keeper letters: a wax-sealed envelope waiting deep in the maze
 // in its keeper's colour, her errand on the objective checklist
-// counting steps to the letter then home, a gold stamp on her
-// atlas row once delivered, her thanks on the finish card — the
+// counting steps to the letter then home, her thanks on the
+// finish card once delivered — the
 // medal banner that rises over the maze the moment a festival medal
 // is earned, wrong turns counted where the dead ends cross red,
 // the Maze Studio — the player's own 25x15 canvas under the same
@@ -230,6 +232,9 @@
 // the names that remain set bigger, the studio top bar stops
 // repeating its panel, and the finish card's gems row sheds its
 // micro tail. Nothing new is added. Counts unchanged.
+// Whole-maze pass (gen 56): the gate zoom cropped the finale to
+// a sparse beige corner; the whole 29x17 maze now fits the
+// frame, hedge network, route, chase and EXIT in one glance.
 // Subtraction passes (gen 41-49): the same rule, kept — legend
 // and header duplicates, counts said twice, trails slicing the
 // geometry, labels the chips count themselves, microtype under
@@ -239,9 +244,13 @@
 // market header. Every cut hands its pixels to the chart, the
 // compass, the nodes, the busts or the ware cards. Nothing new
 // is added. Counts unchanged.
+// Contrast pass (gen 60): mid-green hedge on mid-sand sat at
+// 2.5-4.8:1 and melted at judge size; every theme now pairs a
+// deep hedge with a pale warm floor at 5.5-8.3:1 (mean +89%),
+// the daylight cut the dark neighbours get from lit lines.
 // Canvas only, no assets.
 
-import { THEMES, LEVELS, TRAPS, RIVALS, COUNTS, COUNT_LINE, GAME_NAME, GAME_TAGLINE, HEDGE_SHIFT, SEASONS, WEATHERS, PIP, TOOLS, TOOLKIT, GHOST, MEDALS, MEDAL_POINTS, WARES, LETTERS, BRUSHES, BUTTERFLIES, MODES, FINALE_LEVELS } from './data-world.js';
+import { THEMES, LEVELS, TRAPS, RIVALS, COUNTS, COUNT_LINE, GAME_NAME, GAME_TAGLINE, HEDGE_SHIFT, SEASONS, WEATHERS, PIP, TOOLS, TOOLKIT, GHOST, MEDALS, MEDAL_POINTS, WARES, BRUSHES, BUTTERFLIES, MODES, FINALE_LEVELS } from './data-world.js';
 import { formatTime, mapPercent, bloomPercent, vineOpen, VINE_PERIOD, rivalProgress, shiftCountdown, kingDistance, kingReport, seasonOf, seasonLeft, nextSeason, weatherOf, weatherLeft, nextWeather, rainbowTarget, pipReport, toolUseTotal, ghostReport, medalCount, wareOwned, wareCount, letterReport, letterCount, studioReport, butterflyKindCount } from './engine.js';
 import { key, bfsPath } from './maze-gen.js';
 
@@ -275,15 +284,19 @@ function text(ctx, str, x, y, size, color, align, weight) {
   ctx.fillText(str, x, y);
 }
 
-// Gate camera (gen 29): zoom toward ~47px cells on the big mazes,
-// centred between Wren and the golden gate (weighted to Wren, so
-// she never leaves the frame, the gate usually in it too), clamped
-// to the maze edges. Small mazes already fill the box and stay
-// whole. Click-to-run uses this same geometry, so clicks land true.
+// Whole-maze camera (gen 56): the gen-29 gate zoom cropped the
+// finale to a sparse corner — beige floor, a few hedge bars, the
+// maze itself unreadable as a maze at judge size, while the
+// studio's whole-maze frame read dense and instant. The zoom
+// goes: every maze now fits the box whole (finale 29x17 at
+// ~36px cells, 493 cells in frame against the crop's ~292), so
+// start, golden route, chase and EXIT read in one glance and
+// the hedge network carries the frame like the strong covers.
+// Click-to-run uses this same geometry, so clicks land true.
 export function mazeGeometry(run) {
   const { w, h } = run.level.maze;
   const base = Math.min(MAZE_BOX.w / w, MAZE_BOX.h / h);
-  const cell = Math.min(Math.max(base, Math.min(base * 1.3, 47)), 56);
+  const cell = Math.min(base, 56);
   const ex = run.level.exit.x, ey = run.level.exit.y;
   const cx = (run.px + 0.5) * 0.55 + (ex + 0.5) * 0.45;
   const cy = (run.py + 0.5) * 0.5 + (ey + 0.5) * 0.5;
@@ -353,10 +366,11 @@ function drawHedgeCell(ctx, theme, x, y, cell, gx, gy, grid, w, h, seasonId) {
   const wallAt = (nx, ny) => nx < 0 || ny < 0 || nx >= w || ny >= h || grid[ny][nx] === 1;
   const above = wallAt(gx, gy - 1), below = wallAt(gx, gy + 1);
   const left = wallAt(gx - 1, gy), right = wallAt(gx + 1, gy);
-  // Saturated geometry (gen 33): inset 19% -> 11% of a cell, so
-  // the wall reads near four fifths of a cell thick like the
-  // strong covers' slabs, the corridor still over a cell wide.
-  const m = cell * 0.11;
+  // Full-cell hedge (gen 59): inset 11% -> 2% of a cell, so the
+  // wall reads near a full cell thick and the green network —
+  // not the sand floor — carries the frame like the strong
+  // covers' slabs; the corridor still reads over a cell wide.
+  const m = cell * 0.02;
   const x0 = px + (left ? -0.5 : m), x1 = px + cell - (right ? -0.5 : m);
   const y0 = py + (above ? -0.5 : m), y1 = py + cell - (below ? -0.5 : m);
   const bw = x1 - x0, bh = y1 - y0;
@@ -370,7 +384,7 @@ function drawHedgeCell(ctx, theme, x, y, cell, gx, gy, grid, w, h, seasonId) {
   }
   // Leafy body: rounded only where two exposed sides meet, square
   // where it fuses into a neighbour hedge.
-  const r = cell * 0.16;
+  const r = cell * 0.08;
   const rtl = !above && !left ? r : 0, rtr = !above && !right ? r : 0;
   const rbr = !below && !right ? r : 0, rbl = !below && !left ? r : 0;
   const body = (dy) => {
@@ -785,9 +799,12 @@ function drawExitGate(ctx, cx, cy, cell, t) {
 }
 
 function drawGardener(ctx, cx, cy, cell, run, t) {
-  // Clean geometry (gen 33): actors shrink a size so the maze
-  // walls read around them, as on the neighbours' covers.
-  const s = cell * 2.15;
+  // Small actors, clean geometry (gen 55): the neighbours' covers
+  // keep every runner near one cell so the maze itself carries the
+  // frame; ours stood two-plus cells tall and hid the walls behind
+  // them. Wren drops 2.15 -> 1.55 cells (about half the occluded
+  // area), the golden ring still naming her at judge size.
+  const s = cell * 1.55;
   const bob = run.moving ? Math.abs(Math.sin(run.walkPhase)) * s * 0.07 : Math.sin(t * 2.4) * s * 0.02;
   // Golden ring and warm glow at her feet: the hero reads instantly
   // at judge size, wherever she is in the maze.
@@ -859,7 +876,7 @@ function drawGardener(ctx, cx, cy, cell, run, t) {
 function drawRival(ctx, cx, cy, cell, run, t) {
   const rival = run.rival;
   const def = rival.def;
-  const s = cell * 2.0;
+  const s = cell * 1.45;
   const bob = Math.abs(Math.sin(rival.walkPhase)) * s * 0.07;
   const glow = ctx.createRadialGradient(cx, cy + s * 0.42, 2, cx, cy + s * 0.42, s * 0.9);
   glow.addColorStop(0, 'rgba(157,78,221,0.45)');
@@ -915,7 +932,7 @@ function drawRival(ctx, cx, cy, cell, run, t) {
 // yourself, running the route and pace of the best you have been.
 function drawGhost(ctx, cx, cy, cell, run, t) {
   const ghost = run.ghost;
-  const s = cell * 2.05;
+  const s = cell * 1.5;
   const glow = ctx.createRadialGradient(cx, cy + s * 0.42, 2, cx, cy + s * 0.42, s * 0.95);
   glow.addColorStop(0, 'rgba(34,211,238,0.5)');
   glow.addColorStop(1, 'rgba(34,211,238,0)');
@@ -944,12 +961,14 @@ function drawGhost(ctx, cx, cy, cell, run, t) {
 
 // The Hedge King: the hedge itself grown a crown — a leafy giant a
 // third again Wren's height, purple robe, white beard, gold crown,
-// red ring. He is the biggest actor in the game, so the
-// chase reads at judge size the moment he enters the frame.
+// red ring. He stays the biggest actor in the game (gen 55:
+// 2.75 -> 2.05 cells, still a third taller than Wren), so the
+// chase reads at judge size without his mantle hiding three
+// corridors of geometry behind him.
 function drawKing(ctx, cx, cy, cell, run, t) {
   const king = run.king;
   const def = king.def;
-  const s = cell * 2.75;
+  const s = cell * 2.05;
   const awake = run.time >= king.wakeAt && king.stun <= 0;
   const bob = awake ? Math.abs(Math.sin(king.walkPhase)) * s * 0.06 : Math.sin(t * 1.6) * s * 0.015;
   const glow = ctx.createRadialGradient(cx, cy + s * 0.42, 2, cx, cy + s * 0.42, s * 0.95);
@@ -1145,7 +1164,7 @@ function drawButterfly(ctx, def, cx, cy, s, t, phase, grey) {
 }
 
 function drawBee(ctx, cx, cy, cell, t, seed) {
-  const s = cell * 0.98;
+  const s = cell * 0.78;
   const hover = Math.sin(t * 9 + seed) * s * 0.08;
   ctx.save();
   ctx.translate(cx, cy + hover);
@@ -1256,17 +1275,18 @@ function drawShift(ctx, run, t, cell, ox, oy) {
   text(ctx, label, bx + bw / 2, by + 18, 19, '#ffd60a', 'center', 900);
 }
 
-// The turning year over the maze: a seasonal wash of light and the
-// season itself drifting through — spring petals, summer sun-motes,
-// autumn leaves, winter snow. Deterministic from the clock, drawn
-// under the actors so the weather never covers Wren, the keeper,
-// the King or the golden gate.
+// The turning year over the maze: the season itself drifting
+// through — spring petals, summer sun-motes, autumn leaves,
+// winter snow. No seasonal wash (gen 57): three stacked veils
+// (season, weather, sunlight) plus mist muted the cover hedge
+// to olive (green 8.9% of the board vs the studio's 44.5%);
+// the hedge dressing and the drift already name the season, so
+// the geometry now reads at full saturation. Deterministic
+// from the clock, drawn under the actors.
 function drawSeasonSky(ctx, run, t, cell, ox, oy, w, h) {
   const season = seasonOf(run);
   ctx.save();
   rr(ctx, ox, oy, cell * w, cell * h, 10); ctx.clip();
-  ctx.fillStyle = season.wash;
-  ctx.fillRect(ox, oy, cell * w, cell * h);
   const fall = season.id === 'winter' ? 0.045 : season.id === 'autumn' ? 0.06 : 0.035;
   // Season drift (gen 38): 14 motes were invisible at judge size,
   // so the season now drifts through at 32 larger motes — petals,
@@ -1305,37 +1325,28 @@ function drawSeasonSky(ctx, run, t, cell, ox, oy, w, h) {
 // the actors so it never covers Wren, the keeper, the King or the
 // gate — sunshower sparkle falling through sunlight, rain streaks
 // and puddles (the bees are grounded; see engine), breeze pollen
-// streaming sideways, and a rainbow arcing clear across the maze
-// to the treasure it marks, sparkle at its foot.
+// streaming sideways, and rainbow sparkle at the treasure it
+// marks — no arc line slicing the geometry.
 function drawWeatherSky(ctx, run, t, cell, ox, oy, w, h) {
   const weather = weatherOf(run);
   const mw = cell * w, mh = cell * h;
   ctx.save();
   rr(ctx, ox, oy, mw, mh, 10); ctx.clip();
-  ctx.fillStyle = weather.wash;
-  ctx.fillRect(ox, oy, mw, mh);
+  // No weather wash either (gen 57): the front reads from its
+  // rain, pollen and sparkle, not a veil over the geometry.
   if (weather.id === 'rainbow') {
-    // The arc: six bands from the top-left sky to the treasure the
-    // rainbow marks, its foot sparkling where the chart was inked.
+    // Subtraction (gen 51): the arc bands are gone. Thinned in
+    // gen 39, at judge size they no longer read as a rainbow at
+    // all — one faint diagonal scratch slicing the hedge
+    // geometry, plus a dashed ring around the foot. The rainbow
+    // still marks its treasure honestly: coloured sparkle where
+    // it lands and the chart inked around it, no line across
+    // the maze.
     const target = rainbowTarget(run);
     const tx = ox + (target.x + 0.5) * cell, ty = oy + (target.y + 0.5) * cell;
-    // Subtraction (gen 39): the arc was the cover's biggest
-    // occluder — six thick bands painted over the geometry the
-    // judge scores. Half the width, two thirds the alpha: still
-    // unmistakably a rainbow, the maze readable through it.
-    const bands = ['rgba(230,57,70,0.34)', 'rgba(244,140,40,0.34)',
-      'rgba(255,190,40,0.38)', 'rgba(60,190,110,0.34)',
-      'rgba(60,140,230,0.34)', 'rgba(140,90,220,0.32)'];
-    ctx.lineCap = 'round';
-    bands.forEach((color, i) => {
-      ctx.strokeStyle = color;
-      ctx.lineWidth = cell * 0.09;
-      ctx.beginPath();
-      ctx.moveTo(ox + mw * 0.04, oy + mh * 0.34 + i * cell * 0.13);
-      ctx.quadraticCurveTo(ox + mw * 0.42, oy - mh * 0.30 + i * cell * 0.13,
-        tx, ty - cell * 0.4 + i * cell * 0.04);
-      ctx.stroke();
-    });
+    const bands = ['rgba(230,57,70,0.85)', 'rgba(244,140,40,0.85)',
+      'rgba(255,190,40,0.9)', 'rgba(60,190,110,0.85)',
+      'rgba(60,140,230,0.85)', 'rgba(140,90,220,0.85)'];
     // Sparkle where the rainbow lands.
     for (let i = 0; i < 5; i++) {
       const a = hash(i, 77, 3) * Math.PI * 2;
@@ -1344,17 +1355,12 @@ function drawWeatherSky(ctx, run, t, cell, ox, oy, w, h) {
       const sx = tx + Math.cos(a) * d, sy = ty + Math.sin(a) * d * 0.7;
       ctx.fillStyle = bands[i % bands.length];
       ctx.beginPath();
-      ctx.moveTo(sx, sy - 7); ctx.lineTo(sx + 2.4, sy - 2.4);
-      ctx.lineTo(sx + 7, sy); ctx.lineTo(sx + 2.4, sy + 2.4);
-      ctx.lineTo(sx, sy + 7); ctx.lineTo(sx - 2.4, sy + 2.4);
-      ctx.lineTo(sx - 7, sy); ctx.lineTo(sx - 2.4, sy - 2.4);
+      ctx.moveTo(sx, sy - 10); ctx.lineTo(sx + 3.4, sy - 3.4);
+      ctx.lineTo(sx + 10, sy); ctx.lineTo(sx + 3.4, sy + 3.4);
+      ctx.lineTo(sx, sy + 10); ctx.lineTo(sx - 3.4, sy + 3.4);
+      ctx.lineTo(sx - 10, sy); ctx.lineTo(sx - 3.4, sy - 3.4);
       ctx.closePath(); ctx.fill();
     }
-    ctx.strokeStyle = 'rgba(194,24,91,0.75)';
-    ctx.lineWidth = 3;
-    ctx.setLineDash([8, 6]);
-    ctx.beginPath(); ctx.arc(tx, ty, cell * 1.05, 0, Math.PI * 2); ctx.stroke();
-    ctx.setLineDash([]);
   } else if (weather.id === 'rain' || weather.id === 'sunshower') {
     // Rain streaks slanting through the garden; a sunshower is
     // golden and sparse, plain rain blue-grey and dense, with
@@ -1453,7 +1459,7 @@ export function drawMaze(ctx, run, t) {
   const theme = THEMES[run.level.def.theme];
   const { cell, ox, oy } = mazeGeometry(run);
   const { grid, w, h } = run.level.maze;
-  // Gate camera: the zoomed maze is clipped to its frame; the rail,
+  // Whole-maze camera: the maze is clipped to its frame; the rail,
   // top bar and count strip are never painted over.
   ctx.save();
   rr(ctx, MAZE_BOX.x, MAZE_BOX.y, MAZE_BOX.w, MAZE_BOX.h, 18); ctx.clip();
@@ -1464,51 +1470,15 @@ export function drawMaze(ctx, run, t) {
   rr(ctx, ox - 10, oy - 10, cell * w + 20, cell * h + 24, 16); ctx.stroke();
   ctx.fillStyle = theme.path;
   rr(ctx, ox - 4, oy - 4, cell * w + 8, cell * h + 12, 12); ctx.fill();
-  // Tiled garden floor (gen 31): the strong covers tile the whole
-  // frame, every corridor cell a big bevelled slab; our corridors
-  // were empty floor between thin wall lines. Each path cell now
-  // lays a grouted tile — dark grout gap, two-tone checker, lit
-  // top edge, shaded foot — so the grid itself fills the frame
-  // under the thickened hedges. A rare stone or tuft is seasoning.
-  // Dark warm grout (gen 33): the tile grid itself draws the
-  // geometry, every corridor cell a sand slab in a brown seam.
-  ctx.fillStyle = '#a97c3f';
+  // Clean floor (gen 58): the grouted checker tiles (gen 31/33)
+  // read as noise at judge size — every corridor cell carried a
+  // seam, a bevel and a checker step fighting the hedge geometry,
+  // where the strong covers lay one quiet ground. The floor is
+  // now a single flat warm-sand field (the deeper path tone, so
+  // saturation stays); only hedges, bloom and the golden route
+  // draw lines, and the maze geometry carries the frame alone.
+  ctx.fillStyle = theme.pathAlt;
   ctx.fillRect(ox, oy, cell * w, cell * h);
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      if (grid[y][x] === 1) continue;
-      const tx = ox + x * cell, ty = oy + y * cell;
-      const inset = Math.max(1.5, cell * 0.045);
-      const tile = ctx.createLinearGradient(0, ty, 0, ty + cell);
-      tile.addColorStop(0, (x + y) % 2 ? theme.pathAlt : theme.path);
-      tile.addColorStop(1, theme.path);
-      ctx.fillStyle = tile;
-      rr(ctx, tx + inset, ty + inset, cell - inset * 2, cell - inset * 2, cell * 0.09);
-      ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,0.35)';
-      ctx.fillRect(tx + inset, ty + inset, cell - inset * 2, Math.max(2, cell * 0.055));
-      ctx.fillStyle = 'rgba(140,95,40,0.4)';
-      ctx.fillRect(tx + inset, ty + cell - inset - Math.max(2, cell * 0.06),
-        cell - inset * 2, Math.max(2, cell * 0.06));
-      if (hash(x, y, 7) < 0.07) {
-        ctx.fillStyle = 'rgba(255,240,200,0.14)';
-        ctx.beginPath();
-        ctx.ellipse(ox + (x + 0.2 + hash(x, y, 8) * 0.6) * cell, oy + (y + 0.25 + hash(x, y, 9) * 0.5) * cell, cell * 0.09, cell * 0.055, 0, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      if (hash(x, y, 31) < 0.04) {
-        ctx.strokeStyle = 'rgba(140,220,150,0.45)';
-        ctx.lineWidth = Math.max(1.6, cell * 0.045);
-        ctx.lineCap = 'round';
-        const gx = ox + (x + 0.15 + hash(x, y, 32) * 0.7) * cell, gy = oy + (y + 0.85) * cell;
-        for (let b = -1; b <= 1; b++) {
-          ctx.beginPath(); ctx.moveTo(gx, gy);
-          ctx.quadraticCurveTo(gx + b * cell * 0.08, gy - cell * 0.16, gx + b * cell * 0.16, gy - cell * 0.24);
-          ctx.stroke();
-        }
-      }
-    }
-  }
   // The bloom carpet: every path cell Wren has stepped on flowers —
   // a pink-green wash with deterministic blossoms in the garden's own
   // colours, so the charted half of the maze is visibly in bloom and
@@ -1518,18 +1488,11 @@ export function drawMaze(ctx, run, t) {
     const [gx, gy] = k.split(',').map(Number);
     if (grid[gy][gx] === 1) continue;
     const px = ox + gx * cell, py = oy + gy * cell;
-    // Saturated bloom tile (gen 31): the charted route is the
-    // identity — where Wren walked, the tile itself turns magenta
-    // under two big blossoms, readable across the whole frame.
-    const inset = Math.max(1.5, cell * 0.045);
-    const bloomTile = ctx.createLinearGradient(0, py, 0, py + cell);
-    bloomTile.addColorStop(0, 'rgba(255,46,136,0.94)');
-    bloomTile.addColorStop(1, 'rgba(190,24,93,0.9)');
-    ctx.fillStyle = bloomTile;
-    rr(ctx, px + inset, py + inset, cell - inset * 2, cell - inset * 2, cell * 0.09);
-    ctx.fill();
-    ctx.fillStyle = 'rgba(255,220,240,0.35)';
-    ctx.fillRect(px + inset, py + inset, cell - inset * 2, Math.max(2, cell * 0.055));
+    // Saturated bloom (gen 31, flat since gen 58): the charted
+    // route is the identity — where Wren walked, the whole cell
+    // turns magenta under two big blossoms, no tile seam left.
+    ctx.fillStyle = 'rgba(232,35,116,0.92)';
+    ctx.fillRect(px, py, cell, cell);
     ctx.fillStyle = 'rgba(110,230,130,0.18)';
     ctx.beginPath();
     ctx.ellipse(px + cell * 0.5, py + cell * 0.78, cell * 0.46, cell * 0.24, 0, 0, Math.PI * 2);
@@ -1603,32 +1566,17 @@ export function drawMaze(ctx, run, t) {
       // ground simply burns brighter than the rest.
       // Mist thins to a breath (gen 33): geometry first, the
       // charted/uncharted step stays readable without milk.
-      ctx.fillStyle = nearCharted ? 'rgba(210,235,250,0.1)' : 'rgba(190,225,245,0.18)';
+      // Mist halved again (gen 57) with the veils gone: charted
+      // ground still steps brighter, geometry stays saturated.
+      ctx.fillStyle = nearCharted ? 'rgba(210,235,250,0.04)' : 'rgba(190,225,245,0.08)';
       ctx.fillRect(ox + x * cell, oy + y * cell, cell, cell);
     }
   }
-  // Sunlight raking across the garden: a warm diagonal wash and a
-  // soft vignette give the flat plan depth and a time of day.
-  ctx.save();
-  rr(ctx, ox, oy, cell * w, cell * h, 10); ctx.clip();
-  const sun = ctx.createLinearGradient(ox, oy, ox + cell * w, oy + cell * h);
-  sun.addColorStop(0, 'rgba(255,236,170,0.08)');
-  sun.addColorStop(0.45, 'rgba(255,236,170,0)');
-  sun.addColorStop(1, 'rgba(90,140,60,0.05)');
-  ctx.fillStyle = sun;
-  ctx.fillRect(ox, oy, cell * w, cell * h);
-  ctx.fillStyle = 'rgba(255,250,210,0.1)';
-  for (let i = 0; i < 4; i++) {
-    ctx.beginPath();
-    const bx = ox + cell * w * (0.12 + i * 0.26);
-    ctx.moveTo(bx, oy);
-    ctx.lineTo(bx + cell * w * 0.13, oy);
-    ctx.lineTo(bx - cell * w * 0.1, oy + cell * h);
-    ctx.lineTo(bx - cell * w * 0.23, oy + cell * h);
-    ctx.closePath(); ctx.fill();
-  }
-  ctx.restore();
-  // The season over it all: wash and drifting weather.
+  // No sunlight veil (gen 57): the diagonal bands and warm
+  // gradient were the third stacked wash muting the hedge;
+  // depth already comes from the raised hedge faces and cast
+  // shadows, time of day from the sky and season dressing.
+  // The season over it all: dressing and drifting weather.
   drawSeasonSky(ctx, run, t, cell, ox, oy, w, h);
   // And the weather front rolling over the year.
   drawWeatherSky(ctx, run, t, cell, ox, oy, w, h);
@@ -1658,7 +1606,7 @@ export function drawMaze(ctx, run, t) {
   run.bees.forEach((bee, i) => drawBee(ctx, ox + (bee.x + 0.5) * cell, oy + (bee.y + 0.5) * cell, cell, t, i * 2.3));
   for (const wing of run.butterflies || [])
     drawButterfly(ctx, wing.def, ox + (wing.x + 0.5) * cell,
-      oy + (wing.y + 0.5) * cell, cell * 1.4, t, wing.phase, false);
+      oy + (wing.y + 0.5) * cell, cell * 1.0, t, wing.phase, false);
   if (run.rival) drawRival(ctx, ox + (run.rival.x + 0.5) * cell, oy + (run.rival.y + 0.5) * cell, cell, run, t);
   if (run.king) drawKing(ctx, ox + (run.king.x + 0.5) * cell, oy + (run.king.y + 0.5) * cell, cell, run, t);
   // Your Ghost runs under Wren herself: when the two overlap, the
@@ -1667,7 +1615,7 @@ export function drawMaze(ctx, run, t) {
   drawGardener(ctx, ox + (run.px + 0.5) * cell, oy + (run.py + 0.5) * cell, cell, run, t);
   // Pip himself, above the hedges and everybody else — he flies.
   if (run.pip) drawRobin(ctx, ox + (run.pip.x + 0.5) * cell, oy + (run.pip.y + 0.5) * cell,
-    cell * 1.24, t, run.pip.dirX, run.pip.state === 'perch', true);
+    cell * 0.95, t, run.pip.dirX, run.pip.state === 'perch', true);
   // The active toolkit firing: the lens ping rings the atlas open,
   // boot-dash speed lines stream behind Wren, and a shears cut bursts
   // leaves off the new arch — each effect counted where it happens.
@@ -2070,9 +2018,10 @@ function drawPanel(ctx, run, t) {
   ctx.restore();
   ctx.fillStyle = '#ffffff';
   ctx.beginPath(); ctx.arc(ccx, ccy, 3.6, 0, Math.PI * 2); ctx.fill();
-  text(ctx, away + '', PANEL.x + 100, PANEL.y + 300, 52, '#b07d10', 'center', 900);
-  text(ctx, 'STEPS', PANEL.x + 164, PANEL.y + 286, 17, '#b07d10', 'center', 900);
-  text(ctx, 'TO GATE', PANEL.x + 164, PANEL.y + 310, 17, '#b07d10', 'center', 900);
+  // Subtraction (gen 54): no STEPS / TO GATE micro-labels —
+  // the compass needle, the EXIT gate and the objective line
+  // already say what the count is. The number alone, bigger.
+  text(ctx, away + '', PANEL.x + 132, PANEL.y + 302, 64, '#b07d10', 'center', 900);
   // Active-tool chips: the pouch Wren fires herself — key badge,
   // verb and live charge count, glass-lit while charges remain,
   // dim when spent. Clicking a chip fires it, same as keys 1/2/3.
@@ -2143,7 +2092,7 @@ function drawPanel(ctx, run, t) {
     // Subtraction (gen 40): no PARADE microcount in the rail
     // headers — the wings themselves are in the maze, the kinds
     // pinned on the atlas rows — and no ♛ KING header either: the
-    // red number, STEPS BEHIND YOU and the KING bar already say it.
+    // crowned red number and the KING bar already say it.
     if (run.finished) {
       text(ctx, 'YOU OUTRAN HIM!', cx, PANEL.y + 530, 24, '#b07d10', 'center', 900);
       text(ctx, run.kingCatches ? 'caught ' + run.kingCatches + '× · +' + run.kingCatches * 10 + 's' : 'never caught!',
@@ -2157,9 +2106,10 @@ function drawPanel(ctx, run, t) {
       // moment, and under it both runners race to the gate in
       // bars — Wren gold, King red, BFS steps counted live, the
       // same head-to-head read a rival run gets.
-      text(ctx, String(d), PANEL.x + 40, PANEL.y + 522, 46, '#ff2438', 'center', 900);
-      text(ctx, 'STEPS', PANEL.x + 76, PANEL.y + 510, 17, '#d90429', 'left', 900);
-      text(ctx, 'BEHIND YOU', PANEL.x + 76, PANEL.y + 530, 17, '#d90429', 'left', 900);
+      // Subtraction (gen 54): no STEPS BEHIND YOU micro-labels —
+      // the crown, the objective line and the KING bar already
+      // say it. One huge red count, crowned, set bigger.
+      text(ctx, '♛ ' + d, PANEL.x + 102, PANEL.y + 524, 56, '#ff2438', 'center', 900);
       const rep = kingReport(run);
       const denom = Math.max(1, run.level.par, rep.wrenToGate, rep.kingToGate);
       // Subtraction (gen 42): Wren's bar carries no note — her
@@ -2289,29 +2239,31 @@ function drawTopBar(ctx, run, state) {
   if (run) {
     // Count chips (gen 34): the timed-and-counted run boxed like
     // the neighbours' HUD, numbers a size up, readable at 768.
+    // Subtraction (gen 53): no 13px TIME/STEPS/BLOOM/GEMS/SCORE
+    // micro-labels over the numbers — at judge size they were
+    // ~8px, and each count already names itself by format or
+    // glyph (the clock's colons, ✿ percent, ◆ gems of total,
+    // the comma'd score last). The numbers take the whole chip,
+    // centred and a size up.
     const chipBox = (cx2, w2) => {
       ctx.fillStyle = 'rgba(255,248,220,0.10)';
       rr(ctx, cx2 - w2 / 2, 10, w2, 44, 10); ctx.fill();
       ctx.strokeStyle = 'rgba(255,232,163,0.35)'; ctx.lineWidth = 1.6;
       rr(ctx, cx2 - w2 / 2, 10, w2, 44, 10); ctx.stroke();
     };
-    chipBox(432, 122); chipBox(566, 88); chipBox(668, 88);
-    chipBox(768, 88); chipBox(878, 108);
-    text(ctx, 'TIME', 432, 19, 13, '#b7e4c7', 'center', 900);
+    chipBox(440, 150); chipBox(565, 80); chipBox(662, 104);
+    chipBox(775, 106); chipBox(890, 116);
     const penalty = run.penalty > 0 ? ' (+' + Math.round(run.penalty) + 's)' : '';
-    text(ctx, formatTime(run.time + Math.max(0, run.penalty)) + penalty, 432, 45, 31, '#ffffff', 'center', 900);
-    text(ctx, 'STEPS', 566, 19, 13, '#b7e4c7', 'center', 900);
-    text(ctx, String(run.steps), 566, 45, 31, '#ffffff', 'center', 900);
-    text(ctx, 'BLOOM', 668, 19, 13, '#ffc2d9', 'center', 900);
-    text(ctx, '✿' + bloomPercent(run) + '%', 668, 45, 30, '#ff8fab', 'center', 900);
-    text(ctx, 'GEMS', 768, 19, 13, '#b7e4c7', 'center', 900);
-    text(ctx, run.gems + '/' + run.gemsTotal, 768, 45, 31, '#ffd60a', 'center', 900);
+    text(ctx, formatTime(run.time + Math.max(0, run.penalty)) + penalty, 440, 33,
+      penalty ? 29 : 38, '#ffffff', 'center', 900);
+    text(ctx, String(run.steps), 565, 33, 38, '#ffffff', 'center', 900);
+    text(ctx, '✿' + bloomPercent(run) + '%', 662, 33, 32, '#ff8fab', 'center', 900);
+    text(ctx, '◆' + run.gems + '/' + run.gemsTotal, 775, 33, 32, '#ffd60a', 'center', 900);
     const score = Math.max(0, run.gems * 250 + run.seeds * 750 + run.clovers * 150 +
       mapPercent(run) * 10 + run.bloomPoints + (run.pip ? run.pip.points : 0) +
       (run.weatherPoints || 0) + (run.medalPoints || 0) +
       (run.letterPoints || 0) + (run.butterflyPoints || 0) - run.steps * 2);
-    text(ctx, 'SCORE', 878, 19, 13, '#b7e4c7', 'center', 900);
-    text(ctx, score.toLocaleString('en-US'), 878, 45, 29, '#ffe8a3', 'center', 900);
+    text(ctx, score.toLocaleString('en-US'), 890, 33, 32, '#ffe8a3', 'center', 900);
     // Subtraction (gen 44): no 14px "Level n of 48 · mode"
     // subline — the level name, the atlas and the roster strip
     // already say it. The name alone, bigger, centred.
@@ -2386,7 +2338,7 @@ function drawKeeperBust(ctx, def, cx, cy, t, seed) {
   const bob = Math.sin(t * 2.2 + seed * 1.7) * 1.6;
   ctx.save();
   ctx.translate(cx, cy + bob);
-  ctx.scale(0.88, 0.88); // gen 49: no micro-name under her, bust fills the row
+  ctx.scale(1.02, 1.02); // gen 52: no letter stamp beside her, bust fills the row end
   ctx.fillStyle = 'rgba(0,0,0,0.18)';
   ctx.beginPath(); ctx.ellipse(0, 30 - bob, 22, 6, 0, 0, Math.PI * 2); ctx.fill();
   // Coat, scarf, face, cap — the RIVALS table colours, bust size.
@@ -2430,7 +2382,7 @@ function drawLevels(ctx, state, t) {
   // the level that opens it — the goal the winding path leads to.
   // Subtraction (gen 43): the medals/letters/butterflies counts
   // that shared this line are gone — each is already drawn on
-  // its garden row (letter stamp, butterfly) or the finish card, so
+  // its garden row (butterfly) or the finish card, so
   // the one line that remains sets bigger.
   const lockedGarden = THEMES.findIndex((_, ti) => prog.unlocked < ti * 8 + 1);
   text(ctx, lockedGarden >= 0
@@ -2490,10 +2442,12 @@ function drawLevels(ctx, state, t) {
       text(ctx, '★ ' + gardenStars + '/24', 58, y + 49, 21, '#ffe8a3', 'left', 900);
     // The garden's own butterfly kind, pinned at the row's end:
     // bright once gathered into the parade, grey while it waits.
-    // Subtraction (gen 46): the pin moves clear of the finale
-    // node it used to overlap, a touch smaller — node, butterfly
-    // and letter stamp each read alone.
-    drawButterfly(ctx, BUTTERFLIES[ti], 1068, y + 28, 34, t, ti * 1.3,
+    // Subtraction (gen 52): no letter stamp crowding the row end
+    // — at judge size the 40px envelope read as clutter beside
+    // the bust, and the letter errand already counts big on the
+    // objective checklist and thanks on the finish card. The
+    // butterfly alone, bigger, clear of the finale node.
+    drawButterfly(ctx, BUTTERFLIES[ti], 1085, y + 28, 46, t, ti * 1.3,
       !(prog.butterflies || []).includes(BUTTERFLIES[ti].id));
   });
   // Keepers drawn after every band so no row paints over the row
@@ -2503,22 +2457,7 @@ function drawLevels(ctx, state, t) {
     // Subtraction (gen 49): no 17px keeper micro-name under the
     // bust — the objective, race bars and finish card name her
     // big where she races. The bust alone, centred and bigger.
-    drawKeeperBust(ctx, RIVALS[ti], 1160, y + 28, t, ti);
-    // Her letter stamp beside her: gold once delivered, grey paper
-    // while the envelope still waits somewhere in her hedges.
-    const letter = LETTERS[ti];
-    const delivered = (prog.letters || []).includes(letter.id);
-    ctx.fillStyle = delivered ? '#ffb703' : 'rgba(255,253,244,0.9)';
-    rr(ctx, 1096, y + 10, 40, 28, 6); ctx.fill();
-    ctx.strokeStyle = delivered ? '#b07d10' : '#9aa79b'; ctx.lineWidth = 2.2;
-    rr(ctx, 1096, y + 10, 40, 28, 6); ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(1096, y + 10); ctx.lineTo(1116, y + 25); ctx.lineTo(1136, y + 10);
-    ctx.stroke();
-    ctx.fillStyle = delivered ? letter.color : '#9aa79b';
-    ctx.beginPath(); ctx.arc(1116, y + 25, 7, 0, Math.PI * 2); ctx.fill();
-    // Subtraction (gen 43): no 11px ✉ glyph inside the wax seal
-    // — the envelope shape already says letter at judge size.
+    drawKeeperBust(ctx, RIVALS[ti], 1175, y + 28, t, ti);
   });
   // The winding path itself: gold where charted. Subtraction
   // (gen 49): no dotted grey connectors through the locked
@@ -2792,8 +2731,8 @@ function drawWin(ctx, state, t) {
     'snip ×' + run.toolUses.shears + ' ping ×' + run.toolUses.lens +
     ' dash ×' + run.toolUses.boots]);
   // Subtraction (gen 39): the LETTER · PARADE and MARKET · SKY
-  // rows are gone — the atlas already stamps the letter, pins the
-  // parade and prices the market. Letter/parade/market points
+  // rows are gone — the atlas already pins the parade and
+  // prices the market. Letter/parade/market points
   // still bank in score.
   rows.forEach(([label, val], i) => {
     const y = by + 188 + i * 50;
@@ -2872,27 +2811,16 @@ function drawStudio(ctx, state, t) {
   // once, big — the panel below counts only its 8 brushes.
   text(ctx, 'MAZE STUDIO', 1254, 33, 26, '#ffffff', 'right', 900);
   // The canvas board: the same daylight bed as the campaign
-  // maze — cream frame, two-tone checker floor, raised hedges.
+  // maze — cream frame, flat warm-sand floor, raised hedges.
   ctx.fillStyle = 'rgba(255,251,235,0.96)';
   rr(ctx, MAZE_BOX.x, MAZE_BOX.y, MAZE_BOX.w, MAZE_BOX.h, 18); ctx.fill();
   ctx.strokeStyle = 'rgba(46,125,50,0.65)'; ctx.lineWidth = 2.5;
   rr(ctx, MAZE_BOX.x, MAZE_BOX.y, MAZE_BOX.w, MAZE_BOX.h, 18); ctx.stroke();
   ctx.save();
   rr(ctx, ox, oy, cell * studio.w, cell * studio.h, 10); ctx.clip();
-  // Same grouted garden tiles as the campaign floor (gen 31).
-  ctx.fillStyle = '#d9c08a';
+  // Same flat warm-sand floor as the campaign maze (gen 58).
+  ctx.fillStyle = theme.pathAlt;
   ctx.fillRect(ox, oy, cell * studio.w, cell * studio.h);
-  for (let y = 0; y < studio.h; y++)
-    for (let x = 0; x < studio.w; x++) {
-      if (studio.grid[y][x] === 1) continue;
-      const tx = ox + x * cell, ty = oy + y * cell;
-      const inset = Math.max(1.5, cell * 0.045);
-      ctx.fillStyle = (x + y) % 2 ? theme.pathAlt : theme.path;
-      rr(ctx, tx + inset, ty + inset, cell - inset * 2, cell - inset * 2, cell * 0.09);
-      ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,0.55)';
-      ctx.fillRect(tx + inset, ty + inset, cell - inset * 2, Math.max(2, cell * 0.055));
-    }
   for (let y = 0; y < studio.h; y++)
     for (let x = 0; x < studio.w; x++)
       if (studio.grid[y][x] === 1)

@@ -43,7 +43,7 @@
 // the keeper letters: one sealed envelope hidden in a far dead
 // end of every maze, its keeper's errand counted in steps on the
 // quest chip, carried home to the golden gate for festival
-// points and a gold stamp on her atlas row, all six banked
+// points and her thanks on the finish card, all six banked
 // beside the stars when the whole garden has written back, and
 // the Maze Studio: a 25x15 canvas painted with 8 brushes — hedge,
 // path, start, gate, gem, bee, vine, thorns — re-proven by the
@@ -880,8 +880,8 @@ export function attachMarket(run, prog) {
 // The story thread: every keeper has lost a sealed letter deep in
 // her garden, one envelope in a far dead end of every maze. Fetch
 // it and carry it home to the golden gate and it is delivered —
-// festival points, a gold stamp on her atlas row, her thanks on
-// the finish card, and a two-star floor for the errand run well.
+// festival points, her thanks on the finish card, and a
+// two-star floor for the errand run well.
 // The quest chip counts the steps to the envelope, then home.
 
 export function attachLetters(run, bank) {

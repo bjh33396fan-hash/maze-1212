@@ -7,25 +7,29 @@
 48 levels · 6 gardens · 12 traps · 4 treasures · 3 active tools · 6 rivals · 4 modes · 6 finales · 1 Hedge King · 4 seasons · 4 weathers · 1 robin scout · 1 best ghost · 12 festival medals · 6 market wares · 6 keeper letters · 1 maze studio · 8 brushes · 6 butterfly kinds · 4 cocoons a maze
 
 Built to read at a glance, in saturated daylight: blue sky, sun
-and clouds over a tiled garden floor — every corridor cell a
-warm sand tile in dark grout with a strong checker step — under
-rich saturated green hedges near four fifths of a cell thick,
+and clouds over one flat pale warm-sand floor — no tile seams, no
+checker step, the ground quiet so the geometry reads — under
+deep green hedges near a full cell thick, wall against floor at
+5.5–8.3:1 contrast in every garden so the maze cuts crisp,
 each exposed edge cut with a deep green outline, extruded with a
-shaded side face and cast shadow so they stand up off the tiles,
+shaded side face and cast shadow so they stand up off the sand,
 actors a size smaller so the clean geometry reads around them.
-Where Wren walked the tile itself turns saturated magenta under
+Where Wren walked the whole cell turns saturated magenta under
 two big blossoms, and the golden ribbon of her route burns wide
 with a burnt-orange outline over the hedges' feet, a breath of mist
 over the uncharted maze so its geometry always reads while
 charted ground burns brighter, no actor name pills at all, wide
 mazes (the finale 29×17)
-filling over two thirds of the frame under a gate camera that
-zooms to ~47px cells centred between Wren and the golden gate, so
-the actors and walls read huge while the whole maze charts on the
-rail map, beside a narrow parchment rail cut to a chart and three
+filling over two thirds of the frame under a whole-maze camera —
+the full 29×17 finale in frame at ~36px cells, start, golden
+route, chase and EXIT in one glance, the hedge network dense
+like the studio board — beside a narrow parchment rail cut to a chart and three
 huge counts (MAP %, steps to the gate, the King's steps behind
-you in one huge red number), large actors staged clear of each
-other so the chase is the one big moment, colour everywhere —
+you in one huge red number), every actor kept near one cell —
+Wren, rival, Ghost, Pip, butterflies and bees small in their
+rings, the King alone a third taller — so the clean hedge
+geometry carries the frame and the chase is the one big moment,
+colour everywhere —
 the one sunlit garden in a field of lanterns — the six hero
 counts above in one big gold row in the game itself, and the
 Grand Atlas board, the Maze Studio and the finish card all in the
@@ -56,8 +60,8 @@ a new front every 18 seconds — sunshower, rain, rainbow, breeze —
 each a real rule. A sunshower pays
 double points for every treasure gathered while it lasts, rain
 grounds the guard bees slow and stingless under the leaves while
-puddles shine on the paths, a rainbow arcs clear across the maze to
-the most useful unfound treasure and inks the chart around its foot
+puddles shine on the paths, rainbow sparkle marks the most useful
+unfound treasure and inks the chart around its foot
 (and coming home under one floors the finish at two stars), and a
 breeze streams pollen sideways, carrying Pip half again as fast and
 quickening Wren's boots. And Wren never runs alone: Pip the
@@ -116,7 +120,7 @@ maze, wax-sealed in her colour and marked on the chart. The
 objective checklist counts the steps to the envelope, then home
 with it in hand; carry it through the golden gate and it is
 delivered for 750 festival points and a two-star floor, her
-atlas row stamped gold and her thanks on the finish card.
+thanks on the finish card.
 Deliver all six and the whole garden has written back. And the
 Maze Studio hands Wren the shears: a 25×15 hedge canvas painted
 with 8 brushes — hedge, path, start, gate, sun gem, guard bee,
@@ -157,8 +161,9 @@ compass at the golden EXIT gate and counts the steps left to it,
 shows the active
 tools in your pouch as lit charge chips, ticks off the run's
 objectives with progress bars and carries the controls on its foot
-(WASD, click to run, 1/2/3 tools) — the timed counts boxed as big
-chips across the top bar — while a big banner along the maze foot
+(WASD, click to run, 1/2/3 tools) — label-free counts everywhere:
+timed chips across the top bar, the gate count and the crowned
+King count huge in the rail — while a big banner along the maze foot
 says the goal in one sentence — reach the golden gate, the King so
 many steps behind you, beat the keeper home — counted live. Every run is
 timed to the tenth of a second and counted in steps, gems, score, map
@@ -257,7 +262,7 @@ and +40% pace) dash at double pace, bee-proof.
   (snow caps, autumn leaves, spring blossom, summer sunlit tips),
   petals/sun-motes/leaves/snow drifting over the maze,
   the weather front over it all —
-  sunshower sparkle, rain streaks and puddles, a rainbow arcing to
+  sunshower sparkle, rain streaks and puddles, rainbow sparkle at
   its treasure, breeze pollen streaming sideways),
   the Grand Garden Atlas campaign map (48 nodes, finale
   nodes crowned, 6 gardens, 6 keeper busts, stars of 144), title,

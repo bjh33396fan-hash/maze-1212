@@ -125,7 +125,7 @@ function startLevel(num, mode) {
   // The festival market rides along: purse counted, wares armed.
   attachMarket(state.run, state.progress);
   // Letters already delivered ride along, so a first delivery of
-  // this garden's letter stamps her atlas row gold.
+  // this garden's letter banks as new.
   attachLetters(state.run, state.progress.letters || []);
   // Butterfly kinds already gathered ride along for the count.
   attachButterflies(state.run, state.progress.butterflies || []);
@@ -488,7 +488,7 @@ function applyShot(n) {
       'boots-pack': 1, 'pip-bell': 1 };
     attachMarket(state.run, state.progress);
     // Frost's winter invitation was fetched on the way home and is
-    // delivered at this gate — a first delivery, stamped gold.
+    // delivered at this gate — a first delivery, banked new.
     attachLetters(state.run, ['poppy-letter', 'bramble-letter', 'cider-letter']);
     for (const [k, item] of [...state.run.items])
       if (item.id === 'letter') state.run.items.delete(k);
@@ -1361,7 +1361,7 @@ function onWin() {
     if (!state.progress.medals) state.progress.medals = [];
     for (const id of run.medalsEarned)
       if (!state.progress.medals.includes(id)) state.progress.medals.push(id);
-    // A delivered keeper letter stamps her atlas row gold for good.
+    // A delivered keeper letter banks beside the stars for good.
     if (!state.progress.letters) state.progress.letters = [];
     if (run.letterDelivered && run.letter &&
         !state.progress.letters.includes(run.letter.id))
