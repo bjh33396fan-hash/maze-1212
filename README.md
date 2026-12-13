@@ -4,7 +4,29 @@
 [![rank](https://make.fun/badge/best-maze-game-20261212-1200/bjh33396fan-hash/maze-1212/rank.svg)](https://make.fun/bounty/best-maze-game-20261212-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-maze-game-20261212-1200)
 [![reward](https://make.fun/badge/best-maze-game-20261212-1200/bjh33396fan-hash/maze-1212/reward.svg)](https://make.fun/bounty/best-maze-game-20261212-1200?utm_source=github&utm_medium=readme&utm_campaign=best-maze-game-20261212-1200)
 
-48 levels · 6 gardens · 12 traps · 4 treasures · 3 active tools · 6 rivals · 4 modes · 6 finales · 1 Hedge King · 4 seasons · 4 weathers · 1 robin scout · 1 best ghost
+48 levels · 6 gardens · 12 traps · 4 treasures · 3 active tools · 6 rivals · 4 modes · 6 finales · 1 Hedge King · 4 seasons · 4 weathers · 1 robin scout · 1 best ghost · 12 festival medals · 6 market wares · 6 keeper letters · 1 maze studio · 8 brushes · 6 butterfly kinds · 4 cocoons a maze
+
+Built to read at a glance, at dusk: night-dark paths under silhouette
+hedges — deep-dark wall bodies under half a cell thick, each exposed
+edge traced in a bright moonline, extruded with a shaded side face and
+cast shadow so they stand up off the floor, over corridors that
+read 1.52 cells wide — that carry the geometry,
+one quiet two-tone path surface with no noise, the golden ribbon of
+Wren's route glowing over the hedges' feet, thin mist over the uncharted
+maze so its geometry always reads while charted ground burns
+brighter, name pills rationed to the King, the chain and the shift
+warning, wide mazes (the finale 29×17) filling over two
+thirds of the frame under a gate camera that zooms to ~47px cells
+centred between Wren and the golden gate, so the actors and walls
+read huge while the whole maze charts on the rail map, beside a
+narrow dark glass rail cut to a chart
+and three huge counts (MAP %, steps to the gate, the King's steps
+behind you in one huge red number), large
+actors staged clear of each other so the chase is the one big moment,
+bloom pink and gold the only bright things besides the path,
+the count line above led by a big gold hero row in the game itself,
+and the Grand Atlas board, the Maze Studio and the finish card all
+in the same dark dusk glass — one night garden in every frame.
 
 Wren the gardener races the clock — and the garden keepers — through
 living hedge mazes, and the garden blooms where she walks: every new
@@ -24,10 +46,10 @@ real rule — spring holds the bloom chain through a backtrack and pays
 double bloom points under drifting petals, summer quickens Wren and
 the guard bees alike, autumn leaves chart the map from further off,
 winter freezes the ponds walkable, slows the bees and puts the
-shifting hedge to sleep under falling snow — the panel season wheel
-counting down to the next turn. And the weather rolls over the year:
+shifting hedge to sleep under falling snow — one big season·weather
+line in the dark panel. And the weather rolls over the year:
 a new front every 18 seconds — sunshower, rain, rainbow, breeze —
-each a real rule counted beside the season wheel. A sunshower pays
+each a real rule. A sunshower pays
 double points for every treasure gathered while it lasts, rain
 grounds the guard bees slow and stingless under the leaves while
 puddles shine on the paths, a rainbow arcs clear across the maze to
@@ -60,7 +82,59 @@ stung or snared, the objectives counting the gap in steps to the
 gate and the finish card the verdict in seconds (beaten by 11.5s —
 NEW BEST!); beating your ghost home floors the finish at two stars
 and re-records her faster, so the opponent on every maze is always
-the best you have been. In Rival Race the keeper of each garden (Poppy,
+the best you have been. Over every run hangs the garden festival:
+12 medals for the ways a run can be run well — First Bloom and
+Bloom Master for flowering 10% and 40% of a maze, Chain Dancer for
+a bloom chain grown to ×15, Atlas Hand for charting 75% of the
+map, Gem Keeper for gathering every sun gem, Pip's Friend for four
+scout finds, Toolsmith for firing all three tools, Ghost Beater
+and Keeper Racer for winning those races home, King Outrunner for
+escaping the finale uncaught, Rainbow Home for coming home under
+an arc, and Clean Run for finishing with no sting, thorn or trick
+gate on the run. A medal is earned the moment its deed is done —
+live mid-maze under a gold banner with petals bursting off it, or
+at the golden gate — pays 500 festival points into the score, and
+banks beside your stars, pinned two to a garden on the Grand Atlas,
+gold where earned and grey where still to win; the panel counts
+your medals of twelve, your wrong turns into dead ends (each
+crossed in red on the chart) and the nearest medal still to win,
+and the finish card names the new ones. Sun gems are money now:
+every gem gathered banks into your purse at the golden gate, and
+the festival market under the Grand Atlas sells six wares for
+them — a honey shield that eats a bee sting whole, shears, lens
+and boots packs that fatten the charges you start every maze
+with, a bell that carries Pip 35% quicker over the hedges, and
+a chain ribbon that holds your bloom chain through the first
+backtrack that would break it; click a ware card to buy, owned
+pips lit gold, the purse counted on the atlas, the panel and
+the finish card. And every keeper has lost a letter: six sealed
+envelopes — Poppy's seed order, Bramble's shortcut map, Cider's
+orchard invoice, Frost's winter invitation, Fern's diary page,
+Ember's sunset postcard — one waiting in a far dead end of every
+maze, wax-sealed in her colour and marked on the chart. The
+objective checklist counts the steps to the envelope, then home
+with it in hand; carry it through the golden gate and it is
+delivered for 750 festival points and a two-star floor, her
+atlas row stamped gold and her thanks on the finish card.
+Deliver all six and the whole garden has written back. And the
+Maze Studio hands Wren the shears: a 25×15 hedge canvas painted
+with 8 brushes — hedge, path, start, gate, sun gem, guard bee,
+vine gate, thorns — drag to sweep a hedge or clear a path, and
+the BFS solver re-proves the design after every stroke, drawing
+its golden route over your maze and stamping it SOLVABLE with
+its par, dead ends and plantings counted, or SEALED in red when
+the gate cannot be reached. A one-line share code packs the
+whole design to paste into a friend's studio, and a solvable
+maze playtests under every rule above — bloom chain, seasons,
+weather, Pip, medals, market and the keeper's letter hidden in
+your own dead ends. And the dead ends pay another way now: four
+striped cocoons wait in every maze, each freed by touch into a
+butterfly parade — six kinds in all, Rosewing to Dusk Violet —
+fluttering in a conga behind Wren and pollinating nearby path
+cells into bloom and chart as they go; free all four and the
+finish floors at two stars, kinds banked beside the stars and
+pinned to their garden rows on the atlas. In Rival
+Race the keeper of each garden (Poppy,
 Bramble, Cider, Frost, Fern, Ember) runs the true route beside you,
 unlocking brass gates, bridging ponds and snipping vines as she
 goes, her dashed purple trail and the head-to-head race bars always
@@ -79,7 +153,9 @@ of where you have walked. The parchment atlas panel inks the chart in
 as you go, crosses every dead end you backed out of in red, points a
 compass at the golden EXIT gate and counts the steps left to it,
 shows the active tools in your pouch as lit charge chips and ticks off the run's
-objectives with progress bars. Every run is
+objectives with progress bars, while a big banner along the maze foot
+says the goal in one sentence — reach the golden gate, the King so
+many steps behind you, beat the keeper home — counted live. Every run is
 timed to the tenth of a second and counted in steps, gems, score, map
 percent and bloom percent; each finish earns 1–3 stars against par. The campaign
 lives on the Grand Garden Atlas: all 48 mazes on one winding path
@@ -158,14 +234,14 @@ and +40% pace) dash at double pace, bee-proof.
   ring with name tag and dashed trail, the Hedge King a crowned
   leafy giant in a red ring with red trail and danger vignette, tall
   exit gate with light pillar, amber hedge-shift forecast banner and
-  marker, Pip the robin in his sky ring with name tag, dashed flight
+  marker, Pip the robin in his sky ring, dashed flight
   trail and charting ring, Your Ghost a translucent cyan gardener
-  with GHOST tag and dashed cyan trail, the toolkit firing (snip leaf-burst, lens
+  in a dashed cyan ring and trail, the toolkit firing (snip leaf-burst, lens
   ping rings, dash speed lines), parchment atlas panel (dead ends crossed red, gate compass,
   active-tool charge chips with key badges, objective, race and King-danger bars, shift cell
-  marked, season wheel with the live season's rule and countdown,
+  marked, one big season·weather line,
   petals/sun-motes/leaves/snow drifting under the seasonal wash,
-  the weather front beside it with its rule and countdown —
+  the weather front over it all —
   sunshower sparkle, rain streaks and puddles, a rainbow arcing to
   its treasure, breeze pollen streaming sideways),
   the Grand Garden Atlas campaign map (48 nodes, finale

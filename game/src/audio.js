@@ -5,7 +5,10 @@
 // front, a bright arpeggio when a rainbow lands), Pip's two-note
 // robin chirp on every find, the
 // active toolkit firing (shears snipping a shortcut, the lens ping,
-// the boot dash whoosh) and the golden-gate arpeggio.
+// the boot dash whoosh), the festival-medal fanfare when a medal is
+// earned mid-run, the paper rustle of a keeper's letter found,
+// the butterfly parade hatching out of a cocoon and its soft
+// pollination chime, and the golden-gate arpeggio.
 // No audio files.
 
 let ctx = null;
@@ -63,6 +66,12 @@ export function playEvent(name) {
     case 'weather': tone(392, 0.5, 'sine', 0.07, 587); tone(784, 0.4, 'triangle', 0.06, null, 0.14); break;
     case 'rainbow': [523, 659, 784, 1046, 1318, 1568].forEach((f, i) => tone(f, 0.44, 'sine', 0.09, null, i * 0.09)); break;
     case 'chirp': tone(2093, 0.09, 'sine', 0.09, 2637); tone(2349, 0.11, 'sine', 0.09, 3136, 0.11); break;
+    case 'medal': [784, 988, 1175, 1568].forEach((f, i) => tone(f, 0.34, 'triangle', 0.12, null, i * 0.09)); tone(2093, 0.5, 'sine', 0.09, null, 0.38); break;
+    case 'shield': tone(1046, 0.22, 'triangle', 0.11, 1568); tone(2093, 0.3, 'sine', 0.08, null, 0.08); break;
+    case 'coin': tone(1568, 0.12, 'square', 0.05); tone(2093, 0.24, 'square', 0.05, null, 0.09); break;
+    case 'letter': [698, 880, 1046].forEach((f, i) => tone(f, 0.26, 'triangle', 0.1, null, i * 0.08)); break;
+    case 'flutter': [1046, 1318, 1568, 2093].forEach((f, i) => tone(f, 0.3, 'sine', 0.1, f * 1.18, i * 0.07)); break;
+    case 'pollinate': tone(1568, 0.22, 'sine', 0.045, 2093); break;
     case 'win': [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, 0.42, 'triangle', 0.13, null, i * 0.11)); break;
     case 'click': tone(880, 0.07, 'sine', 0.06); break;
     default: break;

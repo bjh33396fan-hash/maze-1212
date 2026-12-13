@@ -28,15 +28,31 @@
 // charts and banks finds on his own errands, and the toolkit cuts,
 // pings and dashes on charges that only spend when they fire, the
 // ghost of a recorded best run replays at its true pace and
-// can be beaten home for the verdict, and the weather fronts all
+// can be beaten home for the verdict, the garden festival's 12
+// medals earn live and at the gate and bank beside the stars on
+// the atlas (wrong turns into dead ends counted against the clean
+// run), the festival market under the atlas — gems banked into a
+// purse at the gate and spent on six wares (honey shield, tool
+// packs, Pip's bell, chain ribbon) that ride into every run, and
+// the 6 keeper letters — a sealed envelope hidden deep in every
+// maze, fetched and carried home to the golden gate, stamped
+// gold on her atlas row and banked beside the stars —
+// the Maze Studio — paint your own 25x15 maze with 8 brushes,
+// the BFS solver stamping it SOLVABLE with its par or SEALED
+// after every stroke, a one-line share code, and a playtest that
+// runs the design under every campaign rule — the butterfly
+// parade, 4 cocoons in every maze's dead ends freed into a
+// fluttering conga behind Wren that pollinates the paths, 6
+// kinds banked beside the stars —
+// and the weather fronts all
 // roll through with their rules live — sunshower doubling treasure
 // points, rain grounding the bees stingless, a rainbow inking the
 // chart around its treasure, a breeze carrying Pip quicker).
 
-import { LEVELS, THEMES, COUNTS, RIVALS, HEDGE_SHIFT, TOOLS } from './data-world.js';
-import { buildLevel, newRun, updateRun, updatePip, explore, finishRun, planShift, bloomStep, bloomPercent, seasonOf, weatherOf, applyRainbow, enterCell, passable, useTool, toolUseTotal, attachGhost, ghostFromRoute, ghostReport, updateGhost } from './engine.js';
+import { LEVELS, THEMES, COUNTS, RIVALS, HEDGE_SHIFT, TOOLS, BUTTERFLIES } from './data-world.js';
+import { buildLevel, newRun, updateRun, updatePip, explore, finishRun, planShift, bloomStep, bloomPercent, seasonOf, weatherOf, applyRainbow, enterCell, passable, useTool, toolUseTotal, attachGhost, ghostFromRoute, ghostReport, updateGhost, attachMedals, checkMedals, medalCount, attachMarket, buyWare, wareOwned, attachLetters, letterCount, letterReport, newStudio, studioPaint, studioReport, buildStudioLevel, studioCode, studioFromCode, attachButterflies, freeButterfly, updateButterflies, butterflyKindCount } from './engine.js';
 import { bfsPath, key } from './maze-gen.js';
-import { drawGame, mazeGeometry, atlasNodePos, W, H, PANEL } from './render.js';
+import { drawGame, mazeGeometry, atlasNodePos, studioGeometry, W, H, PANEL, TOOL_CHIP } from './render.js';
 import { playEvent, setMuted, isMuted } from './audio.js';
 
 const canvas = document.getElementById('game');
@@ -52,10 +68,15 @@ function loadProgress() {
     if (raw) {
       const prog = JSON.parse(raw);
       if (!prog.ghosts) prog.ghosts = {}; // best-run ghosts, by level
+      if (!prog.medals) prog.medals = []; // festival medals banked
+      if (prog.purse == null) prog.purse = 0; // banked sun gems
+      if (!prog.wares) prog.wares = {}; // festival market wares owned
+      if (!prog.letters) prog.letters = []; // keeper letters delivered
+      if (!prog.butterflies) prog.butterflies = []; // butterfly kinds gathered
       return prog;
     }
   } catch (e) { /* fresh garden */ }
-  return { unlocked: 1, stars: {}, best: {}, ghosts: {} };
+  return { unlocked: 1, stars: {}, best: {}, ghosts: {}, medals: [], purse: 0, wares: {}, letters: [], butterflies: [] };
 }
 function saveProgress() {
   try { localStorage.setItem('bloomward-progress', JSON.stringify(state.progress)); } catch (e) { /* private mode */ }
@@ -74,6 +95,9 @@ const state = {
   buttons: [],
   hoverId: null,
   progress: loadProgress(),
+  studio: newStudio(),
+  studioSeed: 121217,
+  painting: false,
 };
 state.demoRun = stageRun(14, 0.55, 83.4);
 state.run = state.demoRun;
@@ -95,6 +119,16 @@ function startLevel(num, mode) {
   // Your Ghost: if this maze has a saved best run, she races it.
   if (state.progress.ghosts && state.progress.ghosts[def.n])
     attachGhost(state.run, state.progress.ghosts[def.n]);
+  // The festival medals already banked ride into every run, so
+  // only honours still to win can be earned.
+  attachMedals(state.run, state.progress.medals || []);
+  // The festival market rides along: purse counted, wares armed.
+  attachMarket(state.run, state.progress);
+  // Letters already delivered ride along, so a first delivery of
+  // this garden's letter stamps her atlas row gold.
+  attachLetters(state.run, state.progress.letters || []);
+  // Butterfly kinds already gathered ride along for the count.
+  attachButterflies(state.run, state.progress.butterflies || []);
   if (state.mode === 'trial') {
     state.run.time = state.trialClock;
     state.run.nextShiftAt = state.run.time + HEDGE_SHIFT.period;
@@ -118,6 +152,23 @@ function startTrial() {
 
 function startRival() {
   startLevel(Math.min(state.progress.unlocked, LEVELS.length), 'rival');
+}
+
+// The Maze Studio playtest: a solvable canvas runs as a true
+// level under every campaign rule — bloom chain, seasons,
+// weather, Pip, medals, market and the keeper's letter.
+function startStudio() {
+  if (!studioReport(state.studio).solvable) return false;
+  state.mode = 'studio';
+  state.modeLabel = 'Your Studio Maze';
+  state.run = newRun(buildStudioLevel(state.studio), 'studio');
+  attachMedals(state.run, state.progress.medals || []);
+  attachMarket(state.run, state.progress);
+  attachLetters(state.run, state.progress.letters || []);
+  attachButterflies(state.run, state.progress.butterflies || []);
+  state.screen = 'play';
+  state.paused = false;
+  return true;
 }
 
 // Deterministic staging for screenshots: walk Wren along the real
@@ -184,6 +235,13 @@ function stageRun(levelNum, fraction, time, mode, rivalFraction) {
       }
       if (branch) {
         for (const [bx, by] of branch) { explore(run, bx, by); bloomStep(run, bx, by, null); run.pathTrail.push([bx, by]); }
+        // The dead end at the branch's tip is a wrong turn, counted
+        // exactly as enterCell counts it in real play.
+        const [ex, ey] = branch[branch.length - 1];
+        if (!run.deadSeen.has(ex + ',' + ey)) {
+          run.deadSeen.add(ex + ',' + ey);
+          run.wrongTurns++;
+        }
         // Backing out of the dead end steps on bloomed ground, so the
         // chain breaks exactly as it would in real play.
         for (let k = branch.length - 2; k >= 0; k--) { bloomStep(run, branch[k][0], branch[k][1], null); run.pathTrail.push(branch[k]); }
@@ -225,7 +283,9 @@ function stageRun(levelNum, fraction, time, mode, rivalFraction) {
     // Keep erranding until he is clear of Wren's shoulder, so the
     // staged frame shows the scout at work, never covering her.
     let extra = 0;
-    while (Math.hypot(run.pip.x - run.px, run.pip.y - run.py) < 4.1 && extra < 12 * 30) {
+    while ((Math.hypot(run.pip.x - run.px, run.pip.y - run.py) < 4.8 ||
+        (run.king && Math.hypot(run.pip.x - run.king.x, run.pip.y - run.king.y) < 4.2)) &&
+        extra < 12 * 30) {
       updatePip(run, 1 / 30, pipEvents);
       extra++;
     }
@@ -245,10 +305,30 @@ function stageRun(levelNum, fraction, time, mode, rivalFraction) {
   let ghostProgress = Math.min(0.97, fraction + 0.1);
   attachGhost(run, ghostFromRoute(level.solution, time / ghostProgress));
   while (ghostProgress < 0.95 &&
-      (Math.hypot(run.ghost.x - run.px, run.ghost.y - run.py) < 4.2 ||
-       Math.hypot(run.ghost.x - run.pip.x, run.ghost.y - run.pip.y) < 3.4)) {
+      (Math.hypot(run.ghost.x - run.px, run.ghost.y - run.py) < 5.6 ||
+       Math.hypot(run.ghost.x - run.pip.x, run.ghost.y - run.pip.y) < 4.2)) {
     ghostProgress += 0.03;
     attachGhost(run, ghostFromRoute(level.solution, time / ghostProgress));
+  }
+  // The parade she has gathered on her detours: the three cocoons
+  // nearest her walked ribbon hatched as she passed, and the
+  // wings have been fluttering and pollinating behind her since —
+  // simulated through the same update the live run calls.
+  {
+    const cocoons = [...run.items.values()].filter((it) => it.id === 'cocoon')
+      .sort((a, b) => {
+        const near = (c) => Math.min(...run.pathTrail.map(([x, y]) =>
+          Math.abs(x - c.x) + Math.abs(y - c.y)));
+        return near(a) - near(b);
+      });
+    for (const cocoon of cocoons.slice(0, 3))
+      freeButterfly(run, cocoon.x, cocoon.y, null);
+    run.popups = [];
+    // Flutter them onto the ribbon and let a few pollination
+    // beats land, exactly the state a real run would be in.
+    for (let i = 0; i < 30 * 8; i++) updateButterflies(run, 1 / 30, null);
+    run.popups = [];
+    run.message = '';
   }
   return run;
 }
@@ -257,11 +337,17 @@ function applyShot(n) {
   if (n === 1) {
     // The cover is the finale chase: maze 48, the Hedge King seven
     // steps behind Wren on the true route, hedge about to shift.
-    state.run = stageRun(48, 0.58, 83.4, 'campaign');
+    state.run = stageRun(48, 0.6, 83.4, 'campaign');
     // A full pouch for the finale: starting charges plus the refills
     // the deep gardens dropped, all three chips lit on the panel.
     state.run.tools = { shears: 2, lens: 1, boots: 2 };
     state.run.bootsPace = true;
+    // The festival market she has shopped at all campaign: a purse
+    // of banked gems, honey shields against the bees, tool packs
+    // fattening the pouch, Pip's bell and the chain ribbon armed.
+    attachMarket(state.run, { purse: 23, wares: { 'honey-shield': 2,
+      'shears-pack': 1, 'lens-pack': 1, 'boots-pack': 1,
+      'pip-bell': 1, 'chain-ribbon': 1 } });
     // Gems gathered on her detours, removed from the maze as collected.
     for (const [k, item] of [...state.run.items]) {
       if (state.run.gems >= 11) break;
@@ -276,6 +362,24 @@ function applyShot(n) {
     applyRainbow(state.run);
     state.run.popups = [];
     state.run.weatherPoints = 250; // a gem gathered in the last sunshower
+    // Seven festival medals already banked, Chain Dancer among
+    // them: gen 22 cleared the medal banner off the cover so the
+    // chase itself is the one big moment — the banner still rises
+    // live in play and the finish card still counts new medals.
+    attachMedals(state.run, ['first-bloom', 'chain-dancer', 'atlas-hand',
+      'gem-keeper', 'pip-friend', 'toolsmith', 'keeper-racer']);
+    // Three keeper letters already delivered this campaign, and
+    // Ember's sunset postcard is in Wren's pouch right now — fetched
+    // from its dead end on her detours, carried home past the King.
+    attachLetters(state.run, ['poppy-letter', 'bramble-letter', 'cider-letter']);
+    for (const [k, item] of [...state.run.items])
+      if (item.id === 'letter') state.run.items.delete(k);
+    state.run.letterCarried = true;
+    // Four butterfly kinds gathered across the campaign; three
+    // wings of this maze's parade flutter behind her past the King.
+    attachButterflies(state.run,
+      ['rosewing', 'sunskipper', 'copperleaf', 'frostblue']);
+    checkMedals(state.run, null);
     state.run.message = 'The Hedge King is right behind you — run!';
     state.run.messageT = 99;
     state.screen = 'play';
@@ -286,38 +390,53 @@ function applyShot(n) {
     // 31 in the Winter Pine, the Glasshouse and Sunset Terrace still
     // locked wild beyond her. Same progress shape the save file
     // holds, rendered by the same atlas screen players click through.
-    state.progress = { unlocked: 31, stars: {}, best: {} };
+    state.progress = { unlocked: 31, stars: {}, best: {}, ghosts: {},
+      medals: ['first-bloom', 'chain-dancer', 'atlas-hand', 'pip-friend',
+        'toolsmith', 'ghost-beater', 'keeper-racer'],
+      // Mid-campaign at the festival market: gems banked from the
+      // thirty charted mazes, four wares already hers, two to save for.
+      purse: 17, wares: { 'honey-shield': 2, 'shears-pack': 1,
+        'lens-pack': 1, 'pip-bell': 1 },
+      // Three keeper letters delivered, three stamps still grey.
+      letters: ['poppy-letter', 'bramble-letter', 'cider-letter'],
+      // Three butterfly kinds gathered, three rows still grey-winged.
+      butterflies: ['rosewing', 'sunskipper', 'copperleaf'] };
     for (let lvl = 1; lvl <= 30; lvl++) {
       state.progress.stars[lvl] = lvl % 5 === 0 ? 2 : lvl % 7 === 0 ? 1 : 3;
       state.progress.best[lvl] = 42 + lvl * 1.7;
     }
     state.screen = 'levels';
   } else if (n === 3) {
-    // Spring in the Glasshouse: petals drifting, the chain held
-    // through her dead-end detours exactly as spring allows.
-    state.run = stageRun(38, 0.62, 67.2);
-    state.run.seasonStartIdx = 1; // summer start + 3 turns = spring at 67s
-    state.run.weatherStartIdx = 2; // rainbow start + 3 turns = rain at 67s
-    state.run.weatherTurns = 3;
-    state.run.keys = Math.max(state.run.keys, 1);
-    // The toolkit fires for real in this frame: refills banked from
-    // the Glasshouse pickups, then a lens ping rings the atlas open
-    // and a boot dash streams speed lines behind her — charges,
-    // popups, charted cells and the toast all the state play makes.
-    state.run.tools = { shears: 2, lens: 2, boots: 3 };
-    state.run.bootsPace = true;
-    const toolEvents = [];
-    useTool(state.run, 'lens', toolEvents);
-    const pingMessage = state.run.message;
-    useTool(state.run, 'boots', toolEvents);
-    state.run.popups = state.run.popups.filter((p) => p.text.includes('PING'));
-    // Let the ping ring open and its popup rise clear of Wren, as it
-    // would half a second after the key press in real play.
-    for (const fx of state.run.toolFx) fx.at = state.run.time - 0.55;
-    for (const pop of state.run.popups) pop.at = state.run.time - 0.55;
-    state.run.message = pingMessage;
-    state.run.messageT = 99;
-    state.screen = 'play';
+    // The Maze Studio mid-design: a real generated canvas, then
+    // honest brush strokes through the same studioPaint the mouse
+    // calls — a hedge grown here, gems and a second bee planted
+    // there, every stroke kept only while the solver still stamps
+    // the design SOLVABLE, exactly as a player's would be.
+    state.studio = newStudio(121217);
+    const studio = state.studio;
+    const tryPaint = (brush, x, y) => {
+      const before = JSON.stringify([studio.grid, [...studio.items],
+        studio.start, studio.exit]);
+      studio.brush = brush;
+      if (!studioPaint(studio, x, y)) return;
+      if (!studioReport(studio).solvable) {
+        const [grid, items, start, exit] = JSON.parse(before);
+        studio.grid = grid; studio.items = new Map(items);
+        studio.start = start; studio.exit = exit;
+      }
+    };
+    // Grow a hedge spur and plant treasure in the dead ends.
+    for (const [x, y] of [[10, 7], [10, 8], [5, 11], [15, 3]])
+      tryPaint('hedge', x, y);
+    let planted = 0;
+    for (let y = 1; y < studio.h - 1 && planted < 3; y++)
+      for (let x = 1; x < studio.w - 1 && planted < 3; x++)
+        if (studio.grid[y][x] === 0 && !studio.items.has(key(x, y)) &&
+            (x * 7 + y * 13) % 17 === 0) { tryPaint('gem', x, y); planted++; }
+    tryPaint('bee', 17, 11);
+    tryPaint('thorn', 11, 7);
+    studio.brush = 'gem';
+    state.screen = 'studio';
   } else if (n === 4) {
     state.run = stageRun(30, 0.97, 96.5, 'rival', 0.87);
     const level = state.run.level;
@@ -327,6 +446,11 @@ function applyShot(n) {
     // keys call, so the finish card counts real uses.
     state.run.tools = { shears: 2, lens: 2, boots: 3 };
     state.run.bootsPace = true;
+    // Seven festival medals banked on the way here; this finish —
+    // ghost beaten, home under a rainbow — earns two more live at
+    // the gate, and the card counts them.
+    attachMedals(state.run, ['first-bloom', 'chain-dancer', 'atlas-hand',
+      'pip-friend', 'toolsmith', 'keeper-racer', 'clean-run']);
     const toolEvents = [];
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const tx = state.run.cellX + dx, ty = state.run.cellY + dy;
@@ -357,7 +481,31 @@ function applyShot(n) {
     // Her best run on this maze took 108.0s; she has just beaten
     // her own ghost home by 11.5 seconds, and the card says so.
     attachGhost(state.run, ghostFromRoute(level.solution, 108.0));
+    // Her purse before this maze's gems bank, and the wares she
+    // has bought with the campaign's takings so far.
+    state.progress.purse = 14;
+    state.progress.wares = { 'honey-shield': 1, 'shears-pack': 1,
+      'boots-pack': 1, 'pip-bell': 1 };
+    attachMarket(state.run, state.progress);
+    // Frost's winter invitation was fetched on the way home and is
+    // delivered at this gate — a first delivery, stamped gold.
+    attachLetters(state.run, ['poppy-letter', 'bramble-letter', 'cider-letter']);
+    for (const [k, item] of [...state.run.items])
+      if (item.id === 'letter') state.run.items.delete(k);
+    state.run.letterCarried = true;
+    // The whole parade comes home with her: the last cocoon on
+    // her detours hatched too, four wings through the golden gate.
+    attachButterflies(state.run,
+      ['rosewing', 'sunskipper', 'copperleaf', 'frostblue']);
+    for (const item of [...state.run.items.values()])
+      if (item.id === 'cocoon') freeButterfly(state.run, item.x, item.y, null);
+    for (let i = 0; i < 30 * 5; i++) updateButterflies(state.run, 1 / 30, null);
+    state.run.popups = [];
     finishRun(state.run);
+    // The gems she gathered bank into the purse at the gate.
+    state.run.purseBanked = state.run.gems;
+    state.progress.purse += state.run.gems;
+    state.run.purse = state.progress.purse;
     state.run.stars = 3;
     state.screen = 'win';
     state.modeLabel = 'Rival Race vs Frost';
@@ -420,6 +568,7 @@ function selfTest() {
   if (COUNTS.scouts !== 1) failures.push('counts scouts wrong');
   if (COUNTS.ghosts !== 1) failures.push('counts ghosts wrong');
   if (COUNTS.weathers !== 4) failures.push('counts weathers wrong');
+  if (COUNTS.medals !== 12) failures.push('counts medals wrong');
   // Finale proof: every garden's eighth maze races its keeper even
   // in the campaign, ordinary mazes do not, and maze 48 is the
   // King's chase instead of a race.
@@ -505,6 +654,13 @@ function selfTest() {
     while (!shifty.finished && shiftWalkTicks < 30000) {
       updateRun(shifty, 1 / 60, null, events);
       shiftWalkTicks++;
+      // The hedge keeps shifting under the walk; a player reclicks,
+      // so the proof replans from wherever Wren stands.
+      if (shiftWalkTicks % 600 === 0) {
+        const replan = bfsPath(shifty.level.maze, shifty.cellX, shifty.cellY,
+          shifty.level.exit.x, shifty.level.exit.y, null);
+        if (replan) shifty.clickPath = replan.slice(1);
+      }
     }
     if (!shifty.finished) failures.push('post-shift click-walk never finished');
   }
@@ -532,9 +688,13 @@ function selfTest() {
     explore(chart, 8, 6);
     if (chart.explored.size <= springChart)
       failures.push('autumn did not chart wider: ' + chart.explored.size + ' vs ' + springChart);
-    const pondRun = newRun(buildLevel(LEVELS[38]), 'campaign');
-    const pond = [...pondRun.items.values()].find((it) => it.id === 'pond');
-    if (!pond) failures.push('level 39 has no pond to freeze');
+    // Whichever Glasshouse maze planted a pond this geometry.
+    let pondRun = null, pond = null;
+    for (let n = 33; n <= 40 && !pond; n++) {
+      pondRun = newRun(buildLevel(LEVELS[n - 1]), 'campaign');
+      pond = [...pondRun.items.values()].find((it) => it.id === 'pond');
+    }
+    if (!pond) failures.push('no Glasshouse pond to freeze');
     else {
       pondRun.time = 5; // spring in the Glasshouse
       if (passable(pondRun, pond.x, pond.y)) failures.push('pond passable before winter');
@@ -721,6 +881,249 @@ function selfTest() {
     if (slow.finishedWeather !== 'rainbow' || slow.stars < 2)
       failures.push('rainbow finish did not floor at 2 stars: ' + slow.stars);
   }
+  // Festival medal proof: a chain grown to ×15 earns Chain Dancer
+  // live with points and banner, banked medals never re-earn, a
+  // dead end counts one wrong turn however often it is re-entered,
+  // and a hurt-free finish earns Clean Run at the gate while a
+  // hurt one does not.
+  let medalProof = 0, wrongProof = 0, cleanProof = 0;
+  {
+    const fest = newRun(buildLevel(LEVELS[4]), 'campaign');
+    attachMedals(fest, []);
+    fest.bestChain = 15;
+    const fresh = checkMedals(fest, []);
+    if (!fest.medalsEarned.includes('chain-dancer') || fresh.length !== 1)
+      failures.push('chain x15 earned no Chain Dancer: ' + fest.medalsEarned.join(','));
+    if (fest.medalPoints !== 500 || !fest.medalToast || fest.medalToast.id !== 'chain-dancer')
+      failures.push('medal points/banner wrong: ' + fest.medalPoints);
+    checkMedals(fest, []);
+    if (fest.medalsEarned.length !== 1 || medalCount(fest) !== 1)
+      failures.push('medal re-earned on a second check');
+    const banked = newRun(buildLevel(LEVELS[4]), 'campaign');
+    attachMedals(banked, ['chain-dancer']);
+    banked.bestChain = 20;
+    checkMedals(banked, []);
+    if (banked.medalsEarned.includes('chain-dancer'))
+      failures.push('banked medal re-earned');
+    medalProof = fest.medalsEarned.length + medalCount(banked);
+    // One dead end, entered twice, is one wrong turn.
+    const wander = newRun(buildLevel(LEVELS[0]), 'campaign');
+    const { grid, w, h } = wander.level.maze;
+    let dead = null;
+    for (let y = 1; y < h - 1 && !dead; y++) for (let x = 1; x < w - 1; x++) {
+      if (grid[y][x] !== 0) continue;
+      let open = 0;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]])
+        if (grid[y + dy][x + dx] === 0) open++;
+      if (open === 1 && !(x === wander.level.start.x && y === wander.level.start.y) &&
+          !(x === wander.level.exit.x && y === wander.level.exit.y)) { dead = [x, y]; break; }
+    }
+    if (!dead) failures.push('level 1 has no dead end for the wrong-turn proof');
+    else {
+      enterCell(wander, dead[0], dead[1], []);
+      enterCell(wander, dead[0], dead[1], []);
+      wrongProof = wander.wrongTurns;
+      if (wrongProof !== 1) failures.push('dead end counted ' + wrongProof + ' wrong turns, not 1');
+    }
+    const clean = newRun(buildLevel(LEVELS[0]), 'campaign');
+    attachMedals(clean, ['first-bloom', 'chain-dancer', 'bloom-master', 'atlas-hand',
+      'gem-keeper', 'pip-friend', 'toolsmith', 'ghost-beater', 'keeper-racer',
+      'king-outrunner', 'rainbow-home']);
+    finishRun(clean);
+    if (!clean.medalsEarned.includes('clean-run'))
+      failures.push('hurt-free finish earned no Clean Run');
+    const hurt = newRun(buildLevel(LEVELS[0]), 'campaign');
+    attachMedals(hurt, clean.medalBank);
+    hurt.hurts = 1;
+    finishRun(hurt);
+    if (hurt.medalsEarned.includes('clean-run'))
+      failures.push('hurt finish earned Clean Run');
+    cleanProof = clean.medalsEarned.length;
+  }
+  // Festival market proof: buying deducts the purse and caps,
+  // a short purse is refused untouched, packs fatten the pouch,
+  // the honey shield eats a sting with no penalty or hurt, and
+  // the chain ribbon holds the chain through one backtrack only.
+  let marketProof = 0, shieldProof = 0, ribbonProof = 0;
+  {
+    const prog = { purse: 20, wares: {} };
+    if (!buyWare(prog, 'honey-shield') || prog.purse !== 14)
+      failures.push('buying a honey shield did not deduct 6 gems: ' + prog.purse);
+    if (!buyWare(prog, 'pip-bell') || prog.purse !== 6)
+      failures.push('buying Pip bell did not deduct 8 gems: ' + prog.purse);
+    if (buyWare(prog, 'pip-bell'))
+      failures.push('capped ware bought twice');
+    if (buyWare(prog, 'chain-ribbon') || prog.purse !== 6)
+      failures.push('short purse buy not refused untouched: ' + prog.purse);
+    prog.purse = 30;
+    buyWare(prog, 'shears-pack'); buyWare(prog, 'lens-pack');
+    buyWare(prog, 'boots-pack'); buyWare(prog, 'chain-ribbon');
+    const shopper = newRun(buildLevel(LEVELS[0]), 'campaign');
+    const baseTools = { ...shopper.tools };
+    attachMarket(shopper, prog);
+    if (shopper.tools.shears !== baseTools.shears + 2 ||
+        shopper.tools.lens !== baseTools.lens + 2 ||
+        shopper.tools.boots !== baseTools.boots + 2)
+      failures.push('market packs did not fatten the pouch');
+    if (!shopper.pipBell || shopper.shield !== 1 || shopper.chainSaver !== 1)
+      failures.push('market wares not armed on the run');
+    marketProof = Object.keys(prog.wares).length;
+    // A bee parked on Wren stings through the shield: blocked.
+    shopper.bees = [{ route: [[shopper.cellX, shopper.cellY],
+      [shopper.cellX, shopper.cellY]], t: 0, dir: 1, speed: 0,
+      x: shopper.px, y: shopper.py }];
+    shopper.weatherStartIdx = 0; shopper.time = 0; // sunshower, not rain
+    const evts = [];
+    updateRun(shopper, 0.016, { dx: 0, dy: 0 }, evts);
+    shieldProof = shopper.shield;
+    if (!evts.includes('shield') || shopper.penalty !== 0 || shopper.hurts !== 0)
+      failures.push('honey shield did not eat the sting: ' + evts.join(','));
+    // The ribbon holds the chain through one backtrack, not two.
+    const rib = newRun(buildLevel(LEVELS[0]), 'campaign');
+    rib.seasonStartIdx = 1; rib.time = 0; // summer: backtracks break
+    attachMarket(rib, { purse: 0, wares: { 'chain-ribbon': 1 } });
+    rib.bloomChain = 9;
+    bloomStep(rib, rib.level.start.x, rib.level.start.y, []);
+    ribbonProof = rib.bloomChain;
+    if (rib.bloomChain !== 9 || rib.chainSaver !== 0)
+      failures.push('chain ribbon did not save the chain once');
+    bloomStep(rib, rib.level.start.x, rib.level.start.y, []);
+    if (rib.bloomChain !== 0)
+      failures.push('chain ribbon saved the chain twice');
+  }
+  // Keeper letter proof: every maze hides its garden's envelope,
+  // fetching it arms the carry leg, delivering it at the gate pays
+  // festival points and floors the stars, and a banked letter is
+  // never stamped new twice.
+  let letterProof = 0, letterStepsProof = 0;
+  {
+    for (const def of LEVELS) {
+      const lvl = buildLevel(def);
+      if (!lvl.placed.some((p) => p.id === 'letter'))
+        failures.push('level ' + def.n + ' hides no keeper letter');
+    }
+    const post = newRun(buildLevel(LEVELS[0]), 'campaign');
+    attachLetters(post, []);
+    const rep0 = letterReport(post);
+    letterStepsProof = rep0.steps;
+    if (rep0.stage !== 'find' || !(rep0.steps > 4))
+      failures.push('letter errand not counted in steps: ' + JSON.stringify(rep0));
+    enterCell(post, rep0.x, rep0.y, []);
+    if (!post.letterCarried || letterReport(post).stage !== 'carry')
+      failures.push('stepping on the envelope did not pick the letter up');
+    post.time = 999; // a dawdling run: the errand alone floors 2 stars
+    finishRun(post);
+    letterProof = letterCount(post);
+    if (!post.letterDelivered || !post.letterNew || post.letterPoints !== 750 ||
+        post.stars < 2 || letterProof !== 1)
+      failures.push('letter delivery did not pay/stamp/floor: ' +
+        post.letterDelivered + ' ' + post.letterNew + ' ' + post.letterPoints +
+        ' stars ' + post.stars);
+    const again = newRun(buildLevel(LEVELS[0]), 'campaign');
+    attachLetters(again, ['poppy-letter']);
+    again.letterCarried = true;
+    finishRun(again);
+    if (!again.letterDelivered || again.letterNew || letterCount(again) !== 1)
+      failures.push('banked letter stamped new twice');
+  }
+  // Butterfly parade proof: every maze hides four cocoons,
+  // stepping on one hatches it into the parade for festival
+  // points, the wing flutters after Wren's ribbon and pollinates
+  // unbloomed ground into bloom and chart, and freeing all four
+  // floors a dawdling finish at two stars with kinds counted.
+  let paradeProof = 0, pollinatedProof = 0;
+  {
+    for (const def of LEVELS) {
+      const lvl = buildLevel(def);
+      const cocoons = lvl.placed.filter((p) => p.id === 'cocoon');
+      if (cocoons.length !== 4)
+        failures.push('level ' + def.n + ' hides ' + cocoons.length + ' cocoons');
+    }
+    const parade = newRun(buildLevel(LEVELS[0]), 'campaign');
+    attachButterflies(parade, []);
+    const cocoon = [...parade.items.values()].find((it) => it.id === 'cocoon');
+    enterCell(parade, cocoon.x, cocoon.y, []);
+    if (parade.butterflies.length !== 1 || parade.butterflyPoints !== 150)
+      failures.push('cocoon did not hatch into the parade: ' +
+        parade.butterflies.length + ' wings, ' + parade.butterflyPoints + ' points');
+    // Walk a ribbon away from the cocoon; the wing follows it.
+    // Wren stands at the solution cell farthest from the cocoon,
+    // the trail the true path between them.
+    const [wx, wy] = parade.level.solution.reduce((far, [x, y]) =>
+      Math.hypot(x - cocoon.x, y - cocoon.y) >
+      Math.hypot(far[0] - cocoon.x, far[1] - cocoon.y) ? [x, y] : far,
+      parade.level.solution[0]);
+    parade.pathTrail = bfsPath(parade.level.maze, cocoon.x, cocoon.y, wx, wy, null)
+      .map(([x, y]) => [x, y]);
+    parade.px = wx; parade.py = wy; parade.cellX = wx; parade.cellY = wy;
+    const before = Math.hypot(parade.butterflies[0].x - wx, parade.butterflies[0].y - wy);
+    for (let i = 0; i < 30 * 6; i++) updateButterflies(parade, 1 / 30, null);
+    const after = Math.hypot(parade.butterflies[0].x - wx, parade.butterflies[0].y - wy);
+    if (!(after < before && after < 6))
+      failures.push('butterfly did not flutter after Wren: ' + before + ' -> ' + after);
+    pollinatedProof = parade.pollinated;
+    if (!(pollinatedProof > 0))
+      failures.push('parade pollinated nothing in 6 seconds');
+    // Free the rest and dawdle home: the parade floors the stars.
+    for (const item of [...parade.items.values()])
+      if (item.id === 'cocoon') freeButterfly(parade, item.x, item.y, null);
+    paradeProof = parade.butterflies.length;
+    parade.time = 999;
+    finishRun(parade);
+    if (paradeProof !== 4 || parade.stars < 2 ||
+        butterflyKindCount(parade) !== 4)
+      failures.push('full parade did not floor/count: ' + paradeProof +
+        ' wings, stars ' + parade.stars + ', kinds ' + butterflyKindCount(parade));
+  }
+  // Maze Studio proof: the canvas opens solvable, painting a
+  // hedge wall across the only corridor seals it (and the solver
+  // says so), clearing it reopens the design, the share code
+  // round-trips the whole maze, and a playtest run walks the
+  // player's own design home to the golden gate.
+  let studioParProof = 0, studioSealedProof = 0;
+  {
+    const studio = newStudio(121217);
+    const rep0 = studioReport(studio);
+    studioParProof = rep0.par;
+    if (!rep0.solvable || rep0.par < 12)
+      failures.push('studio canvas does not open solvable, par ' + rep0.par);
+    // Wall off the gate: hedge every path neighbour of the exit.
+    studio.brush = 'hedge';
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]])
+      studioPaint(studio, studio.exit.x + dx, studio.exit.y + dy);
+    if (studioReport(studio).solvable)
+      failures.push('studio solver missed a sealed gate');
+    else studioSealedProof = 1;
+    studio.brush = 'path';
+    studioPaint(studio, studio.exit.x - 1, studio.exit.y);
+    studioPaint(studio, studio.exit.x, studio.exit.y - 1);
+    if (!studioReport(studio).solvable)
+      failures.push('studio design did not reopen');
+    // Share code round-trip: same grid, start, gate, plantings.
+    const code = studioCode(studio);
+    const back = studioFromCode(code);
+    if (!back || studioCode(back) !== code ||
+        studioReport(back).par !== studioReport(studio).par)
+      failures.push('studio share code did not round-trip');
+    // Playtest: click-walk the player's design home.
+    const play = newRun(buildStudioLevel(studio), 'studio');
+    play.clickPath = play.level.solution.slice(1);
+    let pticks = 0;
+    while (!play.finished && pticks < 30000) {
+      // A breathing vine gate may bar the clicked route for a few
+      // seconds; re-click the way home as a player would.
+      if (pticks % 600 === 599) {
+        const route = bfsPath(play.level.maze, play.cellX, play.cellY,
+          play.level.exit.x, play.level.exit.y, null);
+        if (route) play.clickPath = route.slice(1);
+      }
+      updateRun(play, 1 / 60, null, []);
+      pticks++;
+    }
+    if (!play.finished) failures.push('studio playtest never reached the gate');
+    if (!play.level.placed.some((p) => p.id === 'letter'))
+      failures.push('studio maze hides no keeper letter');
+  }
   // Grand Atlas proof: all 48 nodes sit on the parchment, none
   // overlapping, the serpentine path stepping one garden at a time.
   const nodeKeys = new Set();
@@ -753,7 +1156,14 @@ function selfTest() {
       ' ghostGap ' + ghostGap + ' ghostDelta ' + ghostDelta +
       ' weatherTurns ' + weatherTurnsProof +
       ' rainbowCharted ' + rainbowChartedProof +
-      ' weatherPoints ' + weatherPointsProof;
+      ' weatherPoints ' + weatherPointsProof +
+      ' medalProof ' + medalProof + ' wrongTurns ' + wrongProof +
+      ' cleanMedal ' + cleanProof +
+      ' marketWares ' + marketProof + ' shieldLeft ' + shieldProof +
+      ' ribbonChain ' + ribbonProof +
+      ' letters ' + letterProof + ' letterSteps ' + letterStepsProof +
+      ' parade ' + paradeProof + ' pollinated ' + pollinatedProof +
+      ' studioPar ' + studioParProof + ' studioSealed ' + studioSealedProof;
 }
 
 // ---- input -------------------------------------------------------------
@@ -799,23 +1209,47 @@ function canvasPos(e) {
   };
 }
 
+function studioCellAt(p) {
+  const { cell, ox, oy } = studioGeometry(state.studio);
+  const gx = Math.floor((p.x - ox) / cell), gy = Math.floor((p.y - oy) / cell);
+  if (gx < 0 || gy < 0 || gx >= state.studio.w || gy >= state.studio.h) return null;
+  return [gx, gy];
+}
+
 canvas.addEventListener('mousemove', (e) => {
   const p = canvasPos(e);
   const hit = state.buttons.find((b) => p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h);
   state.hoverId = hit ? hit.id : null;
   canvas.style.cursor = hit ? 'pointer' : 'default';
+  // Drag-painting in the studio: hedge and path strokes sweep.
+  if (state.painting && state.screen === 'studio') {
+    const c = studioCellAt(p);
+    if (c && studioPaint(state.studio, c[0], c[1])) playEvent('click');
+  }
 });
+canvas.addEventListener('mousedown', (e) => {
+  if (state.screen !== 'studio') return;
+  const p = canvasPos(e);
+  const hit = state.buttons.find((b) => p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h);
+  if (!hit && studioCellAt(p)) state.painting = true;
+});
+addEventListener('mouseup', () => { state.painting = false; });
 
 canvas.addEventListener('click', (e) => {
   const p = canvasPos(e);
   const hit = state.buttons.find((b) => p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h);
   if (hit) { playEvent('click'); pressButton(hit.id); return; }
+  if (state.screen === 'studio') {
+    const c = studioCellAt(p);
+    if (c && studioPaint(state.studio, c[0], c[1])) playEvent('click');
+    return;
+  }
   if (state.screen !== 'play' || state.paused) return;
   // Clicking a panel tool chip fires it, same as keys 1/2/3 (chip
   // geometry mirrors drawPanel in render.js).
   for (let i = 0; i < TOOLS.length; i++) {
-    const chipX = PANEL.x + 18 + i * 108, chipY = PANEL.y + 390;
-    if (p.x >= chipX && p.x <= chipX + 100 && p.y >= chipY && p.y <= chipY + 46) {
+    const chipX = PANEL.x + TOOL_CHIP.x, chipY = PANEL.y + TOOL_CHIP.y + i * (TOOL_CHIP.h + TOOL_CHIP.gap);
+    if (p.x >= chipX && p.x <= chipX + TOOL_CHIP.w && p.y >= chipY && p.y <= chipY + TOOL_CHIP.h) {
       const events = [];
       useTool(state.run, TOOLS[i].id, events);
       for (const ev of events) playEvent(ev);
@@ -845,12 +1279,23 @@ function pressButton(id) {
   else if (id === 'trial') startTrial();
   else if (id === 'levels') state.screen = 'levels';
   else if (id === 'codex') state.screen = 'codex';
+  else if (id === 'studio') state.screen = 'studio';
+  else if (id.startsWith('brush:')) state.studio.brush = id.slice(6);
+  else if (id === 'studio-play') startStudio();
+  else if (id === 'studio-new') {
+    state.studioSeed += 7919;
+    state.studio = newStudio(state.studioSeed);
+  }
   else if (id === 'back') state.screen = 'title';
   else if (id === 'resume') state.paused = false;
   else if (id === 'quit') { state.paused = false; state.screen = 'title'; }
-  else if (id === 'replay') startLevel(state.levelNum, state.mode);
-  else if (id === 'next') {
-    if (state.mode === 'trial') {
+  else if (id === 'replay') {
+    if (state.mode === 'studio') startStudio();
+    else startLevel(state.levelNum, state.mode);
+  } else if (id === 'next') {
+    if (state.mode === 'studio') {
+      state.screen = 'studio'; // back to the canvas to paint again
+    } else if (state.mode === 'trial') {
       state.trialDepth++;
       state.trialClock = state.run.finalTime || state.run.time;
       startLevel(Math.min(LEVELS.length, 9 + state.trialDepth * 3), 'trial');
@@ -859,6 +1304,14 @@ function pressButton(id) {
     }
   } else if (id.startsWith('level:')) {
     startLevel(Number(id.slice(6)), 'campaign');
+  } else if (id.startsWith('ware:')) {
+    // The festival market strip under the atlas: click a ware to
+    // buy it with banked gems; a refused buy (short purse, ware
+    // capped) just leaves the purse as it was.
+    if (buyWare(state.progress, id.slice(5))) {
+      playEvent('coin');
+      saveProgress();
+    }
   }
 }
 
@@ -876,11 +1329,32 @@ function onWin() {
   if (state.mode !== 'trial') {
     if (!state.progress.ghosts) state.progress.ghosts = {};
     const saved = state.progress.ghosts[state.levelNum];
-    if (!saved || run.finalTime < saved.duration) {
+    if (state.mode !== 'studio' && (!saved || run.finalTime < saved.duration)) {
       state.progress.ghosts[state.levelNum] = {
         duration: Math.round(run.finalTime * 100) / 100,
         route: run.record,
       };
+    }
+    // The gems gathered bank into the market purse at the gate.
+    if (state.progress.purse == null) state.progress.purse = 0;
+    run.purseBanked = run.gems;
+    state.progress.purse += run.gems;
+    run.purse = state.progress.purse;
+    // Bank the festival medals this run earned beside the stars.
+    if (!state.progress.medals) state.progress.medals = [];
+    for (const id of run.medalsEarned)
+      if (!state.progress.medals.includes(id)) state.progress.medals.push(id);
+    // A delivered keeper letter stamps her atlas row gold for good.
+    if (!state.progress.letters) state.progress.letters = [];
+    if (run.letterDelivered && run.letter &&
+        !state.progress.letters.includes(run.letter.id))
+      state.progress.letters.push(run.letter.id);
+    // Butterfly kinds freed this run join the gathered parade.
+    if (!state.progress.butterflies) state.progress.butterflies = [];
+    for (const wing of run.butterflies) {
+      const id = BUTTERFLIES[wing.kind].id;
+      if (!state.progress.butterflies.includes(id))
+        state.progress.butterflies.push(id);
     }
     saveProgress();
   }

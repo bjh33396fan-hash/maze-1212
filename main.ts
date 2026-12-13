@@ -17,15 +17,16 @@
 // points under drifting petals, summer quickens Wren and the guard
 // bees alike, autumn leaves chart the map from further off, winter
 // freezes the ponds walkable, slows the bees and puts the shifting
-// hedge to sleep under falling snow — the panel season wheel
-// counting down to the next turn beside the atlas. And the weather
+// hedge to sleep under falling snow — one season·weather line in
+// the narrow dark rail beside the wide maze (the finale is 29x17,
+// filling over two thirds of the frame). And the weather
 // rolls over the year: 4 fronts every 18 seconds — a sunshower
 // paying double points for treasures, rain grounding the guard
 // bees slow and stingless while puddles shine, a rainbow arcing
 // clear across the maze to the most useful unfound treasure and
 // inking the chart around its foot (home under one floors the
 // stars), a breeze streaming pollen sideways and carrying Pip and
-// Wren quicker — counted beside the season wheel. And 1 robin
+// Wren quicker. And 1 robin
 // scout, Pip, flies over the hedges on errands to the most useful
 // unfound thing — brass key, bridge switch, star seed, tools, sun
 // gems, the golden gate last — charting the atlas in a ring around
@@ -43,14 +44,45 @@
 // Wren racing the exact route and pace of your best self, dashed
 // cyan trail behind her, the objectives counting the gap in steps
 // to the gate and the finish card the verdict in seconds — beat
-// your ghost home and she is re-recorded faster: a maze you can
+// your ghost home and she is re-recorded faster. And 12 festival
+// medals hang over every run — a chain grown to ×15, the atlas
+// charted 75%, every sun gem gathered, Pip's fourth find, all
+// three tools fired, ghost beaten, keeper raced, King outrun,
+// home under a rainbow, a clean run with no sting or thorn —
+// earned live under a gold banner or at the gate, paying festival
+// points, banked beside the stars two to a garden on the atlas,
+// wrong turns into dead ends counted against the clean one. And
+// 6 market wares: sun gems bank into a purse at the gate and buy
+// a honey shield that eats a sting, tool packs that fatten every
+// run's starting charges, Pip's bell and a chain-saving ribbon
+// at the festival market strip under the atlas. And 6 keeper
+// letters: a sealed envelope hidden in a far dead end of every
+// maze — Poppy's seed order, Bramble's shortcut map, Cider's
+// invoice, Frost's invitation, Fern's diary page, Ember's
+// postcard — fetched and carried home to the golden gate, the
+// errand counted in steps on the objective checklist, delivered
+// for festival points and a gold stamp on her atlas row. And
+// 1 Maze Studio with 8 brushes: paint your own 25x15 hedge maze
+// — hedge, path, start, gate, gem, bee, vine, thorns — the BFS
+// solver re-proving the design after every stroke, its golden
+// route drawn over the canvas, SOLVABLE stamped with the par or
+// SEALED in red, a one-line share code, and a playtest that runs
+// your maze under every rule above. And 6 butterfly kinds with
+// 4 cocoons a maze: striped cocoons wait in the dead ends, each
+// freed by touch into a fluttering parade that trails Wren down
+// the paths and pollinates nearby ground into bloom and chart —
+// all four freed floors the finish at two stars, kinds banked
+// beside the stars and pinned to their garden rows: a
+// maze you can
 // see, a golden EXIT gate worth
 // finding, a map that
 // fills as you go — mist lifts off the uncharted cells along the
 // golden ribbon of where you walked, the parchment atlas inks in,
 // crosses dead ends in red, points a compass at the gate and counts
 // the steps left, active-tool charge chips and objective bars
-// alongside — and
+// alongside, and a big banner along the maze foot saying the goal
+// in one sentence — reach the golden gate, the King so many steps
+// behind you — counted live, and
 // every run timed to the
 // tenth and counted in steps, gems and score. 12 traps and gates
 // (thorns, mud, ice, spring pads,
@@ -71,7 +103,13 @@
 // 10 seconds and sends him back to his throne stunned. 4 modes
 // (campaign, rival race, daily seed, endless time trial), 1–3 star
 // finishes against par, saved progress on the Grand Garden Atlas —
-// all 48 mazes on one winding parchment path through the 6 gardens,
+// all 48 mazes on one winding path through the 6 gardens on a dark
+// dusk-teal board, silhouette hedges (deep-dark bodies under half
+// a cell thick, every exposed edge traced in a bright moonline,
+// extruded side face and cast
+// shadow) under a gate camera zoomed to ~47px cells between Wren
+// and the golden gate, over wide
+// night-dark corridors, the golden route glowing over them,
 // finale nodes crowned, charted nodes gold with stars banked of 144,
 // Wren on the next maze, each keeper guarding her garden's row. A BFS
 // solver robot proves all 48 levels solvable, the keeper's race home,
